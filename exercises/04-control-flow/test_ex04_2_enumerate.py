@@ -1,4 +1,4 @@
-"""Tests for exercise 04-2 (Control flow).
+"""Tests for exercise 1.4-2 (Control flow).
 
 Edit: ex04_2_enumerate.py::print_ranking
 """

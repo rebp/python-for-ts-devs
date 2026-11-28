@@ -1,4 +1,4 @@
-"""Reference solution for exercise 28-2 (Context managers)."""
+"""Reference solution for exercise 7.4-2 (Context managers)."""
 
 import os
 from contextlib import contextmanager

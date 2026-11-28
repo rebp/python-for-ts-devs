@@ -1,4 +1,4 @@
-"""Reference solution for exercise 33-3 (Web APIs with FastAPI)."""
+"""Reference solution for exercise 10.1-3 (Web APIs with FastAPI)."""
 
 from ex33_2_todo_api import app
 from fastapi.testclient import TestClient

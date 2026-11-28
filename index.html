@@ -276,8 +276,9 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
 .map .num{min-width:22px}
 .map .check{margin-left:auto;color:var(--ok)}
 .map .next-up{margin-left:auto;color:var(--accent);font:600 11px/1.25 var(--ui);text-align:right}
-.home-guide{border-top:1px solid var(--line);margin-top:32px}
-.home-guide h2{margin-top:24px}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px;max-width:760px}
+.steps li{counter-increment:step;position:relative;padding:12px 16px 12px 52px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.steps li::before{content:counter(step);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--py-soft);color:var(--py-ink);font:700 14px/26px var(--ui);text-align:center;border:1px solid var(--py)}
 
 @container (max-width:720px){
   .compare,.map{grid-template-columns:minmax(0,1fr)}
@@ -402,7 +403,7 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
     <p class="lead">Start with the code you already know. Compare it with Python, understand what works differently, and put it into practice.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" id="startBtn" href="#lesson-01">Start lesson 1.1</a>
-      <a class="jump-link" href="#curriculum">Browse the curriculum</a>
+      <a class="jump-link" href="#get-started">How the course works</a>
     </div>
     <p class="hero-note" id="homeProg">13 topics · 54 lessons · 162 exercises · 131 test-checked · 31 self-checked</p>
     <figure class="hero-preview">
@@ -418,13 +419,20 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
       </div>
     </figure>
   </section>
+  <section class="get-started">
+    <h2 id="get-started">Get started</h2>
+    <p class="section-intro">You read the lessons here and do the exercises on your computer. Setup takes about five minutes.</p>
+    <ol class="steps">
+      <li><strong>Set up once.</strong> Install <a href="https://docs.astral.sh/uv/">uv</a>, clone the course and run <code>uv sync</code>. You don’t need to install Python yourself. The <a href="https://github.com/rebp/python-for-ts-devs#getting-started">setup instructions</a> have the exact commands for each OS.</li>
+      <li><strong>Read a lesson.</strong> Each one puts TypeScript and Python side by side and explains only what’s different. Most Python examples have <strong>Run</strong> and <strong>Edit</strong> buttons, so you can try them right in the browser.</li>
+      <li><strong>Do the exercises.</strong> Run <code>uv run course.py</code>. It shows the next exercise and the file to edit, then runs its tests when you run it again. Each lesson’s <strong>Practice</strong> section has hints, solutions and explanations if you get stuck.</li>
+      <li><strong>Keep going in order.</strong> The lessons build on each other, so go in order the first time. Already know some Python? Jump to any topic in the curriculum below.</li>
+    </ol>
+    <p class="hero-note">Lesson checkmarks are saved in this browser. The exercise runner tracks its own progress separately: <code>uv run course.py --progress</code> shows it.</p>
+  </section>
   <h2 id="curriculum">Curriculum</h2>
   <p class="section-intro">If you’re new to Python, go in order. If you’re here for a refresher, jump straight to a topic.</p>
   <div class="map" id="courseMap"></div>
-  <section class="home-guide">
-    <h2>How to practice</h2>
-    <p class="section-intro">Read the lessons here and run the exercises on your computer. Follow the <a href="https://github.com/rebp/python-for-ts-devs#getting-started">setup instructions</a>, then use <code>uv run course.py</code> to find your next exercise. Lesson checkmarks are saved in this browser; the exercise runner tracks its own progress.</p>
-  </section>
 </template>
 
 <!-- ================= SECTION 1 ================= -->
@@ -450,7 +458,7 @@ if len(name) &gt; 2:
     <li><code>print()</code> is your <code>console.log()</code>, and comments start with <code>#</code>.</li>
     <li>A colon opens a block and the indented lines below it are the block. The standard is 4 spaces.</li>
     <li>Strings with an <code>f</code> prefix are template literals: <code>f"Hello, {name}"</code>.</li>
-    <li>Type <code>python3</code> in a terminal for an interactive prompt (the REPL), just like typing <code>node</code>. Exit with <code>exit()</code>.</li>
+    <li>Type <code>uv run python</code> in a terminal for an interactive prompt (the REPL), just like typing <code>node</code>. Exit with <code>exit()</code>.</li>
     <li>For real projects, install <a href="https://docs.astral.sh/uv/">uv</a>: <code>uv init my-app</code> is your <code>npm init</code>, and <code>uv run hello.py</code> runs a file.</li>
   </ul>
   <h2>See it</h2>
@@ -485,17 +493,20 @@ print("Ready.")</code></pre>
     <li class="task" data-task="01-1"><p class="task-text">Create <code>me.py</code> that prints your name on one line and your favorite language on the next. Run it with <code>uv run me.py</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>print("Ada")
 print("TypeScript")</code></pre></details>
+      <details><summary>Explanation</summary><p>Each <code>print()</code> call writes its argument and then a newline, so two calls give two lines. It’s the Python version of <code>console.log</code>. A script needs no <code>main</code> function or export: <code>uv run</code> runs the file from top to bottom.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="01-2"><p class="task-text">Store a city and a year in variables and print “I’ve lived in Lisbon since 2019” using an f-string.</p>
       <details><summary>Hint</summary><p>Put the variable names inside <code>{}</code> in a string that starts with <code>f</code>.</p></details>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>city = "Lisbon"
 year = 2019
 print(f"I've lived in {city} since {year}")</code></pre></details>
+      <details><summary>Explanation</summary><p>Variables are created by plain assignment, with no <code>let</code> or <code>const</code>. The <code>f</code> prefix turns the string into an f-string, where anything inside <code>{…}</code> is evaluated and inserted, just like <code>${…}</code> in a TypeScript template literal. The int <code>year</code> is converted to text automatically, and the apostrophe is fine because the string uses double quotes.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="01-3" data-manual><p class="task-text">Open the REPL and evaluate <code>2 ** 10</code>, <code>7 / 2</code> and <code>7 // 2</code>. Write down what each one does.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>print(2 ** 10)   # 1024: power, like Math.pow or **
 print(7 / 2)     # 3.5: division always returns a float
 print(7 // 2)    # 3: floor division, like Math.floor(7 / 2)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>**</code> raises to a power, the same as in TypeScript. Plain <code>/</code> always gives a float, even when both numbers are ints, so <code>7 / 2</code> is <code>3.5</code>. <code>//</code> is floor division and stays an int when both sides are ints. TypeScript has only one <code>number</code> type, but Python keeps <code>int</code> and <code>float</code> apart.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -562,14 +573,17 @@ price = 24.5
 quantity = 3
 total = price * quantity
 print(f"{name}: {total:.2f}")  # Desk lamp: 73.50</code></pre></details>
+      <details><summary>Explanation</summary><p>Multiplying a float by an int gives a float, so <code>total</code> is <code>73.5</code>. The format spec after the colon in <code>{total:.2f}</code> rounds it to two decimals and pads with zeros, which does the same job as <code>toFixed(2)</code> in TypeScript, but inside the f-string.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="02-2"><p class="task-text">Convert the string <code>"42"</code> to an int, add 8 and print the result. Then try <code>"42" + 8</code> and read the error message.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="error">print(int("42") + 8)  # 50
 print("42" + 8)       # TypeError: can only concatenate str (not "int") to str</code></pre></details>
+      <details><summary>Explanation</summary><p><code>int()</code> parses the string into a real integer, so the addition is arithmetic and gives <code>50</code>. Without that conversion, Python refuses to mix <code>str</code> and <code>int</code> and raises a <code>TypeError</code>. JavaScript would quietly coerce the values and return <code>"428"</code>. In Python you always have to convert explicitly.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="02-3"><p class="task-text">Convert 135 minutes into the text “2 h 15 min” using <code>//</code> and <code>%</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>minutes = 135
 print(f"{minutes // 60} h {minutes % 60} min")</code></pre></details>
+      <details><summary>Explanation</summary><p><code>minutes // 60</code> is floor division, which gives the whole hours (2). <code>minutes % 60</code> is the remainder, which gives the minutes left over (15). Both expressions go straight into the f-string. Because <code>//</code> returns an int, there’s no need for anything like <code>Math.floor</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -646,6 +660,7 @@ print(greet("Ada", **{"punctuation": "."}))  # Hello, Ada.</code></pre>
 
 print(area(3, 4))                # 12
 print(area(height=4, width=3))   # 12</code></pre></details>
+      <details><summary>Explanation</summary><p>The default <code>height: float = 1</code> makes the second parameter optional. Any parameter can also be passed by name, so <code>area(height=4, width=3)</code> works even though the order is reversed. TypeScript has no keyword arguments; the closest you get there is passing an options object.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="03-2"><p class="task-text">Write <code>average(*nums)</code> that returns the average, or 0 when called with no arguments.</p>
       <details><summary>Hint</summary><p><code>nums</code> is a tuple. An empty tuple is falsy, and <code>len()</code> gives its length.</p></details>
@@ -656,6 +671,7 @@ print(area(height=4, width=3))   # 12</code></pre></details>
 
 print(average(2, 4, 9))  # 5.0
 print(average())  # 0</code></pre></details>
+      <details><summary>Explanation</summary><p><code>*nums</code> collects every positional argument into a tuple, like a rest parameter <code>...nums</code>. An empty tuple is falsy, so <code>if not nums</code> catches the no-argument case before the division, which would otherwise raise <code>ZeroDivisionError</code>. After that, <code>sum()</code> and <code>len()</code> give the average, and <code>/</code> always returns a float.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="03-3"><p class="task-text">Write <code>make_tag(tag, text, **attrs)</code> so that <code>make_tag("a", "Home", href="/")</code> returns <code>&lt;a href="/"&gt;Home&lt;/a&gt;</code>.</p>
       <details><summary>Hint</summary><p>Loop over <code>attrs.items()</code> to build each <code>key="value"</code> pair, then join them with spaces.</p></details>
@@ -664,6 +680,7 @@ print(average())  # 0</code></pre></details>
     return f"&lt;{tag}{attr_text}&gt;{text}&lt;/{tag}&gt;"
 
 print(make_tag("a", "Home", href="/"))  # &lt;a href="/"&gt;Home&lt;/a&gt;</code></pre></details>
+      <details><summary>Explanation</summary><p><code>**attrs</code> collects any extra keyword arguments into a dict, so <code>href="/"</code> becomes <code>{"href": "/"}</code>. A generator expression turns each key/value pair from <code>.items()</code> into <code> key="value"</code>, and <code>"".join()</code> glues them together. The outer f-string then wraps the text in the opening and closing tags. The inner f-string uses single quotes so it can contain double quotes.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -750,12 +767,14 @@ print(list(range(3, 0, -1)))  # [3, 2, 1]</code></pre>
         print("Buzz")
     else:
         print(n)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>range(1, 21)</code> stops before 21, so the loop runs from 1 to 20. The order of the checks is what matters: <code>n % 15 == 0</code> comes first, because a multiple of both 3 and 5 would otherwise stop at the “Fizz” branch. Python writes <code>elif</code> where TypeScript writes <code>else if</code>, and uses indentation instead of braces.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="04-2"><p class="task-text">Given <code>scores = [72, 95, 48, 88]</code>, print each score with its position, starting at 1: “1. 72”, “2. 95”…</p>
       <details><summary>Hint</summary><p><code>enumerate()</code> takes a <code>start</code> argument.</p></details>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>scores = [72, 95, 48, 88]
 for position, score in enumerate(scores, start=1):
     print(f"{position}. {score}")</code></pre></details>
+      <details><summary>Explanation</summary><p><code>enumerate()</code> gives back <code>(index, item)</code> pairs, and the <code>for</code> loop unpacks each pair into <code>position</code> and <code>score</code>. <code>start=1</code> makes the count begin at 1 instead of 0. This replaces both a manual counter and the <code>forEach((score, i) =&gt; …)</code> pattern you’d use in TypeScript.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="04-3"><p class="task-text">Sum the numbers from 1 to 100 that are divisible by 3 or 5, first with a <code>while</code> loop, then with <code>for</code> and <code>range</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>total, n = 0, 1
@@ -770,6 +789,7 @@ for n in range(1, 101):
         total2 += n
 
 print(total, total2)  # 2418 2418</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>while</code> version has to set up, test and increment <code>n</code> by hand. <code>total, n = 0, 1</code> assigns both variables at once using tuple unpacking. The <code>for</code> version lets <code>range(1, 101)</code> handle the counter, so there’s no way to forget the increment. Both use <code>or</code>, which is Python’s word for <code>||</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -852,6 +872,7 @@ print(cart)</code></pre>
 y = [1, 2]
 print(x == y)  # True: same contents
 print(x is y)  # False: two different list objects</code></pre></details>
+      <details><summary>Explanation</summary><p><code>==</code> compares values, and for lists that means checking the contents item by item, so it returns <code>True</code>. <code>is</code> checks whether both names point to the same object in memory, much like <code>===</code> on objects in TypeScript. Two separate list literals always create two objects, so <code>x is y</code> is <code>False</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -922,6 +943,7 @@ print(deep["tags"])      # ['web']</code></pre>
 shallow = original.copy()
 shallow["tags"].append("b")
 print(original)  # {'title': 'Draft', 'tags': ['a', 'b']}  the list is shared</code></pre></details>
+      <details><summary>Explanation</summary><p><code>.copy()</code> makes a new dict, but the values inside it are the same objects as before. That means <code>shallow["tags"]</code> and <code>original["tags"]</code> are one list, and appending through the copy changes what the original shows. A shallow copy with <code>{...obj}</code> in TypeScript behaves exactly the same way.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="06-2"><p class="task-text">Repeat the task with <code>copy.deepcopy</code> and confirm the original no longer changes.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import copy
@@ -930,11 +952,13 @@ original = {"title": "Draft", "tags": ["a"]}
 deep = copy.deepcopy(original)
 deep["tags"].append("b")
 print(original)  # {'title': 'Draft', 'tags': ['a']}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>copy.deepcopy()</code> walks the whole structure and copies every nested object, so the copy gets its own <code>tags</code> list. Appending to <code>deep["tags"]</code> no longer touches the original. It’s the Python counterpart of <code>structuredClone()</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="06-3"><p class="task-text">Try to use <code>(1, 2)</code> and then <code>[1, 2]</code> as a key in a dict. Which one fails, and why?</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="error">grid = {}
 grid[(1, 2)] = "tree"   # works: tuples are immutable, so they're hashable
-grid[[1, 2]] = "rock"   # TypeError: unhashable type: 'list'</code></pre></details>
+grid[[1, 2]] = "rock"   # TypeError: cannot use 'list' as a dict key (unhashable type: 'list')</code></pre></details>
+      <details><summary>Explanation</summary><p>Dict keys must be hashable, which means their hash can never change. Tuples are immutable, so <code>(1, 2)</code> works as a key. Lists can change, so Python rejects <code>[1, 2]</code> with <code>TypeError: cannot use 'list' as a dict key (unhashable type: 'list')</code>. A JavaScript object would quietly turn either key into the string <code>"1,2"</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -1000,6 +1024,7 @@ print(first is second)  # False: separate objects</code></pre>
 
 for v in [0, "", [], [0], None]:
     print(repr(v), describe(v))</code></pre></details>
+      <details><summary>Explanation</summary><p>The conditional expression <code>a if cond else b</code> is Python’s ternary, and <code>if value</code> tests the value’s truthiness. <code>0</code>, <code>""</code>, <code>[]</code> and <code>None</code> are all falsy, but <code>[0]</code> is a non-empty list and so it’s truthy. Unlike JavaScript, an empty list is falsy in Python. <code>repr()</code> prints each value in a form that shows its type, so <code>""</code> stays visible.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="07-2"><p class="task-text">Write <code>get_port(config)</code> that returns <code>config["port"]</code> when it exists and isn’t <code>None</code>, otherwise 8080. A port of 0 must be returned as 0.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def get_port(config: dict) -&gt; int:
@@ -1007,6 +1032,7 @@ for v in [0, "", [], [0], None]:
     return port if port is not None else 8080
 
 print(get_port({}), get_port({"port": None}), get_port({"port": 0}))  # 8080 8080 0</code></pre></details>
+      <details><summary>Explanation</summary><p><code>config.get("port")</code> returns <code>None</code> when the key is missing, so a missing key and an explicit <code>None</code> end up in the same case. The explicit <code>is not None</code> check is the important part: <code>port or 8080</code> would replace a valid <code>0</code>, because <code>0</code> is falsy. Python has no <code>??</code> operator, so this conditional expression does its job.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="07-3" data-manual><p class="task-text">Explain why <code>0 or 8080</code> returns 8080, and when using <code>or</code> for defaults becomes a bug.</p>
       <details><summary>Solution</summary><p><code>or</code> returns the first truthy operand, and 0 is falsy. It’s a bug whenever a falsy value is valid: a count of 0, an empty string the user typed on purpose, an empty list. Compare with <code>None</code> instead.</p></details>
@@ -1099,6 +1125,7 @@ print(existing)  # ['typescript']</code></pre>
 
 counter = make_counter()
 print(counter(), counter(), counter())  # 1 2 3</code></pre></details>
+      <details><summary>Explanation</summary><p>The inner function <code>next_number</code> is a closure over <code>count</code>, so each counter keeps its own state. <code>nonlocal count</code> is required because <code>count += 1</code> assigns to the name. Without it, Python would treat <code>count</code> as a new local variable and raise <code>UnboundLocalError</code>. TypeScript closures can reassign outer variables without any declaration.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="08-3" data-manual><p class="task-text">Predict what happens, then run it:</p><pre><code class="language-python" data-run="error">x = 10
 
@@ -1171,7 +1198,7 @@ print(acct.total)  # 50.0</code></pre></div>
     </div>
     <figcaption>When you call <code>acct.deposit(50)</code>, Python passes <code>acct</code> as <code>self</code> automatically.</figcaption>
   </figure>
-  <aside class="trap"><strong>TS trap</strong><p>Forget <code>self</code> in a method definition and you’ll get “deposit() takes 1 positional argument but 2 were given”. The missing argument is the instance itself.</p></aside>
+  <aside class="trap"><strong>TS trap</strong><p>Forget <code>self</code> in a method definition and you’ll get “Account.deposit() takes 1 positional argument but 2 were given”. The missing argument is the instance itself.</p></aside>
   <h2>Instance and class attributes</h2>
   <p><code>self.owner</code> and <code>self._balance</code> belong to one account. An attribute defined directly in the class body, such as <code>currency = "EUR"</code>, belongs to the class (like a TypeScript <code>static</code> field). You can read it as <code>Account.currency</code> or <code>acct.currency</code> if the instance hasn’t set its own value. Put mutable state such as <code>self.transactions = []</code> in <code>__init__</code> if every account needs its own list.</p>
   <h2>Inheritance and overriding</h2>
@@ -1245,11 +1272,13 @@ print(Temperature.from_fahrenheit(68).celsius)  # 20.0</code></pre>
         if amount &gt; self._balance:
             raise ValueError("insufficient funds")
         self._balance -= amount</code></pre></details>
+      <details><summary>Explanation</summary><p>The method checks the balance first and leaves with <code>raise ValueError(...)</code>, which is Python’s version of <code>throw new Error(...)</code>. Because of that guard clause, the subtraction only runs when there’s enough money. <code>ValueError</code> is the built-in exception for an argument that has the right type but an invalid value.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="09-2"><p class="task-text">Add a <code>__repr__</code> so that <code>print(acct)</code> shows <code>Account(owner='Ada', balance=50.0)</code>.</p>
       <details><summary>Hint</summary><p>Inside an f-string, <code>{value!r}</code> uses the value’s own repr, which adds quotes around strings.</p></details>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">    def __repr__(self) -&gt; str:
         return f"Account(owner={self.owner!r}, balance={self._balance})"</code></pre></details>
+      <details><summary>Explanation</summary><p><code>print()</code> uses <code>__str__</code>, and when a class doesn’t define it, Python falls back to <code>__repr__</code>. The <code>!r</code> conversion formats <code>owner</code> with <code>repr()</code>, which adds the quotes in <code>'Ada'</code>. The result looks like the constructor call that would rebuild the object.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="09-3"><p class="task-text">Create <code>SavingsAccount(Account)</code> with an <code>add_interest(rate)</code> method, where 0.05 means 5%.</p>
       <details><summary>Hint</summary><p>There’s no extra state to initialize, so inherit <code>__init__</code> as-is. Reuse <code>self.total</code> and <code>self.deposit(...)</code> rather than changing <code>_balance</code> directly.</p></details>
@@ -1261,6 +1290,7 @@ savings = SavingsAccount("Ada")
 savings.deposit(100)
 savings.add_interest(0.05)
 print(savings.total)  # 105.0</code></pre></details>
+      <details><summary>Explanation</summary><p><code>class SavingsAccount(Account)</code> inherits everything from <code>Account</code>, like <code>extends</code> in TypeScript. <code>add_interest</code> reuses the inherited <code>deposit</code> and <code>total</code> instead of changing <code>_balance</code> directly, so any checks inside <code>deposit</code> still run. Because it adds no new state, the subclass doesn’t need its own <code>__init__</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -1350,6 +1380,7 @@ class Book:
     tags: list[str] = field(default_factory=list)
 
 print(Book("Dune", "Frank Herbert", 1965))</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@dataclass</code> reads the annotated fields and generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you. A mutable default such as <code>tags: list[str] = []</code> is rejected, because every instance would share the same list. <code>field(default_factory=list)</code> calls <code>list()</code> to create a new empty list for each instance.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="10-2"><p class="task-text">Create <code>Version(major, minor, patch)</code> with <code>order=True</code> and sort <code>[Version(1, 10, 0), Version(1, 2, 3), Version(0, 9, 9)]</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from dataclasses import dataclass
@@ -1362,6 +1393,7 @@ class Version:
 
 versions = [Version(1, 10, 0), Version(1, 2, 3), Version(0, 9, 9)]
 print(sorted(versions))  # 0.9.9, then 1.2.3, then 1.10.0</code></pre></details>
+      <details><summary>Explanation</summary><p><code>order=True</code> generates <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code>. They compare instances as tuples of their fields in the order the fields are declared, so <code>sorted()</code> works without a key function. The fields are ints, so <code>10</code> sorts after <code>2</code>. Comparing <code>"1.10.0"</code> and <code>"1.2.3"</code> as strings would get that wrong.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="10-3"><p class="task-text">Make <code>Point</code> frozen, then try <code>p.x = 5</code> and read the error.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="error">from dataclasses import dataclass
@@ -1373,6 +1405,7 @@ class Point:
 
 p = Point(1, 2)
 p.x = 5  # dataclasses.FrozenInstanceError: cannot assign to field 'x'</code></pre></details>
+      <details><summary>Explanation</summary><p><code>frozen=True</code> makes the generated class block assignment to its fields after <code>__init__</code>. Any assignment raises <code>FrozenInstanceError</code>. It’s similar to marking every field <code>readonly</code> in TypeScript, but enforced while the program runs. A frozen dataclass also gets a <code>__hash__</code>, so it can be used as a dict key or stored in a set.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -1489,6 +1522,7 @@ class Triangle:
 # inside match:
         case Triangle(base=b, height=h):
             return b * h / 2</code></pre></details>
+      <details><summary>Explanation</summary><p>The new dataclass gets its own <code>case</code> in the existing <code>match</code>. <code>Triangle(base=b, height=h)</code> is a class pattern: it checks <code>isinstance</code> and binds the two fields to <code>b</code> and <code>h</code> in a single step. The other shapes don’t need any changes.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="11-2"><p class="task-text">Write <code>handle(command: list[str])</code> that returns “Going north” for <code>["go", "north"]</code>, “Bye” for <code>["quit"]</code>, and “Unknown command” for anything else.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def handle(command: list[str]) -&gt; str:
@@ -1502,6 +1536,7 @@ class Triangle:
 
 print(handle(["go", "north"]))  # Going north
 print(handle(["quit"]))  # Bye</code></pre></details>
+      <details><summary>Explanation</summary><p>Sequence patterns match on the length and contents of the list. <code>["go", direction]</code> matches only a list of exactly two items whose first item is <code>"go"</code>, and it binds the second item to <code>direction</code>. <code>["quit"]</code> matches only a list with that single word. The wildcard <code>_</code> catches everything else, like <code>default</code> in a <code>switch</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="11-3"><p class="task-text">Create a <code>Priority</code> enum with LOW, MEDIUM and HIGH, and a function that returns how many days you have to respond: 5, 2 and 0.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from enum import Enum
@@ -1521,6 +1556,7 @@ def days_to_respond(priority: Priority) -&gt; int:
             return 0
 
 print(days_to_respond(Priority("medium")))  # 2</code></pre></details>
+      <details><summary>Explanation</summary><p><code>Priority</code> subclasses <code>Enum</code>, so its members are singletons, and <code>Priority("medium")</code> looks up a member by its value. Dotted names like <code>Priority.LOW</code> in a <code>case</code> are value patterns that compare against the constant. A bare name in a <code>case</code> would capture the value instead of comparing it. This works much like a <code>switch</code> over a string enum in TypeScript.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -1599,6 +1635,7 @@ print("name" in record, "email" in record)  # True False</code></pre>
     return words[0] if words else None
 
 print(first_word("hello world"), first_word("  "))  # hello None</code></pre></details>
+      <details><summary>Explanation</summary><p><code>str.split()</code> with no arguments splits on any run of whitespace and drops empty pieces, so blank text gives an empty list. An empty list is falsy, so the conditional expression returns <code>None</code> instead of failing with an <code>IndexError</code>. The return type <code>str | None</code> tells the type checker that callers have to handle the missing case, just like <code>string | null</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="12-2"><p class="task-text">Write <code>parse_int(s: str) -&gt; int | None</code> that returns <code>None</code> instead of raising when the text isn’t a number.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def parse_int(s: str) -&gt; int | None:
@@ -1608,6 +1645,7 @@ print(first_word("hello world"), first_word("  "))  # hello None</code></pre></d
         return None
 
 print(parse_int("42"), parse_int("abc"))  # 42 None</code></pre></details>
+      <details><summary>Explanation</summary><p><code>int()</code> raises <code>ValueError</code> when the string isn’t a valid integer, so the function catches that exact exception and returns <code>None</code>. Catching only <code>ValueError</code> means other bugs still show up. This turns an exception into a value the caller must check, which is the same idea as returning <code>null</code> after a failed <code>parseInt</code>, except that <code>parseInt</code> gives <code>NaN</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="12-3"><p class="task-text">Write <code>display_name(user: dict) -&gt; str</code> that returns the nickname, else the name, else “anonymous”.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def display_name(user: dict) -&gt; str:
@@ -1619,6 +1657,7 @@ print(parse_int("42"), parse_int("abc"))  # 42 None</code></pre></details>
 
 print(display_name({"nickname": "ada", "name": "Ada"}))  # ada
 print(display_name({}))  # anonymous</code></pre></details>
+      <details><summary>Explanation</summary><p><code>.get()</code> returns <code>None</code> for a missing key instead of raising <code>KeyError</code>. Each step uses <code>is not None</code>, so an empty nickname <code>""</code> still counts as set. In TypeScript this whole chain is <code>user.nickname ?? user.name ?? "anonymous"</code>. Python has no <code>??</code>, so it’s written out step by step. Using <code>or</code> would also skip empty strings.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -1658,7 +1697,7 @@ print(user.age)  # 36, converted to int</code></pre></div>
     <li>Python’s types are nominal by default. A <code>Protocol</code> makes them structural: any object with a <code>name: str</code> fits <code>HasName</code>, no inheritance needed.</li>
     <li>Type hints never validate at runtime. Pydantic does: it parses dicts (for example, JSON) into typed objects and raises a <code>ValidationError</code> listing every problem.</li>
     <li>By default Pydantic converts compatible values, like <code>"36"</code> to <code>36</code>. Use strict mode to refuse that.</li>
-    <li>Install it with <code>uv add pydantic</code>. FastAPI (lesson 10.1) uses it for every request.</li>
+    <li>Install it with <code>uv add pydantic</code>. FastAPI (lesson 1.10.1) uses it for every request.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -1713,6 +1752,7 @@ def total_size(items: list[Sized]) -&gt; int:
     return sum(item.size() for item in items)
 
 print(total_size([Folder(), Photo()]))</code></pre></details>
+      <details><summary>Explanation</summary><p>A <code>Protocol</code> describes a shape: any class with a matching <code>size(self) -&gt; int</code> method fits it, whether or not it inherits from it. That’s structural typing, the same way TypeScript interfaces work. The <code>...</code> body marks the method as a stub. The type checker accepts <code>Folder</code> and <code>Photo</code> in <code>list[Sized]</code> while the program runs as ordinary duck typing.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="13-2"><p class="task-text">Create a Pydantic <code>Product</code> with <code>name</code>, <code>price</code> and <code>tags</code> (default empty). Validate one good dict and one with <code>"price": "cheap"</code>, and print the error.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from pydantic import BaseModel, ValidationError
@@ -1727,6 +1767,7 @@ try:
     Product.model_validate({"name": "Lamp", "price": "cheap"})
 except ValidationError as err:
     print(err)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>BaseModel</code> uses the annotations as a schema that is checked while the program runs. <code>model_validate</code> converts compatible input, so <code>"19.9"</code> becomes the float <code>19.9</code>. A value like <code>"cheap"</code> can’t be converted, so it raises <code>ValidationError</code>, and the error lists the field path and the reason. A plain <code>[]</code> default is safe here because Pydantic copies it for each instance, unlike a dataclass. It plays the same role as Zod in TypeScript.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="13-3"><p class="task-text">Add a validator to <code>Product</code> that rejects negative prices.</p>
       <details><summary>Hint</summary><p>Use <code>@field_validator("price")</code> on a classmethod that returns the value or raises <code>ValueError</code>.</p></details>
@@ -1748,8 +1789,13 @@ try:
     Product(name="Lamp", price=-1)
 except ValueError as err:
     print(err.errors()[0]["msg"])  # Value error, price must be 0 or more</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@field_validator("price")</code> registers a class method that runs after the normal type check and receives the value that has already been converted to a float. Raising <code>ValueError</code> inside it turns into a <code>ValidationError</code>. Returning the value keeps it, unchanged or adjusted. The <code>except ValueError</code> works because <code>ValidationError</code> is a subclass of <code>ValueError</code>, and <code>err.errors()</code> gives the structured details.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.pydantic.dev/">pydantic</a>: data validation with type hints</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="14" data-section="3" data-title="Typing in depth" data-summary="Generics, literal unions, typed dicts, function types and strict checking: the TypeScript type system, in Python.">
@@ -1793,7 +1839,7 @@ class Box[T]:
 
 print(first([3, 1, 2]), Box("hi").value)  # 3 hi</code></pre></div>
   </div>
-  <p class="run">Check it with <code>uv run mypy --strict types_demo.py</code>. In VS Code, Pylance shows the same kind of errors as you type.</p>
+  <p class="run">Check it with <code>uvx mypy --strict types_demo.py</code>. In VS Code, Pylance shows the same kind of errors as you type.</p>
   <h2>What’s different</h2>
   <ul class="points">
     <li>Generics use square brackets: <code>def first[T](...)</code> and <code>class Box[T]</code> (Python 3.12 and later). Older code declares <code>T = TypeVar("T")</code> and writes <code>class Box(Generic[T])</code>. It means the same thing, and you’ll see it a lot.</li>
@@ -1845,7 +1891,7 @@ def arrow(order: Order) -&gt; str:
 
 
 print(arrow("desc"))  # down</code></pre>
-  <p>Save this as <code>order.py</code> and run <code>uv run mypy --strict order.py</code>. Then add <code>"none"</code> to the alias without adding a case: mypy flags the call to <code>assert_never()</code>. Parse or validate external input before calling this function; the alias itself doesn’t reject bad input.</p>
+  <p>Save this as <code>order.py</code> and run <code>uvx mypy --strict order.py</code>. Then add <code>"none"</code> to the alias without adding a case: mypy flags the call to <code>assert_never()</code>. Parse or validate external input before calling this function; the alias itself doesn’t reject bad input.</p>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="14-1"><p class="task-text">Write a generic <code>group_by(items, key)</code>, like lodash’s <code>groupBy</code>, typed so that mypy knows <code>group_by(["a", "bb"], len)</code> is a <code>dict[int, list[str]]</code>.</p>
@@ -1860,6 +1906,7 @@ def group_by[T, K](
     return groups
 
 print(group_by([1, 2, 3, 4], lambda n: n % 2))  # {1: [1, 3], 0: [2, 4]}</code></pre></details>
+      <details><summary>Explanation</summary><p>The PEP 695 syntax <code>def group_by[T, K](…)</code> declares two type parameters, just like <code>function groupBy&lt;T, K&gt;(…)</code> in TypeScript. Because <code>key</code> is a <code>Callable[[T], K]</code>, mypy infers <code>K</code> from whatever the key function returns, so passing <code>len</code> makes it <code>int</code>. Inside, <code>setdefault</code> returns the existing list for a key or inserts and returns a new empty one, so a single line both creates the group and appends to it.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="14-2"><p class="task-text">Type a <code>sort_users(users, order)</code> function with a <code>Literal</code> alias for the order and a <code>TypedDict</code> for users with an optional <code>email</code>. Because hints aren’t checked at runtime, it must still reject <code>"up"</code> with a <code>ValueError</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from typing import Literal, NotRequired, TypedDict
@@ -1879,6 +1926,7 @@ def sort_users(users: list[User], order: Order) -&gt; list[User]:
 
 users: list[User] = [{"name": "Ada", "age": 36}, {"name": "Tom", "age": 12}]
 print([u["name"] for u in sort_users(users, "asc")])  # ['Tom', 'Ada']</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>type Order = Literal["asc", "desc"]</code> alias plays the role of a TypeScript string-literal union, and <code>User</code> is a <code>TypedDict</code> where <code>NotRequired[str]</code> marks <code>email</code> as optional, like <code>email?: string</code>. Since Python never checks hints at runtime, the explicit <code>if order not in (…)</code> guard is what actually rejects <code>"up"</code>. Sorting uses <code>sorted</code> with a <code>key</code> on <code>"age"</code> and turns <code>reverse</code> on only when the order is <code>"desc"</code>, returning a new list.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="14-3"><p class="task-text">Make a generic <code>Stack[T]</code> class whose <code>push</code> returns <code>Self</code> so calls chain, with <code>pop</code>, <code>peek</code> and <code>len()</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from typing import Self
@@ -1904,6 +1952,7 @@ class Stack[T]:
 
 stack = Stack[int]().push(1).push(2)
 print(stack.pop(), stack.peek(), len(stack))  # 2 1 1</code></pre></details>
+      <details><summary>Explanation</summary><p><code>class Stack[T]</code> makes the class generic, and annotating <code>_items</code> as <code>list[T]</code> ties every method to that type. <code>push</code> returns <code>self</code> typed as <code>Self</code>, which is what lets <code>.push(1).push(2)</code> chain and keeps the right type for subclasses, like returning <code>this</code> in TypeScript. <code>pop</code> raises a clear <code>IndexError</code> on an empty stack, <code>peek</code> returns <code>None</code> instead, and defining <code>__len__</code> is what makes the built-in <code>len(stack)</code> work.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2004,6 +2053,7 @@ class Playlist:
 
 mix = Playlist(["a", "b"]) + Playlist(["c"])
 print(mix, len(mix), mix[0], "c" in mix)  # Playlist(['a', 'b', 'c']) 3 a True</code></pre></details>
+      <details><summary>Explanation</summary><p>Each built-in behavior maps to a dunder method: <code>__len__</code> for <code>len()</code>, <code>__iter__</code> for <code>for</code> loops, <code>__getitem__</code> for <code>mix[0]</code>, <code>__contains__</code> for <code>in</code>, <code>__add__</code> for <code>+</code> and <code>__repr__</code> for printing. Storing the songs as a tuple means nothing can mutate them, and <code>__add__</code> builds a brand-new <code>Playlist</code> from the concatenated tuples, so both inputs stay unchanged. Returning <code>NotImplemented</code> for a non-<code>Playlist</code> lets Python try the other operand and then raise a proper <code>TypeError</code>. TypeScript has no equivalent of these protocol hooks.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="datamodel-2"><p class="task-text">Implement case-insensitive equality and hashing for the frozen <code>CaseKey</code>.</p>
       <details><summary>Hint</summary><p>Use <code>casefold()</code> in both methods and <code>NotImplemented</code> for other types.</p></details>
@@ -2108,6 +2158,7 @@ def longest[T: Sized](items: Sequence[T]) -&gt; T:
     return max(items, key=len)
 
 print(longest(["hi", "hello", "hey"]))  # hello</code></pre></details>
+      <details><summary>Explanation</summary><p>The bound <code>[T: Sized]</code> says <code>T</code> can be any type that supports <code>len()</code>, like <code>T extends { length: number }</code> in TypeScript, while still returning the caller’s exact type (<code>str</code> here). <code>max</code> with <code>key=len</code> compares by length and keeps the first item when lengths tie, which gives “first longest” for free. On an empty sequence <code>max</code> raises <code>ValueError</code> on its own, so no extra check is needed.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="generics-2"><p class="task-text">Write a typed <code>twice</code> decorator that calls its function twice and returns both results, without losing its parameters or metadata.</p>
       <details><summary>Hint</summary><p>Use <code>**P</code>, <code>P.args</code>, <code>P.kwargs</code> and <code>@wraps</code>.</p></details>
@@ -2121,6 +2172,7 @@ def twice[**P, R](function: Callable[P, R]) -&gt; Callable[P, tuple[R, R]]:
     return wrapper
 
 print(twice(str.upper)("hi"))  # ('HI', 'HI')</code></pre></details>
+      <details><summary>Explanation</summary><p><code>[**P, R]</code> declares a <code>ParamSpec</code> <code>P</code> that captures the wrapped function’s full parameter list, and <code>R</code> for its return type. Typing the wrapper’s arguments as <code>*args: P.args, **kwargs: P.kwargs</code> means the decorated function keeps exactly the same signature for mypy, while the return type changes to <code>tuple[R, R]</code>. <code>@wraps(function)</code> copies the name, docstring and other metadata onto the wrapper so it doesn’t show up as <code>wrapper</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="generics-3" data-manual><p class="task-text">Write an <code>is_text</code> predicate for <code>str | int</code>. What does a checker infer in each branch, and what performs the runtime check?</p>
       <details><summary>Hint</summary><p>Return <code>isinstance(value, str)</code> and annotate the result as <code>TypeIs[str]</code>.</p></details>
@@ -2199,11 +2251,13 @@ print(scores[0])   # ('Ada', 8)</code></pre>
     return [items[-1], *items[1:-1], items[0]]
 
 print(swap_ends([1, 2, 3, 4]))  # [4, 2, 3, 1]</code></pre></details>
+      <details><summary>Explanation</summary><p>The list literal <code>[items[-1], *items[1:-1], items[0]]</code> builds a new list: the last item, the unpacked middle slice, then the first item, much like <code>[last, ...middle, first]</code> in TypeScript. Negative indexes count from the end, and slicing always returns a copy, so the input is never touched. Lists shorter than two are returned as a copy with <code>items[:]</code>, which also avoids duplicating a single item.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="15-2"><p class="task-text">Sort <code>["kiwi", "banana", "fig", "apple"]</code> by length, then by length from longest to shortest.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>words = ["kiwi", "banana", "fig", "apple"]
 print(sorted(words, key=len))                # ['fig', 'kiwi', 'apple', 'banana']
 print(sorted(words, key=len, reverse=True))  # ['banana', 'apple', 'kiwi', 'fig']</code></pre></details>
+      <details><summary>Explanation</summary><p><code>sorted</code> returns a new list and takes a <code>key</code> function instead of a comparator, so passing <code>len</code> sorts by each word’s length. <code>reverse=True</code> flips the order for longest first. Python’s sort is stable, so words of equal length would keep their original relative order.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="15-3"><p class="task-text">Write <code>stats(nums)</code> that returns a tuple <code>(minimum, maximum, average)</code>, and unpack the result into three variables.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def stats(nums: list[float]) -&gt; tuple[float, float, float]:
@@ -2211,6 +2265,7 @@ print(sorted(words, key=len, reverse=True))  # ['banana', 'apple', 'kiwi', 'fig'
 
 low, high, avg = stats([4, 8, 15, 16, 23, 42])
 print(low, high, avg)  # 4 42 18.0</code></pre></details>
+      <details><summary>Explanation</summary><p>Writing <code>return min(nums), max(nums), …</code> with commas returns a tuple without needing parentheses, using the built-ins <code>min</code>, <code>max</code> and <code>sum</code>. The caller unpacks it in one line with <code>low, high, avg = …</code>, like array destructuring in TypeScript, and the number of names must match the tuple length. The <code>/</code> operator always produces a float, which is why the average prints as <code>18.0</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2278,17 +2333,20 @@ print(payload.decode("utf-8"))  # café</code></pre>
     return "-".join(cleaned.split())
 
 print(slugify("Hello World, Python!"))  # hello-world-python</code></pre></details>
+      <details><summary>Explanation</summary><p>The generator expression lowercases the text and keeps only characters that pass <code>isalnum()</code> or <code>isspace()</code>, so punctuation like the comma and <code>!</code> disappears. Then <code>cleaned.split()</code> with no argument splits on any run of whitespace and drops empty pieces, and <code>"-".join(…)</code> glues the words with hyphens. This avoids the doubled or trailing hyphens a naive <code>replace(" ", "-")</code> would leave.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="16-2"><p class="task-text">Count the vowels in a sentence, ignoring case.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def count_vowels(text: str) -&gt; int:
     return sum(1 for ch in text.lower() if ch in "aeiou")
 
 print(count_vowels("Python for TypeScript developers"))  # 8</code></pre></details>
+      <details><summary>Explanation</summary><p>The text is lowercased once so <code>"A"</code> and <code>"a"</code> count the same, and <code>ch in "aeiou"</code> uses substring membership on a string as a quick vowel check. <code>sum(1 for … if …)</code> adds a 1 for each match without building a list, similar to <code>filter(...).length</code> in TypeScript but lazier.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="16-3"><p class="task-text">Print a small table: names left-aligned in 10 characters, prices right-aligned in 8 characters with 2 decimals.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>items = [("Lamp", 19.9), ("Desk", 249), ("Pen", 1.5)]
 for name, price in items:
     print(f"{name:&lt;10}{price:&gt;8.2f}")</code></pre></details>
+      <details><summary>Explanation</summary><p>The format spec after the colon in an f-string controls layout: <code>&lt;10</code> left-aligns the name in a 10-character field, and <code>&gt;8.2f</code> right-aligns the price in 8 characters as a fixed-point number with 2 decimals. Because of <code>f</code>, the integer <code>249</code> still prints as <code>249.00</code>. Unpacking <code>for name, price in items</code> pulls each tuple apart in the loop header.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2367,6 +2425,7 @@ for word in sentence.split():
 print(counts)
 
 print(Counter(sentence.split()).most_common(2))  # [('the', 3), ('and', 2)]</code></pre></details>
+      <details><summary>Explanation</summary><p>The plain-dict version uses <code>counts.get(word, 0)</code> to fall back to 0 for unseen words, avoiding a <code>KeyError</code>, then stores the incremented count. <code>Counter</code> does the same counting in one call when you pass it the list of words, and <code>most_common(2)</code> returns the top two <code>(word, count)</code> pairs sorted by count. <code>split()</code> with no argument splits on whitespace.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="17-2"><p class="task-text">Group <code>["apple", "avocado", "banana", "blueberry", "cherry"]</code> by first letter.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from collections import defaultdict
@@ -2375,6 +2434,7 @@ groups: defaultdict[str, list[str]] = defaultdict(list)
 for word in ["apple", "avocado", "banana", "blueberry", "cherry"]:
     groups[word[0]].append(word)
 print(dict(groups))</code></pre></details>
+      <details><summary>Explanation</summary><p><code>defaultdict(list)</code> calls <code>list()</code> to create an empty list the first time a missing key is accessed, so <code>groups[word[0]].append(word)</code> works without checking whether the key exists. <code>word[0]</code> is the first character, used as the group key. Wrapping the result in <code>dict(…)</code> just gives a plain dict with a cleaner printout.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="17-3"><p class="task-text">Given two lists of user IDs, find the users in both, only in the first, and in either.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>week1 = [1, 2, 3, 5, 8]
@@ -2383,6 +2443,7 @@ a, b = set(week1), set(week2)
 print(a &amp; b)  # {8, 2, 3}  in both (sets have no fixed order)
 print(a - b)  # {1, 5}     only in week 1
 print(a | b)  # all of them</code></pre></details>
+      <details><summary>Explanation</summary><p>Converting both lists to sets removes duplicates and enables set operators: <code>&amp;</code> is the intersection (in both), <code>-</code> the difference (only in the first) and <code>|</code> the union (in either). These are built into Python’s <code>set</code>, whereas TypeScript’s <code>Set</code> only gained comparable methods recently. Sets are unordered, so the printed order can vary.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2459,6 +2520,7 @@ def clean_lines(lines: Iterable[str]) -&gt; list[str]:
     return [cleaned for line in lines if (cleaned := line.strip())]
 
 print(clean_lines(["  a ", "", "b"]))  # ['a', 'b']</code></pre></details>
+      <details><summary>Explanation</summary><p>The walrus operator <code>:=</code> assigns <code>line.strip()</code> to <code>cleaned</code> inside the <code>if</code> clause and also returns it, so each line is stripped only once. An empty string is falsy, so blank lines are filtered out, and the same <code>cleaned</code> value is reused as the output expression. Without <code>:=</code> you would either call <code>strip()</code> twice or write a full loop.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="smallfeatures-2"><p class="task-text">Find the first matching index in an iterable, or return <code>None</code>, using <code>for...else</code>.</p>
       <details><summary>Hint</summary><p>Break on a match; the <code>else</code> handles exhaustion.</p></details>
@@ -2474,6 +2536,7 @@ def find_index(values: Iterable[str], target: str) -&gt; int | None:
 
 print(find_index(["a", "b"], "b"))  # 1
 print(find_index([], "z"))  # None</code></pre></details>
+      <details><summary>Explanation</summary><p>A loop’s <code>else</code> block runs only when the loop finishes without hitting <code>break</code>, so here it means “no match found” and returns <code>None</code>. When a match is found, <code>break</code> skips the <code>else</code> and execution reaches <code>return index</code>; this works because loop variables in Python stay in scope after the loop, unlike <code>let</code> in a TypeScript <code>for</code>. <code>enumerate</code> supplies the index alongside each value.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="smallfeatures-3" data-manual><p class="task-text">Predict the types of <code>(1)</code> and <code>(1,)</code>, unpack a first, middle and last value, and choose a record type for an immutable point, a mutable record and a JSON-shaped dict.</p>
       <details><summary>Hint</summary><p>The comma makes the tuple; <code>*middle</code> collects a list.</p></details>
@@ -2567,6 +2630,7 @@ print(parse_port("8080"))  # 8080</code></pre>
 
 print(safe_divide(6, 3))  # 2.0
 print(safe_divide(1, 0))  # None</code></pre></details>
+      <details><summary>Explanation</summary><p>The division sits in a <code>try</code> block, and <code>except ZeroDivisionError</code> catches only that specific error and returns <code>None</code>. This matters because Python raises on <code>1 / 0</code> instead of returning <code>Infinity</code> like JavaScript. The return type <code>float | None</code> tells callers they must handle the missing result.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="18-2"><p class="task-text">Create an <code>InsufficientFunds</code> exception that stores the missing amount, and raise it from <code>Account.withdraw</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>class InsufficientFunds(Exception):
@@ -2587,6 +2651,7 @@ try:
     Account(50).withdraw(80)
 except InsufficientFunds as err:
     print(err, err.missing)  # missing 30.00 30</code></pre></details>
+      <details><summary>Explanation</summary><p>Subclassing <code>Exception</code> creates a custom error type, and calling <code>super().__init__(…)</code> with a formatted message sets what <code>str(err)</code> prints. The missing amount is also stored as an attribute, so handlers can read <code>err.missing</code> as data instead of parsing the message. <code>withdraw</code> raises it with the shortfall, and <code>except InsufficientFunds as err</code> catches only this type, unlike TypeScript’s untyped <code>catch</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="18-3"><p class="task-text">Sum <code>["1", "x", "3", ""]</code>, skipping values that aren’t numbers and printing a warning for each one.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def sum_valid(values: list[str]) -&gt; int:
@@ -2599,6 +2664,7 @@ except InsufficientFunds as err:
     return total
 
 print(sum_valid(["1", "x", "3", ""]))  # 4</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>try</code> sits inside the loop, so a bad value only skips that one item rather than ending the whole sum. <code>int(value)</code> raises <code>ValueError</code> for both <code>"x"</code> and the empty string, whereas JavaScript’s <code>Number("")</code> would silently give 0. The <code>!r</code> conversion prints the value with its quotes, which makes the empty string visible in the warning.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2660,6 +2726,7 @@ def apply_discount(price: float, percent: float) -&gt; float:
 # main.py
 from shop.pricing import apply_discount
 print(apply_discount(80, 25))  # 60.0</code></pre></details>
+      <details><summary>Explanation</summary><p>The function lives in <code>shop/pricing.py</code>, so its import path is <code>shop.pricing</code>: folders and files become dotted module names instead of relative file paths like in TypeScript. <code>main.py</code> sits next to the <code>shop</code> folder, so <code>from shop.pricing import apply_discount</code> resolves from the project root. The function converts the percentage to a multiplier and uses <code>round(…, 2)</code> to keep the result at cents.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="19-2"><p class="task-text">Add an <code>if __name__ == "__main__":</code> demo to <code>pricing.py</code>. Run the file directly, then run <code>main.py</code>, and check when the demo prints.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>def apply_discount(price: float, percent: float) -&gt; float:
@@ -2671,12 +2738,14 @@ if __name__ == "__main__":
 
 # uv run python -m shop.pricing  prints the demo
 # uv run main.py                 doesn't</code></pre></details>
+      <details><summary>Explanation</summary><p>Python sets <code>__name__</code> to <code>"__main__"</code> only for the module being run directly; when the module is imported, <code>__name__</code> is its module name, such as <code>"shop.pricing"</code>. So running <code>python -m shop.pricing</code> prints the demo, while running <code>main.py</code>, which only imports it, skips that block. This lets a file be both a reusable module and a runnable script.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="19-3"><p class="task-text">Re-export <code>apply_discount</code> in <code>shop/__init__.py</code> so that <code>from shop import apply_discount</code> works.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code"># shop/__init__.py
 from .pricing import apply_discount
 
 __all__ = ["apply_discount"]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>shop/__init__.py</code> runs when the package is imported, so the relative import <code>from .pricing import apply_discount</code> makes the function available as an attribute of <code>shop</code> itself. This works like an <code>index.ts</code> barrel file that re-exports from submodules. <code>__all__</code> lists the public names, which controls <code>from shop import *</code> and tells linters the import is an intentional re-export.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2692,7 +2761,7 @@ npx some-tool</code></pre></div>
     <div class="pane py"><div class="pane-head">Terminal (uv)</div><pre><code class="language-bash">uv init my-app
 uv add pydantic
 uv add --dev pytest
-uv run main.py
+uv run my-app
 uvx some-tool</code></pre></div>
   </div>
   <h2>What’s different</h2>
@@ -2716,7 +2785,7 @@ uvx some-tool</code></pre></div>
       <span>npmjs.com</span><span>pypi.org</span>
       <span>.nvmrc</span><span>.python-version</span>
     </div>
-    <figcaption>uv also installs Python itself: <code>uv python install 3.13</code>, much like nvm.</figcaption>
+    <figcaption>uv also installs Python itself: <code>uv python install 3.15</code>, much like nvm.</figcaption>
   </figure>
   <aside class="trap"><strong>TS trap</strong><p>Running <code>pip install</code> outside an environment installs into the system Python, and many systems block it. Always work inside a project with its own environment.</p></aside>
   <h2>Change dependencies or reproduce them</h2>
@@ -2724,23 +2793,30 @@ uvx some-tool</code></pre></div>
   <p>In CI, use <code>uv sync --locked</code> to fail if <code>uv.lock</code> is out of date rather than silently resolving a new environment. Keep <code>pyproject.toml</code> and <code>uv.lock</code> in the same change when you add or update a dependency.</p>
   <h2>Practice</h2>
   <ol class="tasks">
-    <li class="task" data-task="20-1" data-manual><p class="task-text">Install uv, run <code>uv init hello-uv</code>, and run the generated <code>main.py</code> with <code>uv run main.py</code>.</p>
+    <li class="task" data-task="20-1" data-manual><p class="task-text">Install uv, run <code>uv init hello-uv</code>, go into the new <code>hello-uv</code> folder, and run it with <code>uv run hello-uv</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-bash">uv init hello-uv
 cd hello-uv
-uv run main.py   # prints "Hello from hello-uv!"</code></pre></details>
+uv run hello-uv   # prints "Hello from hello-uv!"</code></pre></details>
+      <details><summary>Explanation</summary><p><code>uv init hello-uv</code> creates a project folder with a <code>pyproject.toml</code>, a <code>src/hello_uv/</code> package with a <code>main()</code> function, and related files, similar to <code>npm init</code>. The <code>[project.scripts]</code> table in <code>pyproject.toml</code> maps the <code>hello-uv</code> command to that function, like <code>bin</code> in <code>package.json</code>. <code>uv run hello-uv</code> creates the virtual environment if needed, installs the project into it and runs the command, so you never activate anything by hand.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
-    <li class="task" data-task="20-2" data-manual><p class="task-text">Add the <code>httpx</code> package, open <code>pyproject.toml</code>, and find where it was recorded. Then write a script that prints the status code of a request to <code>https://example.com</code>.</p>
-      <details><summary>Solution</summary><pre><code class="language-python" data-static="network"># after: uv add httpx  (it appears under [project] dependencies)
-import httpx
+    <li class="task" data-task="20-2" data-manual><p class="task-text">Add the <code>httpx2</code> package, open <code>pyproject.toml</code>, and find where it was recorded. Then write a script that prints the status code of a request to <code>https://example.com</code>.</p>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="network"># after: uv add httpx2  (it appears under [project] dependencies)
+import httpx2
 
-response = httpx.get("https://example.com")
+response = httpx2.get("https://example.com")
 print(response.status_code)  # 200</code></pre></details>
+      <details><summary>Explanation</summary><p><code>uv add httpx2</code> installs the package, records it under <code>dependencies</code> in the <code>[project]</code> table of <code>pyproject.toml</code> and updates the lock file, much like <code>npm install</code> updating <code>package.json</code> and <code>package-lock.json</code>. <code>httpx2.get</code> makes a synchronous request and returns a response object, and its <code>status_code</code> attribute holds the HTTP status. Unlike <code>fetch</code>, no <code>await</code> is needed here.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="20-3" data-manual><p class="task-text">Add pytest as a development dependency and run it. With no tests yet, read what it reports.</p>
       <details><summary>Solution</summary><pre><code class="language-bash">uv add --dev pytest
 uv run pytest     # "no tests ran", which is expected for now</code></pre></details>
+      <details><summary>Explanation</summary><p><code>uv add --dev pytest</code> records pytest as a development dependency, the equivalent of <code>npm install -D</code>, so it isn’t part of what your package needs at runtime. <code>uv run pytest</code> runs it inside the project environment; with no test files it finds nothing to collect and reports that no tests ran, which confirms the setup works.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://pypi.org/project/httpx2/">httpx2</a>: HTTP client</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="21" data-section="5" data-title="Linting, formatting and type checking" data-summary="ruff replaces ESLint and Prettier; mypy or pyright replace tsc.">
@@ -2759,7 +2835,7 @@ uv run mypy --strict .</code></pre></div>
     return sum(prices)
 
 total(["1.5", "2"])
-# mypy: Argument 1 to "total" has incompatible type "list[str]"; expected "list[float]"</code></pre>
+# mypy: List item 0 has incompatible type "str"; expected "float"</code></pre>
   <h2>What’s different</h2>
   <ul class="points">
     <li>ruff is a linter and formatter in one tool, and it’s extremely fast. <code>ruff check --fix</code> fixes what it can automatically.</li>
@@ -2799,6 +2875,7 @@ uv run mypy app.py</code></pre>
 
 greet(42)  # mypy: incompatible type "int"; expected "str"
 greet("42")  # fixed</code></pre></details>
+      <details><summary>Explanation</summary><p><code>greet</code> is annotated to take a <code>str</code>, so passing <code>42</code> makes mypy report an incompatible argument type before the code runs, just as <code>tsc</code> would. At runtime Python doesn’t check hints, so the call only fails when <code>"Hi " + 42</code> raises a <code>TypeError</code>. Passing the string <code>"42"</code> fixes it, and <code>--strict</code> turns on extra checks such as requiring annotations everywhere.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="21-2" data-manual><p class="task-text">Create a file with an unused import and an unused variable. Run <code>ruff check .</code>, then <code>ruff check --fix .</code>, and compare.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import os        # F401: imported but unused, removed by --fix
@@ -2808,6 +2885,7 @@ def f() -&gt; None:
 
 f()
 print("ran without errors")  # ruff still reports both</code></pre></details>
+      <details><summary>Explanation</summary><p>The code runs fine, but ruff reports two lint rules: <code>F401</code> for the unused <code>os</code> import and <code>F841</code> for the unused local <code>x</code>. <code>--fix</code> removes the unused import automatically because that is always safe, but leaves the variable for you, since deleting an assignment could drop a side effect. It is the Python equivalent of ESLint’s <code>no-unused-vars</code> with <code>--fix</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="21-3" data-manual><p class="task-text">Configure ruff in <code>pyproject.toml</code> to allow lines up to 100 characters and to also check import sorting.</p>
       <details><summary>Solution</summary><pre><code class="language-toml">[tool.ruff]
@@ -2815,6 +2893,7 @@ line-length = 100
 
 [tool.ruff.lint]
 extend-select = ["I"]   # "I" = isort rules for import order</code></pre></details>
+      <details><summary>Explanation</summary><p><code>line-length</code> under <code>[tool.ruff]</code> raises the limit used by both the linter and the formatter to 100 characters. Under <code>[tool.ruff.lint]</code>, <code>extend-select</code> adds the <code>"I"</code> (isort) rules on top of ruff’s defaults rather than replacing them, which is what <code>select</code> would do. Ruff then flags unsorted imports, and <code>ruff check --fix</code> can reorder them.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -2900,6 +2979,7 @@ from slugify import slugify
 ])
 def test_slugify(text, expected):
     assert slugify(text) == expected</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@pytest.mark.parametrize</code> takes the argument names as one comma-separated string and a list of tuples, and runs <code>test_slugify</code> once per tuple, each reported as its own test, like <code>test.each</code> in Jest or Vitest. The cases cover a basic phrase, extra surrounding and inner whitespace, and punctuation next to digits. Plain <code>assert</code> is all you need, since pytest rewrites it to show both values on failure.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="22-2"><p class="task-text">Write an <code>account</code> fixture that returns an <code>Account</code> with 100 deposited, and two tests that use it.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="tests">import pytest
@@ -2918,13 +2998,19 @@ def test_deposit(account):
 def test_withdraw(account):
     account.withdraw(30)
     assert account.total == 70</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@pytest.fixture</code> turns <code>account</code> into a setup function, and pytest injects its return value into any test that has a parameter with the same name. The fixture runs again for each test, so every test gets a fresh <code>Account</code> with 100 and the deposit in one test can’t affect the withdrawal in the other. This replaces <code>beforeEach</code> with explicit, per-test dependencies.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="22-3"><p class="task-text">Test that withdrawing more than the balance raises an error, and check the error message too.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="tests">def test_withdraw_too_much(account):
     with pytest.raises(ValueError, match="insufficient"):
         account.withdraw(1000)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>pytest.raises(ValueError)</code> used as a context manager makes the test pass only if the block raises that exception type, like <code>expect(() =&gt; …).toThrow()</code>. The <code>match</code> argument is a regular expression searched in the error message, so <code>"insufficient"</code> only needs to appear somewhere in it. The test reuses the <code>account</code> fixture, so it starts with a balance of 100.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.pytest.org/">pytest</a>: test runner</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="23" data-section="6" data-title="Mocking and test doubles" data-summary="unittest.mock, patch and monkeypatch for jest.fn() and vi.mock users, and when a fake is better.">
@@ -2981,7 +3067,7 @@ def test_report(fake_fetch):
     <li><code>patch("module.name")</code> replaces a name for the length of a <code>with</code> block or a decorated test, then puts the original back. Nothing is hoisted, and there’s nothing to reset between tests.</li>
     <li>A plain <code>Mock</code> happily accepts methods that don’t exist. <code>create_autospec(PaymentGateway)</code>, or <code>patch(..., autospec=True)</code>, copies the real class’s methods and signatures, so a renamed method or wrong arguments fail the test.</li>
     <li>pytest’s <code>monkeypatch</code> fixture does the same for simple cases: <code>monkeypatch.setattr(obj, "name", value)</code> and <code>monkeypatch.setenv("API_KEY", "test")</code>, all undone after the test.</li>
-    <li>Often the best mock is none at all. Pass dependencies in as parameters and give tests a small working fake. It’s the same idea as <code>Depends</code> and <code>dependency_overrides</code> in lesson 36.</li>
+    <li>Often the best mock is none at all. Pass dependencies in as parameters and give tests a small working fake. It’s the same idea as <code>Depends</code> and <code>dependency_overrides</code> in lesson 10.5.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -3033,6 +3119,7 @@ def test_declined_card():
     gateway = Mock()
     gateway.charge.side_effect = PaymentDeclined()
     assert checkout(19.99, gateway) == "declined"</code></pre></details>
+      <details><summary>Explanation</summary><p>A <code>Mock</code> accepts any attribute or call, so it can stand in for the gateway without a real payment service. Setting <code>charge.return_value</code> controls what <code>checkout</code> receives, and <code>assert_called_once_with(1999)</code> checks that it called <code>charge</code> exactly once with the amount in cents. Assigning an exception to <code>side_effect</code> makes the call raise it instead, which simulates a declined card so the test can check the <code>"declined"</code> result.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="23-2"><p class="task-text">Test <code>describe(city)</code>, which calls a <code>fetch_temperature</code> it imported with <code>from ... import</code>. Patch it in the right place, and cover a warm day, a cold day and exactly 20°C.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="tests">TARGET = "ex23_weather_report.fetch_temperature"
@@ -3049,6 +3136,7 @@ def test_cold_day(fake_fetch):
 def test_twenty_degrees_is_warm(monkeypatch):
     monkeypatch.setattr(TARGET, lambda city: 20.0)
     assert describe("Rome") == "Rome: 20°C, warm"</code></pre></details>
+      <details><summary>Explanation</summary><p>Because <code>describe</code>’s module did <code>from … import fetch_temperature</code>, it holds its own reference to the function, so the patch must target the name in that module (<code>ex23_weather_report.fetch_temperature</code>), not where it was originally defined. The three tests show three ways to do it: <code>patch</code> as a context manager returning a fake you can assert on, <code>patch</code> as a decorator that passes the mock in as an argument, and pytest’s <code>monkeypatch.setattr</code> with a lambda, all undone automatically after the test. The cases check rounding (<code>23.6</code> becomes <code>24</code>), a cold day and the 20°C boundary counting as warm.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="23-3"><p class="task-text">Write a <code>FakeMailer</code> that records what it sends in a <code>sent</code> list and raises <code>MailError</code> for chosen addresses, so tests can check results instead of calls.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from collections.abc import Iterable
@@ -3071,8 +3159,13 @@ class FakeMailer:
 mailer = FakeMailer(fail_for=["bad@example.com"])
 mailer.send("ada@example.com", "Hi")
 print(mailer.sent)  # [('ada@example.com', 'Hi')]</code></pre></details>
+      <details><summary>Explanation</summary><p>The fake keeps its own state instead of recording calls: every successful <code>send</code> appends a <code>(to, subject)</code> tuple to <code>sent</code>, and addresses passed in <code>fail_for</code> raise <code>MailError</code> before anything is stored. Converting <code>fail_for</code> to a <code>set</code> makes the membership check fast and accepts any iterable, and the default <code>()</code> is an immutable tuple, so it avoids the shared-mutable-default trap. Tests then assert on <code>mailer.sent</code> directly, much like checking a hand-written fake in TypeScript rather than inspecting <code>jest.fn()</code> call records.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.pytest.org/">pytest</a>: test runner</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="coverage" data-section="6" data-title="Coverage and property-based tests" data-summary="Measure branches with pytest-cov and find unexpected inputs with Hypothesis.">
@@ -3152,6 +3245,7 @@ test_clamp()</code></pre>
     return value
 
 print(clamp(15, 0, 10), clamp(-3, 0, 10), clamp(5, 0, 10))  # 10 0 5</code></pre></details>
+      <details><summary>Explanation</summary><p>The fixed <code>clamp</code> first rejects an impossible range with <code>ValueError</code>, then checks the lower bound, then the upper bound, and only returns <code>value</code> unchanged when it sits inside both. Because each branch returns immediately, a value below <code>lower</code> can never fall through to the upper-bound check. The property test explores far more inputs than the hand-picked examples, and its shrunk counterexample points straight at the smallest input where a branch returned the wrong bound.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="coverage-2"><p class="task-text">Write a Hypothesis property showing that whitespace normalization preserves a list of words in order. The runner checks it against both working and broken code.</p>
       <details><summary>Hint</summary><p>Join generated words with mixed whitespace, then compare the result to the same words joined by one space.</p></details>
@@ -3167,12 +3261,18 @@ def test_words(words: list[str]) -&gt; None:
     assert normalize(" \t".join(words)) == " ".join(words)
 
 test_words()</code></pre></details>
+      <details><summary>Explanation</summary><p>The strategy generates lists of short words drawn only from <code>"abc"</code> with <code>min_size=1</code>, so no word is empty or contains whitespace. The test joins them with a messy <code>" \t"</code> separator, and the property says normalizing that text must give back the same words joined by single spaces, in the same order. <code>@settings(derandomize=True, database=None)</code> makes runs reproducible and stops Hypothesis from saving examples between runs, which is what the runner needs when it checks the property against both correct and broken versions.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="coverage-3" data-manual><p class="task-text">Run only the two example cases with branch coverage. Explain a missing path and add a case that takes it.</p>
       <details><summary>Hint</summary><p>Select <code>examples_that_miss_the_bug</code> with <code>-k</code> and add <code>--cov-branch --cov-report=term-missing</code>.</p></details>
       <details><summary>Solution</summary><p>The above-upper-bound branch is missing. Test <code>clamp(11, 0, 10) == 10</code>, then rerun the full tests.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://pytest-cov.readthedocs.io/">pytest-cov</a>: coverage plugin for pytest</li>
+    <li><a href="https://hypothesis.readthedocs.io/">hypothesis</a>: property-based testing</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="24" data-section="6" data-title="Debugging" data-summary="Tracebacks read bottom-up, breakpoint() instead of debugger, and the VS Code debugger.">
@@ -3205,7 +3305,7 @@ test_words()</code></pre></details>
     <li>A chained error prints two tracebacks. <em>The above exception was the direct cause of the following exception</em> means someone wrapped it with <code>raise ... from err</code> (lesson 4.5). <em>During handling of the above exception, another exception occurred</em> usually means a bug inside an <code>except</code> block. The root cause is in the first one.</li>
     <li>In tests, <code>uv run pytest -x --pdb</code> stops at the first failure and opens pdb right where it failed (lesson 6.1). <code>--lf</code> reruns only the tests that failed last time.</li>
     <li>To debug a FastAPI app in VS Code, add a <code>launch.json</code> entry with <code>"type": "debugpy"</code>, <code>"module": "uvicorn"</code> and <code>"args": ["main:app", "--reload"]</code>, then set breakpoints in your routes.</li>
-    <li>In production you get logs, not a debugger. <code>logger.exception("...")</code> inside an <code>except</code> block logs the whole traceback (lesson 11.1), and <code>traceback.format_exc()</code> gives it to you as a string. <code>python -X dev</code> turns on extra warnings, such as files you never closed.</li>
+    <li>In production you get logs, not a debugger. <code>logger.exception("...")</code> inside an <code>except</code> block logs the whole traceback (lesson 1.11.1), and <code>traceback.format_exc()</code> gives it to you as a string. <code>python -X dev</code> turns on extra warnings, such as files you never closed.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -3240,6 +3340,7 @@ def to_cents(price: str) -&gt; int:
     return round(float(price) * 100)
 
 print(to_cents("19.99"))  # 1999</code></pre></details>
+      <details><summary>Explanation</summary><p>The bottom frame of the traceback is <code>to_cents</code>, where <code>int("19.99")</code> raises <code>ValueError</code> because <code>int()</code> only parses whole-number strings (unlike JavaScript’s forgiving <code>parseInt</code>). The fix parses with <code>float()</code>, multiplies by 100, and uses <code>round()</code> rather than <code>int()</code>: <code>19.99 * 100</code> is <code>1998.9999…</code> in floating point, so truncating would lose a cent.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="24-2"><p class="task-text">Use the <code>traceback</code> module to return the file, line and function where an exception was raised, and follow <code>__cause__</code> and <code>__context__</code> to find its root cause.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import traceback
@@ -3266,6 +3367,7 @@ try:
 except KeyError as exc:
     print(where_it_failed(exc))
     print(root_cause(exc))  # invalid literal for int() with base 10: 'web'</code></pre></details>
+      <details><summary>Explanation</summary><p><code>traceback.extract_tb</code> turns the exception’s <code>__traceback__</code> into a list of frames, and the last one is where the exception was actually raised; its <code>filename</code>, <code>lineno</code> and <code>name</code> give the location, with <code>Path(...).name</code> trimming the directory. <code>root_cause</code> walks backwards through the chain: <code>__cause__</code> is set by <code>raise … from err</code>, and <code>__context__</code> is set automatically when an exception is raised while another is being handled. The loop stops at the first exception with neither, which is the original <code>ValueError</code>, similar to following <code>error.cause</code> in modern JavaScript.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="24-3"><p class="task-text">Write <code>run_job(name, job)</code> that returns <code>False</code> when the job raises, and logs the failure with <code>logger.exception</code> so the log keeps the whole traceback.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import logging
@@ -3283,6 +3385,7 @@ def run_job(name: str, job: Callable[[], object]) -&gt; bool:
 
 print(run_job("ok", lambda: None))  # True
 print(run_job("boom", lambda: 1 / 0))  # False, traceback logged</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>try</code> runs the job and returns <code>True</code> only if it finishes; any <code>Exception</code> is caught, logged, and turned into <code>False</code>. <code>logger.exception</code> logs at <code>ERROR</code> level and automatically appends the current traceback, so it must be called inside the <code>except</code> block. Catching <code>Exception</code> rather than <code>BaseException</code> lets <code>KeyboardInterrupt</code> and <code>SystemExit</code> pass through, and the <code>%s</code> argument is formatted lazily by the logging module instead of with an f-string.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3351,6 +3454,7 @@ def join_fragments(parts: Iterable[str]) -&gt; str:
     return "".join(parts)
 
 print(join_fragments(["py", "thon"]))  # python</code></pre></details>
+      <details><summary>Explanation</summary><p><code>"".join(parts)</code> collects all fragments and builds the final string in one pass, so the cost grows linearly with the total length. Repeated <code>+=</code> creates a new string each time because strings are immutable, which can turn into quadratic work. It is the same idea as <code>parts.join("")</code> in TypeScript, except Python puts <code>join</code> on the separator string and accepts any iterable, including generators.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="profiling-2"><p class="task-text">Drain an iterable of integers in FIFO order using a deque, leaving the original input unchanged.</p>
       <details><summary>Hint</summary><p>Build a <code>deque</code> and remove from its left side.</p></details>
@@ -3365,6 +3469,7 @@ def drain_queue(items: Iterable[int]) -&gt; list[int]:
     return result
 
 print(drain_queue([3, 1, 2]))  # [3, 1, 2]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>deque(items)</code> copies the input into a double-ended queue, so the caller’s list is never modified. <code>popleft()</code> removes from the front in constant time, whereas <code>list.pop(0)</code> shifts every remaining element (the same cost as <code>Array.prototype.shift</code> in JavaScript). The <code>while queue:</code> loop relies on an empty deque being falsy, and appending each popped item keeps FIFO order.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="profiling-3" data-manual><p class="task-text">Choose a tool to find a slow function in a whole script, then explain how you would compare two candidate implementations.</p>
       <details><summary>Hint</summary><p>Whole-program profiling and microbenchmarking answer different questions.</p></details>
@@ -3438,16 +3543,19 @@ print(["pass" if score &gt;= 8 else "retry" for score in scores])
     <li class="task" data-task="25-1"><p class="task-text">Build a list of the squares of the even numbers from 1 to 20.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>squares = [n * n for n in range(1, 21) if n % 2 == 0]
 print(squares)  # [4, 16, 36, ..., 400]</code></pre></details>
+      <details><summary>Explanation</summary><p>The list comprehension reads left to right: the expression <code>n * n</code>, the loop over <code>range(1, 21)</code> (the end is exclusive, so 21 includes 20), and the <code>if</code> filter that keeps only even numbers. It replaces a TypeScript <code>filter</code> followed by <code>map</code> with a single expression that does both in one pass.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="25-2"><p class="task-text">From a sentence, build a dict of word → length, keeping only words longer than 3 letters.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>sentence = "the quick brown fox jumps over the lazy dog"
 lengths = {word: len(word) for word in sentence.split() if len(word) &gt; 3}
 print(lengths)  # {'quick': 5, 'brown': 5, 'jumps': 5, 'over': 4, 'lazy': 4}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>sentence.split()</code> breaks the text on whitespace, and the dict comprehension builds a <code>word: len(word)</code> pair for each word that passes the <code>if len(word) &gt; 3</code> filter. Duplicate keys simply overwrite each other, and dicts keep insertion order, so the result lists words in the order they first appear. In TypeScript this would be <code>Object.fromEntries</code> over a filtered, mapped array.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="25-3"><p class="task-text">Given <code>scores = [72, 95, 48, 88]</code>, use <code>any()</code> to check whether someone failed (below 50) and <code>all()</code> to check that every score is below 100.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>scores = [72, 95, 48, 88]
 print(any(s &lt; 50 for s in scores))   # True
 print(all(s &lt; 100 for s in scores))  # True</code></pre></details>
+      <details><summary>Explanation</summary><p>Both calls take a generator expression, so no intermediate list is built and they stop early: <code>any()</code> returns <code>True</code> at the first score below 50, and <code>all()</code> returns <code>False</code> at the first score that isn’t below 100. They are the Python counterparts of <code>Array.prototype.some</code> and <code>every</code>, but they work on any iterable and are plain functions rather than methods.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3525,6 +3633,7 @@ print(list(numbers))  # [2, 3, 4]</code></pre>
         n += 2
 
 print(list(evens(10)))  # [0, 2, 4, 6, 8, 10]</code></pre></details>
+      <details><summary>Explanation</summary><p>Because the body contains <code>yield</code>, calling <code>evens(10)</code> returns a generator instead of running the code; each request for a value resumes the loop until the next <code>yield</code>. The <code>&lt;=</code> comparison makes <code>limit</code> itself included, and <code>list()</code> drains the generator to show all values. It works like a TypeScript <code>function*</code> generator.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="26-2"><p class="task-text">Write <code>read_lines(path)</code> that yields each line of a text file, stripped, skipping empty lines.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="files">from collections.abc import Iterator
@@ -3539,6 +3648,7 @@ def read_lines(path: str) -&gt; Iterator[str]:
 with open("notes.txt", "w", encoding="utf-8") as f:
     f.write("first\n\n  second  \n")
 print(list(read_lines("notes.txt")))  # ['first', 'second']</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>with</code> block keeps the file open only while the generator is being consumed and closes it when iteration ends. Iterating over a file object yields one line at a time, so even huge files never load fully into memory. Each line is stripped of surrounding whitespace, including the trailing newline, and blank results are skipped because an empty string is falsy. The return type <code>Iterator[str]</code> describes what callers get back.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="26-3"><p class="task-text">Write an infinite Fibonacci generator and print the first 10 numbers with <code>itertools.islice</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from itertools import islice
@@ -3550,6 +3660,7 @@ def fibonacci():
         a, b = b, a + b
 
 print(list(islice(fibonacci(), 10)))  # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>while True</code> loop never ends on its own, which is fine for a generator because it only computes a value when asked. Tuple assignment <code>a, b = b, a + b</code> evaluates the right side first, so no temporary variable is needed. <code>itertools.islice</code> takes the first 10 values lazily; calling <code>list()</code> on the bare generator would loop forever.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3654,6 +3765,7 @@ def total(n: int) -&gt; int:
     return sum(range(n))
 
 print(total(1_000))  # 499500</code></pre></details>
+      <details><summary>Explanation</summary><p><code>timed</code> takes a function and returns a <code>wrapper</code> that accepts any arguments via <code>*args, **kwargs</code>, measures the call with <code>time.perf_counter()</code> (a high-resolution clock like <code>performance.now()</code>), prints the duration and returns the original result. <code>@functools.wraps(fn)</code> copies the name and docstring onto the wrapper, so <code>fn.__name__</code> and debugging tools still see <code>total</code> rather than <code>wrapper</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="27-2"><p class="task-text">Write <code>@retry(times=3)</code> that calls the function again when it raises, up to <code>times</code> attempts, and re-raises the last error.</p>
       <details><summary>Hint</summary><p>You need three levels: <code>retry(times)</code> returns <code>decorator(fn)</code>, which returns <code>wrapper(*args, **kwargs)</code>.</p></details>
@@ -3683,6 +3795,7 @@ def flaky() -&gt; str:
     return "ok"
 
 print(flaky())  # ok</code></pre></details>
+      <details><summary>Explanation</summary><p>A decorator with arguments needs three layers: <code>retry(times)</code> returns the real decorator, which returns the <code>wrapper</code>. The wrapper loops over the attempts and returns as soon as a call succeeds; on failure it prints and tries again, except on the last attempt, where a bare <code>raise</code> re-raises the current exception with its original traceback. In the demo, <code>flaky</code> fails twice and succeeds on the third call.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="27-3"><p class="task-text">Write a naive recursive <code>fib(n)</code>, time <code>fib(32)</code>, then add <code>@functools.cache</code> and time it again.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import functools
@@ -3692,6 +3805,7 @@ def fib(n: int) -&gt; int:
     return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
 
 print(fib(32))  # instant with the cache; seconds without it</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@functools.cache</code> memoizes the function: results are stored in a dict keyed by the arguments, so each <code>fib(n)</code> is computed only once. The naive recursion recomputes the same subproblems exponentially many times, while the cached version does about <code>n</code> calls. The arguments must be hashable, and the cache grows without limit, so use <code>lru_cache(maxsize=…)</code> when that matters.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3789,6 +3903,7 @@ with open("input.txt", encoding="utf-8") as src, \
 
 result = Path("output.txt").read_text(encoding="utf-8")
 print(result.split())  # ['HELLO', 'WORLD']</code></pre></details>
+      <details><summary>Explanation</summary><p>One <code>with</code> statement can manage several context managers separated by commas, and both files are closed when the block ends, even if an error occurs. The backslash continues the statement onto the next line (Python 3.10+ also allows wrapping them in parentheses). Iterating over <code>src</code> reads one line at a time and <code>upper()</code> keeps the newline, so the output has the same line structure.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="28-2"><p class="task-text">Write a <code>@contextmanager</code> called <code>cd(path)</code> that changes the working directory and always changes back.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="files">import os
@@ -3806,6 +3921,7 @@ def cd(path: str):
 os.makedirs("reports", exist_ok=True)
 with cd("reports"):
     print(os.path.basename(os.getcwd()))  # reports</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@contextmanager</code> turns a generator into a context manager: code before <code>yield</code> runs on entry, and code after it runs on exit. The previous directory is saved, the change is made, and the <code>yield</code> sits inside <code>try</code>/<code>finally</code> so the original directory is restored even if the <code>with</code> body raises. Without the <code>finally</code>, an exception would skip the cleanup.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="28-3"><p class="task-text">Write the <code>timer</code> example as a class with <code>__enter__</code> and <code>__exit__</code> instead of a generator.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import time
@@ -3823,6 +3939,7 @@ class Timer:
 
 with Timer("sleep"):
     time.sleep(0.2)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>__enter__</code> records the start time and returns <code>self</code>, which is what <code>as</code> would bind to. <code>__exit__</code> always runs when the block ends and receives the exception type, value and traceback (all <code>None</code> on success); it returns <code>None</code>, which is falsy, so any exception still propagates after the time is printed. A class is handy when the manager needs state or methods beyond setup and cleanup.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3913,6 +4030,7 @@ async def main() -&gt; None:
     print(f"took {time.perf_counter() - start:.1f}s")  # about 1.0s
 
 asyncio.run(main())</code></pre></details>
+      <details><summary>Explanation</summary><p><code>asyncio.gather</code> schedules all three coroutines at once and waits for them together, so their one-second sleeps overlap and the total is about one second. <code>asyncio.sleep</code> yields control to the event loop instead of blocking it, and <code>asyncio.run</code> starts the loop for <code>main</code>. It is the equivalent of <code>Promise.all</code>, with one difference: Python coroutines don’t start running until they are awaited or scheduled.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="29-2"><p class="task-text">Now await the three calls one after another instead of using <code>gather</code>. How long does it take?</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="async">import asyncio
@@ -3927,6 +4045,7 @@ async def main() -&gt; None:
     await say_after("c", 1)   # about 3 seconds in total
 
 asyncio.run(main())</code></pre></details>
+      <details><summary>Explanation</summary><p>Each <code>await</code> waits for one call to finish before the next coroutine is even created, so the sleeps happen one after another and the total is about three seconds. This is the main gotcha coming from TypeScript: calling an <code>async</code> function in Python only creates a coroutine object, and nothing runs until it is awaited or wrapped in a task.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="29-3"><p class="task-text">Give <code>say_after("slow", 5)</code> a 1-second timeout with <code>asyncio.wait_for</code> and handle the timeout.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="async">import asyncio
@@ -3942,8 +4061,13 @@ async def main() -&gt; None:
         print("gave up after 1 second")
 
 asyncio.run(main())</code></pre></details>
+      <details><summary>Explanation</summary><p><code>asyncio.wait_for</code> runs the coroutine with a deadline; when the timeout passes it cancels the inner task and raises <code>TimeoutError</code>, which the <code>except</code> handles. Since Python 3.11, <code>asyncio.TimeoutError</code> is the built-in <code>TimeoutError</code>, so catching the built-in works. Unlike <code>Promise.race</code> with a timer, the slow work really stops and <code>"slow"</code> is never printed.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://pypi.org/project/httpx2/">httpx2</a>: async-ready HTTP client</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="asyncprod" data-section="8" data-title="Async in production" data-summary="Task groups, bounded queues, concurrency limits, timeouts and cancellation.">
@@ -4055,6 +4179,7 @@ async def double(n: int) -&gt; int:
     return n * 2
 
 print(asyncio.run(bounded_map([1, 2, 3], 2, double)))  # [2, 4, 6]</code></pre></details>
+      <details><summary>Explanation</summary><p>An <code>asyncio.Semaphore(limit)</code> lets at most <code>limit</code> <code>run_one</code> calls be inside <code>async with semaphore</code> at once, while the rest wait their turn. A <code>TaskGroup</code> creates one task per item and waits for all of them when the block ends; if any task raises, it cancels the others and re-raises the error in an <code>ExceptionGroup</code>. The <code>tasks</code> list is in input order, so reading <code>task.result()</code> afterwards keeps that order no matter which task finished first.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="asyncprod-2"><p class="task-text">Write a bounded queue worker pool that handles every item, shuts down cleanly, and cancels other workers when a handler fails.</p>
       <details><summary>Hint</summary><p>Start workers inside a <code>TaskGroup</code>; shut down the queue after putting the items and await <code>join()</code>.</p></details>
@@ -4088,6 +4213,7 @@ async def show(item: str) -&gt; None:
     print(item)
 
 asyncio.run(run_workers(["a", "b", "c"], 2, show))</code></pre></details>
+      <details><summary>Explanation</summary><p>The queue’s <code>maxsize</code> applies backpressure: <code>await queue.put(item)</code> waits whenever the workers fall behind. Each worker loops on <code>queue.get()</code> and calls <code>task_done()</code> in a <code>finally</code>, so <code>queue.join()</code> can tell when every item has been handled. <code>queue.shutdown()</code> (Python 3.13+) lets workers drain the remaining items and then makes <code>get()</code> raise <code>QueueShutDown</code>, which is the signal to return. Running everything inside a <code>TaskGroup</code> means a failing handler cancels the other workers and the producer, and the error comes out of the group.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="asyncprod-3" data-manual><p class="task-text">A timeout expires while awaiting a blocking function in <code>to_thread</code>. What happens to the coroutine and the thread?</p>
       <details><summary>Hint</summary><p>Can Python safely terminate an already running thread?</p></details>
@@ -4134,7 +4260,7 @@ if __name__ == "__main__":
     <li><code>ThreadPoolExecutor</code> runs blocking calls side by side. <code>pool.map(fn, items)</code> returns results in input order, like <code>Promise.all</code>, and the <code>with</code> block waits for every thread to finish.</li>
     <li><code>ProcessPoolExecutor</code> is the equivalent of <code>worker_threads</code> or <code>cluster</code>: separate processes, each with its own interpreter and GIL, so computation really runs in parallel. Arguments and results are pickled to cross between processes, and the start-up code must sit under <code>if __name__ == "__main__":</code>.</li>
     <li>Threads share every object, so shared state needs a <code>threading.Lock</code>. To hand work from one thread to another, use <code>queue.Queue</code>, which does its own locking, like <code>postMessage</code> between workers.</li>
-    <li>From async code, <code>await asyncio.to_thread(blocking_fn, arg)</code> runs a blocking call in a thread without freezing the event loop. FastAPI does the same for every plain <code>def</code> route (lesson 10.1).</li>
+    <li>From async code, <code>await asyncio.to_thread(blocking_fn, arg)</code> runs a blocking call in a thread without freezing the event loop. FastAPI does the same for every plain <code>def</code> route (lesson 1.10.1).</li>
     <li><code>async with asyncio.TaskGroup() as tg:</code> (Python 3.11) starts several tasks and waits for all of them. If one fails, it cancels the rest, which <code>Promise.all</code> never does.</li>
   </ul>
   <h2>See it</h2>
@@ -4147,12 +4273,12 @@ if __name__ == "__main__":
         <tr><td>CPU-heavy work (hashing, resizing images, parsing)</td><td><code>worker_threads</code></td><td><code>ProcessPoolExecutor</code></td></tr>
         <tr><td>Passing work between threads</td><td><code>postMessage</code></td><td><code>queue.Queue</code></td></tr>
         <tr class="diff"><td>Protecting shared state</td><td>Not needed: one thread</td><td><code>threading.Lock</code></td></tr>
-        <tr><td>Several server processes</td><td><code>cluster</code>, pm2</td><td><code>uvicorn --workers</code> (lesson 11.1)</td></tr>
+        <tr><td>Several server processes</td><td><code>cluster</code>, pm2</td><td><code>uvicorn --workers</code> (lesson 1.11.1)</td></tr>
       </tbody>
     </table></div>
     <figcaption>Highlighted rows are the ones Node developers don’t have to think about.</figcaption>
   </figure>
-  <aside class="trap"><strong>TS trap</strong><p>In Node, <code>count += 1</code> can never be interrupted, because only one thread runs your code. In Python it’s three steps (read, add, write), and another thread can run between them. Eight threads each adding 10,000 to a shared counter can end below 80,000, and only sometimes, which makes the bug hard to catch. Put a <code>threading.Lock</code> around any state that more than one thread changes.</p></aside>
+  <aside class="trap"><strong>TS trap</strong><p>In Node, <code>count += 1</code> can never be interrupted, because only one thread runs your code. In Python it’s three steps (read, add, write), and another thread can run between them. Eight threads each adding 10,000 to a shared counter can end below 80,000, and only sometimes, which makes the bug hard to catch. On the standard build it rarely shows up; on the free-threaded build (<code>python3.15t</code>) it loses updates almost every run. Put a <code>threading.Lock</code> around any state that more than one thread changes.</p></aside>
   <h2>Choose async, threads or processes</h2>
   <ul class="points">
     <li><strong>Async:</strong> use an async client when a task spends most of its time waiting on I/O and the library can yield to the event loop.</li>
@@ -4172,6 +4298,7 @@ def fetch_all(urls: list[str]) -&gt; list[str]:
 
 # For CPU-heavy work, swap in ProcessPoolExecutor
 # and call it under if __name__ == "__main__":</code></pre></details>
+      <details><summary>Explanation</summary><p><code>ThreadPoolExecutor</code> runs the blocking <code>fetch</code> calls on separate threads; while one thread waits on I/O the GIL is released, so all six downloads overlap. <code>pool.map</code> returns results in input order, not completion order, and leaving the <code>with</code> block waits for the threads and shuts the pool down. The early return for an empty list is needed because <code>max_workers=0</code> raises <code>ValueError</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="30-2"><p class="task-text">Write a <code>Counter</code> class that many threads can <code>increment()</code> at the same time without losing updates.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="threads">import threading
@@ -4189,6 +4316,7 @@ class Counter:
     def value(self) -&gt; int:
         with self._lock:
             return self._count</code></pre></details>
+      <details><summary>Explanation</summary><p><code>self._count += 1</code> is not atomic: it reads, adds and writes back, and another thread can run in between, so updates get lost. Holding <code>self._lock</code> with <code>with</code> makes the whole step happen as one unit and releases the lock even if something raises. The <code>value</code> property reads under the same lock, so callers always see a consistent count.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="30-3"><p class="task-text">Call a blocking <code>load_report()</code> for several reports from async code, in parallel, without blocking the event loop.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="async">import asyncio
@@ -4210,6 +4338,7 @@ async def load_reports(report_ids: list[int]) -&gt; dict[int, str]:
     return {rid: task.result() for rid, task in tasks.items()}
 
 print(asyncio.run(load_reports([1, 2])))  # {1: 'report 1', 2: 'report 2'}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>asyncio.to_thread</code> runs a blocking function on a worker thread and gives back an awaitable, so the event loop keeps serving other tasks. <code>gather</code> runs all of them concurrently and returns results in argument order, which <code>zip(…, strict=True)</code> pairs back with the IDs (raising if the lengths ever differ). The <code>TaskGroup</code> version does the same with a dict of tasks and cancels the rest if one load fails; because it is defined second, it is the one the final <code>print</code> uses.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -4302,6 +4431,7 @@ products = json.loads(Path("products.json").read_text(encoding="utf-8"))
 expensive = [p for p in products if p["price"] &gt; 20]
 Path("expensive.json").write_text(json.dumps(expensive, indent=2), encoding="utf-8")
 print(expensive)  # [{'name': 'Lamp', 'price': 35}]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>json.loads</code> turns the file’s text into plain Python lists and dicts, like <code>JSON.parse</code>, and <code>json.dumps(…, indent=2)</code> turns them back into pretty-printed text. A list comprehension filters on <code>p["price"] &gt; 20</code>, using bracket access because parsed JSON objects are dicts, not objects with attributes. <code>Path.read_text</code> and <code>write_text</code> open and close the files in one call.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="31-2"><p class="task-text">Convert <code>people.csv</code> (columns <code>name</code>, <code>age</code>) to <code>people.json</code>, turning ages into integers.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="files">import csv
@@ -4317,6 +4447,7 @@ with open("people.json", "w", encoding="utf-8") as f:
     json.dump(people, f, indent=2)
 
 print(people)  # [{'name': 'Ada', 'age': 36}]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>csv.DictReader</code> uses the header row as keys and yields each row as a dict, but every value is a string, so <code>int(row["age"])</code> converts the age explicitly. Opening the CSV with <code>newline=""</code> is what the <code>csv</code> module expects, so it can handle line endings itself. <code>json.dump</code> writes straight to the open file, whereas <code>dumps</code> returns a string.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="31-3"><p class="task-text">Parse this XML and print each title with its year: <code>&lt;books&gt;&lt;book year="1965"&gt;&lt;title&gt;Dune&lt;/title&gt;&lt;/book&gt;&lt;book year="1969"&gt;&lt;title&gt;Ubik&lt;/title&gt;&lt;/book&gt;&lt;/books&gt;</code></p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import xml.etree.ElementTree as ET
@@ -4325,6 +4456,7 @@ xml = '&lt;books&gt;&lt;book year="1965"&gt;&lt;title&gt;Dune&lt;/title&gt;&lt;/
 root = ET.fromstring(xml)
 for book in root.findall("book"):
     print(book.find("title").text, book.get("year"))</code></pre></details>
+      <details><summary>Explanation</summary><p><code>ET.fromstring</code> parses the text and returns the root <code>&lt;books&gt;</code> element. <code>findall("book")</code> returns its direct <code>book</code> children, <code>find("title").text</code> reads the text inside the child element, and <code>get("year")</code> reads an attribute (always as a string). The API is like <code>querySelectorAll</code> and <code>getAttribute</code> in the DOM, with a small XPath subset for paths.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -4408,6 +4540,7 @@ def section_titles(xml: bytes) -&gt; list[str]:
 
 xml = b'&lt;sts xmlns="urn:example:sts"&gt;&lt;sec&gt;&lt;title&gt;Scope&lt;/title&gt;&lt;/sec&gt;&lt;/sts&gt;'
 print(section_titles(xml))  # ['Scope']</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>XMLParser</code> settings turn off entity expansion, network access and DTD loading, which blocks XXE and “billion laughs” attacks. Because the document uses a default namespace, the XPath needs a prefix: <code>s</code> is mapped to <code>urn:example:sts</code> and used in <code>//s:sec/s:title</code>; an unprefixed <code>//sec</code> would match nothing. <code>itertext()</code> yields all text inside each title, including text in nested inline elements, and <code>"".join</code> combines it, whereas <code>.text</code> would stop at the first child element.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="xml-2"><p class="task-text">Count section elements in a file with <code>iterparse</code>, clearing processed elements and preceding siblings. Keep the same safe parser settings.</p>
       <details><summary>Hint</summary><p>Match <code>{urn:example:sts}sec</code> on end events and keep a running count.</p></details>
@@ -4433,12 +4566,17 @@ Path("doc.xml").write_text(
     encoding="utf-8",
 )
 print(count_sections(Path("doc.xml")))  # 2</code></pre></details>
+      <details><summary>Explanation</summary><p><code>iterparse</code> streams the file and, with <code>events=("end",)</code> and the namespaced <code>tag="{urn:example:sts}sec"</code>, yields each section once it is fully parsed, using the same safe parser options. After counting, <code>element.clear()</code> drops its contents, and the <code>while</code> loop deletes earlier siblings from the parent, since otherwise the parsed tree keeps growing. With both steps, memory stays roughly flat no matter how large the file is.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="xml-3" data-manual><p class="task-text">For <code>&lt;title&gt;Use &lt;italic&gt;safe&lt;/italic&gt; parsing.&lt;/title&gt;</code>, predict the title’s text, the child’s text and tail, and the result of <code>itertext()</code>. Check in a REPL.</p>
       <details><summary>Hint</summary><p>The child’s tail starts just after <code>&lt;/italic&gt;</code>.</p></details>
       <details><summary>Solution</summary><p>The values are <code>"Use "</code>, <code>"safe"</code>, and <code>" parsing."</code>. Joining <code>itertext()</code> gives <code>"Use safe parsing."</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://lxml.de/">lxml</a>: fast XML and HTML parsing</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="32" data-section="9" data-title="Dates and times" data-summary="date, datetime and timedelta, aware vs naive values, time zones and ISO strings for JSON.">
@@ -4478,7 +4616,7 @@ print(sent.isoformat())
     <li>A datetime with a <code>tzinfo</code> is <em>aware</em>: it’s a real instant. One without is <em>naive</em>: just a wall-clock reading. Comparing or subtracting the two raises <code>TypeError: can't compare offset-naive and offset-aware datetimes</code>. Store and send aware UTC values, and convert to local time only for display.</li>
     <li>Use <code>datetime.now(UTC)</code>. The old <code>datetime.utcnow()</code> is deprecated because it returns a naive value that only looks like UTC.</li>
     <li><code>astimezone(ZoneInfo("Europe/Madrid"))</code> converts between zones and gets daylight saving time right. The names are the same IANA names that <code>Intl.DateTimeFormat</code> takes.</li>
-    <li>For JSON, use <code>isoformat()</code> and <code>fromisoformat()</code>. Since Python 3.11, <code>fromisoformat</code> accepts the <code>Z</code> that <code>toISOString()</code> produces. Pydantic models (lesson 3.5) and FastAPI (lesson 10.1) parse and send datetimes as ISO strings for you.</li>
+    <li>For JSON, use <code>isoformat()</code> and <code>fromisoformat()</code>. Since Python 3.11, <code>fromisoformat</code> accepts the <code>Z</code> that <code>toISOString()</code> produces. Pydantic models (lesson 3.5) and FastAPI (lesson 1.10.1) parse and send datetimes as ISO strings for you.</li>
     <li>Months start at 1: <code>date(2026, 3, 29)</code> is 29 March, where <code>new Date(2026, 3, 29)</code> would be 29 April. <code>weekday()</code> returns 0 for Monday, unlike <code>getDay()</code>, where 0 is Sunday.</li>
     <li>Formatting uses <code>%</code> codes: <code>d.strftime("%Y-%m-%d")</code> to format and <code>datetime.strptime(text, "%d/%m/%Y")</code> to parse, instead of date-fns tokens like <code>yyyy-MM-dd</code>.</li>
     <li>Arithmetic on two datetimes in the same zone is wall-clock arithmetic: one day after noon on 28 March in Madrid is noon on 29 March, although only 23 hours passed. For elapsed time, convert to UTC first.</li>
@@ -4501,7 +4639,7 @@ print(sent.isoformat())
     </table></div>
     <figcaption>Highlighted rows look alike but count differently: seconds instead of milliseconds, months from 1, weeks from Monday.</figcaption>
   </figure>
-  <aside class="trap"><strong>TS trap</strong><p>JavaScript timestamps are milliseconds and Python’s are seconds. <code>datetime.fromtimestamp(1774744200000)</code> doesn’t mean 2026: it’s about 56,000 years from now, so Python raises <code>ValueError: year 58209 is out of range</code>. Divide a <code>Date.now()</code> value by 1000 first, and multiply by 1000 before sending one back.</p></aside>
+  <aside class="trap"><strong>TS trap</strong><p>JavaScript timestamps are milliseconds and Python’s are seconds. <code>datetime.fromtimestamp(1774744200000)</code> doesn’t mean 2026: it’s about 56,000 years from now, so Python raises <code>ValueError: year must be in 1..9999, not 58209</code>. Divide a <code>Date.now()</code> value by 1000 first, and multiply by 1000 before sending one back.</p></aside>
   <h2>Convert an instant without changing it</h2>
   <p>Use <code>astimezone()</code> to display the same instant in another zone, like formatting a JavaScript <code>Date</code> with a different <code>timeZone</code>. <code>replace(tzinfo=...)</code> changes the zone label without adjusting the clock reading; it is not a conversion.</p>
   <pre><code class="language-python" data-run>from datetime import UTC, datetime, timezone, timedelta
@@ -4527,6 +4665,7 @@ def from_js_millis(millis: int) -&gt; datetime:
 
 print(from_iso("2026-03-29T00:30:00Z"))  # 2026-03-29 00:30:00+00:00
 print(from_js_millis(1774744200000))  # 2026-03-29 00:30:00+00:00</code></pre></details>
+      <details><summary>Explanation</summary><p><code>datetime.fromisoformat</code> accepts the trailing <code>Z</code> since Python 3.11, but it also accepts strings without an offset and returns a naive datetime, so the <code>tzinfo is None</code> check rejects those explicitly. <code>astimezone(UTC)</code> then converts any offset to UTC. JavaScript timestamps are in milliseconds while Python’s are in seconds, so <code>from_js_millis</code> divides by 1000 and passes <code>tz=UTC</code> to get an aware datetime instead of one in local time.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="32-2"><p class="task-text">Show a meeting stored in UTC as local <code>"HH:MM"</code> in several time zones, and check that it’s right on both sides of the European clock change on 29 March 2026.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from datetime import UTC, datetime
@@ -4544,6 +4683,7 @@ before = datetime(2026, 3, 28, 9, tzinfo=UTC)
 after = datetime(2026, 3, 30, 9, tzinfo=UTC)
 print(local_times(before, ["Europe/Madrid"]))  # {'Europe/Madrid': '10:00'}
 print(local_times(after, ["Europe/Madrid"]))  # {'Europe/Madrid': '11:00'}</code></pre></details>
+      <details><summary>Explanation</summary><p>The function first refuses a naive datetime, because <code>astimezone()</code> would otherwise treat it as the machine’s local time and give the wrong answer quietly. For each zone name, <code>ZoneInfo</code> loads the IANA rules, <code>astimezone()</code> converts the same instant into that zone’s wall-clock time, and <code>strftime("%H:%M")</code> formats it, all inside a dict comprehension. Because the zone rules include daylight saving, 09:00 UTC is 10:00 in Madrid before 29 March and 11:00 after it, with no offsets hard-coded. In TypeScript you’d need <code>Intl.DateTimeFormat</code> with a <code>timeZone</code> option or a library to get the same result.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="32-3"><p class="task-text">Write <code>add_business_days(start, days)</code>, which skips Saturdays and Sundays: Friday plus one business day is Monday.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>from datetime import date, timedelta
@@ -4560,8 +4700,13 @@ def add_business_days(start: date, days: int) -&gt; date:
     return current
 
 print(add_business_days(date(2026, 3, 27), 1))  # 2026-03-30 (a Monday)</code></pre></details>
+      <details><summary>Explanation</summary><p>The loop steps forward one calendar day at a time with <code>timedelta(days=1)</code> and only counts the days where <code>weekday()</code> is below 5. Python numbers Monday as 0 and Sunday as 6, unlike JavaScript’s <code>getDay()</code>, where Sunday is 0. Weekend days move <code>current</code> forward but leave <code>remaining</code> unchanged, so Friday plus one lands on Monday. Negative input is rejected up front, and zero days returns the start date unchanged.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://pypi.org/project/tzdata/">tzdata</a>: IANA time-zone database</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="33" data-section="10" data-title="Web APIs with FastAPI" data-summary="Express-style routes where type hints do the parsing, validation and docs.">
@@ -4630,6 +4775,7 @@ def create_item(item: Item) -&gt; Item:
       <details><summary>Solution</summary><pre><code class="language-python" data-static="server">@app.get("/hello/{name}")
 def hello(name: str) -&gt; dict[str, str]:
     return {"message": f"Hello, {name}"}</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>{name}</code> placeholder in the path matches the <code>name</code> parameter, so FastAPI pulls that part of the URL out and passes it in as a <code>str</code>. Returning a plain dict is enough, because FastAPI serialises it to JSON for you, which is like calling <code>res.json()</code> in Express. The return annotation also goes into the OpenAPI schema, so <code>/docs</code> shows the route and lets you try it at once.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="33-2"><p class="task-text">Build an in-memory todo API: <code>POST /todos</code>, <code>GET /todos</code> and <code>DELETE /todos/{todo_id}</code>, returning 404 for unknown IDs.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="server">from fastapi import FastAPI, HTTPException
@@ -4659,6 +4805,7 @@ def list_todos() -&gt; list[Todo]:
 def delete_todo(todo_id: int) -&gt; None:
     if todos.pop(todo_id, None) is None:
         raise HTTPException(status_code=404, detail="todo not found")</code></pre></details>
+      <details><summary>Explanation</summary><p>Two Pydantic models split the input from the stored shape: <code>TodoIn</code> only accepts a <code>title</code>, and <code>Todo</code> inherits from it and adds the server-assigned <code>id</code>. Todos live in a dict keyed by ID, so create, list and delete are all one-liners. FastAPI validates the request body against <code>TodoIn</code> and serialises the returned <code>Todo</code>, and <code>status_code=201</code> or <code>204</code> on the decorator sets the success code. <code>todos.pop(todo_id, None)</code> deletes and checks in one step, and raising <code>HTTPException</code> becomes the 404 response. Using <code>len(todos) + 1</code> as the ID is fine for a demo but can reuse an ID after a delete.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="33-3"><p class="task-text">Test the todo API with FastAPI’s <code>TestClient</code> and pytest.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="tests">from fastapi.testclient import TestClient
@@ -4673,8 +4820,14 @@ def test_create_and_list():
 
 def test_delete_unknown():
     assert client.delete("/todos/999").status_code == 404</code></pre></details>
+      <details><summary>Explanation</summary><p><code>TestClient</code> wraps the app so requests run in-process without a real server, much like supertest in the Node world. Its <code>post</code>, <code>get</code> and <code>delete</code> methods return response objects with a <code>status_code</code> and a <code>.json()</code> method. pytest picks up any <code>test_*</code> function and uses plain <code>assert</code> statements. The first test reads the last item (<code>[-1]</code>) because the in-memory store is shared, so it may already contain todos from other tests.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://fastapi.tiangolo.com/">fastapi</a>: web API framework</li>
+    <li><a href="https://docs.pydantic.dev/">pydantic</a>: data validation with type hints</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="34" data-section="10" data-title="Databases" data-summary="sqlite3 for SQL basics and transactions, then SQLAlchemy as your Prisma.">
@@ -4760,6 +4913,7 @@ with conn:
                      [("Buy milk",), ("Learn match",), ("Call Grace",)])
 for note_id, text in conn.execute("SELECT id, text FROM notes"):
     print(note_id, text)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>sqlite3</code> ships with Python, so no install is needed. <code>CREATE TABLE IF NOT EXISTS</code> makes the script safe to run again. <code>executemany</code> runs one parameterised insert for each one-item tuple. The <code>?</code> placeholders keep values out of the SQL string, and the trailing comma in <code>("Buy milk",)</code> is what makes it a tuple. Wrapping the inserts in <code>with conn:</code> commits them when the block ends, and iterating over the result of <code>execute</code> yields row tuples that unpack straight into <code>note_id, text</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="34-2"><p class="task-text">Transfer money between two accounts inside one transaction. Raise an error between the debit and the credit and confirm that neither change was saved.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import sqlite3
@@ -4777,6 +4931,7 @@ except RuntimeError:
     pass
 
 print(conn.execute("SELECT * FROM accounts").fetchall())  # [('ada', 100), ('linus', 0)]</code></pre></details>
+      <details><summary>Explanation</summary><p>Using the connection as a context manager (<code>with conn:</code>) makes the block one transaction: it commits if the block finishes and rolls back if an exception escapes. The debit runs, then the <code>RuntimeError</code> leaves the block before the credit, so SQLite undoes the debit. The outer <code>try</code>/<code>except</code> only swallows the error so the script can carry on, and the final <code>SELECT</code> shows both balances unchanged. Note that <code>with conn:</code> doesn’t close the connection; it only handles commit and rollback.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="34-3"><p class="task-text">Rewrite the notes task with a SQLAlchemy <code>Note</code> model.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="files">from sqlalchemy import create_engine, select
@@ -4798,8 +4953,14 @@ with Session(engine) as session:
     session.commit()
     for note in session.scalars(select(Note)):
         print(note.id, note.text)</code></pre></details>
+      <details><summary>Explanation</summary><p>SQLAlchemy 2.0’s typed style declares columns as class annotations. <code>Mapped[int]</code> and <code>Mapped[str]</code> give both the Python type and the column type, and <code>mapped_column(primary_key=True)</code> adds options where needed. <code>Base.metadata.create_all(engine)</code> creates any missing tables. The <code>Session</code> then queues objects with <code>add_all</code> and writes them on <code>commit()</code>. <code>session.scalars(select(Note))</code> returns <code>Note</code> instances rather than raw tuples, much like a TypeORM or Prisma entity query.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.sqlalchemy.org/">sqlalchemy</a>: SQL toolkit and ORM</li>
+    <li><a href="https://www.psycopg.org/psycopg3/docs/">psycopg</a>: PostgreSQL driver</li>
+  </ul>
 </template>
 
 <!-- ================= SECTION 8 ================= -->
@@ -4893,6 +5054,7 @@ from sqlalchemy.dialects import postgresql
 
 query = active_users_in_region("north")
 print(query.compile(dialect=postgresql.dialect()))</code></pre></details>
+      <details><summary>Explanation</summary><p>The table is described with SQLAlchemy Core and a <code>JSONB</code> column, so Postgres-only operators become available on <code>users.c.profile</code>. <code>.contains({"active": True})</code> compiles to the JSONB containment operator <code>@&gt;</code>. <code>["region"].as_string()</code> extracts the key as text (<code>-&gt;&gt;</code>) so it can be compared with a string. Passing several conditions to <code>where</code> joins them with <code>AND</code>, and <code>region</code> becomes a bound parameter instead of being pasted into the SQL. Compiling with <code>postgresql.dialect()</code> prints the generated SQL without needing a database connection.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="postgres-2"><p class="task-text">Run an async operation inside a session transaction. Return its result and let errors propagate so the context can roll back.</p>
       <details><summary>Hint</summary><p>Use <code>async with session.begin()</code>; tests use a fake session, not a server.</p></details>
@@ -4904,12 +5066,20 @@ async def in_transaction[T](
 ) -&gt; T:
     async with session.begin():
         return await operation(session)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>async with session.begin()</code> opens a transaction that commits if the block exits normally and rolls back if an exception escapes. That’s why the function just awaits the operation and returns its result, with no <code>try</code>/<code>except</code>. The PEP 695 type parameter <code>[T]</code> plays the same role as <code>&lt;T&gt;</code> in TypeScript: whatever the operation’s <code>Awaitable</code> resolves to is what <code>in_transaction</code> returns.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="postgres-3" data-manual><p class="task-text">An autogenerated migration drops one column and adds another. What could it miss, and why should a request commit before responding?</p>
       <details><summary>Hint</summary><p>Consider a renamed column containing existing data.</p></details>
       <details><summary>Solution</summary><p>A rename can look like a destructive drop and add. Review data, constraints, indexes and downgrade behavior; commit before the response so commit failures reach the client.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://www.psycopg.org/psycopg3/docs/">psycopg</a>: PostgreSQL driver</li>
+    <li><a href="https://docs.sqlalchemy.org/">sqlalchemy</a>: SQL toolkit and ORM</li>
+    <li><a href="https://magicstack.github.io/asyncpg/">asyncpg</a>: async PostgreSQL driver</li>
+    <li><a href="https://alembic.sqlalchemy.org/">alembic</a>: database migrations for SQLAlchemy</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="35" data-section="10" data-title="Choosing a web framework" data-summary="FastAPI, Django and Flask next to Express and NestJS, and how to pick one.">
@@ -4944,14 +5114,14 @@ def get_item(request, item_id):
 
 urlpatterns = [path("items/&lt;int:item_id&gt;", get_item)]</code></pre></div>
   </div>
-  <p class="run">The FastAPI version is in lesson 33. To try the other two, run <code>uv add flask</code> or <code>uv add django</code> in a scratch project.</p>
+  <p class="run">The FastAPI version is in lesson 10.1. To try the other two, run <code>uv add flask</code> or <code>uv add django</code> in a scratch project.</p>
   <h2>What’s different</h2>
   <ul class="points">
     <li><strong>FastAPI</strong> is the closest to NestJS with Zod: type hints drive validation, and the OpenAPI docs come for free. It’s the usual pick for a new JSON API.</li>
     <li><strong>Django</strong> includes an ORM, migrations, logins, forms, templates and an admin site where non-developers can edit data. For JSON APIs you add Django REST Framework, or Django Ninja, which feels like FastAPI.</li>
     <li><strong>Flask</strong> gives you routing and leaves the rest to extensions, like Express. Many existing services use it, and FastAPI borrowed its decorator style.</li>
     <li>In FastAPI, a function parameter that isn’t in the path is a query parameter: <code>limit: int = 10</code> replaces <code>Number(req.query.limit ?? 10)</code>, with validation included.</li>
-    <li>None of them has <code>app.listen()</code>. A separate server process runs your app: uvicorn for FastAPI, gunicorn for Django and Flask. Lesson 11.1 shows how.</li>
+    <li>None of them has <code>app.listen()</code>. A separate server process runs your app: uvicorn for FastAPI, gunicorn for Django and Flask. Lesson 1.11.1 shows how.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -4991,15 +5161,24 @@ def search_items(
     if max_price is not None:
         matches = [item for item in matches if item.price &lt;= max_price]
     return matches[:limit]</code></pre></details>
+      <details><summary>Explanation</summary><p>Any function parameter that isn’t in the path becomes a query parameter. A parameter without a default, like <code>q</code>, is required, so FastAPI answers 422 when it’s missing. <code>Annotated[int, Query(ge=1, le=50)]</code> attaches range validation to <code>limit</code> while still giving it a default of 10. <code>float | None = None</code> makes <code>max_price</code> optional. Compared with Express, all the parsing and checking of <code>req.query</code> is gone: the values arrive already converted to the right types, and the body just filters the list and slices it with <code>[:limit]</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="35-3" data-manual><p class="task-text">Run your search API with <code>uv run fastapi dev</code>, open <code>/openapi.json</code>, and find the <code>Item</code> schema, the limits on <code>limit</code> and the 422 response FastAPI documented for you.</p>
       <details><summary>Solution</summary><p>The <code>Item</code> schema is under <code>components.schemas</code>. The <code>limit</code> parameter has <code>"minimum": 1</code>, <code>"maximum": 50</code> and <code>"default": 10</code>, and the 422 response is listed under <code>responses</code>. All of it comes from your type hints, so it can’t drift out of date.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.djangoproject.com/">django</a>: full-stack web framework</li>
+    <li><a href="https://flask.palletsprojects.com/">flask</a>: lightweight web framework</li>
+    <li><a href="https://fastapi.tiangolo.com/">fastapi</a>: web API framework</li>
+    <li><a href="https://www.uvicorn.org/">uvicorn</a>: ASGI server</li>
+    <li><a href="https://gunicorn.org/">gunicorn</a>: WSGI server</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="36" data-section="10" data-title="A real FastAPI service" data-summary="Routers, dependency injection with Depends, API keys and error handlers: NestJS structure in FastAPI.">
-  <p class="lead">Lesson 10.1 put every route in one file. A real service splits routes into routers, injects what each route needs, and turns domain errors into HTTP responses in one place. If you know NestJS, you know the ideas. FastAPI just uses plain functions for them.</p>
+  <p class="lead">Lesson 1.10.1 put every route in one file. A real service splits routes into routers, injects what each route needs, and turns domain errors into HTTP responses in one place. If you know NestJS, you know the ideas. FastAPI just uses plain functions for them.</p>
   <div class="compare">
     <div class="pane ts"><div class="pane-head">TypeScript (NestJS)</div><pre><code class="language-typescript">@Injectable()
 export class ApiKeyGuard implements CanActivate {
@@ -5051,10 +5230,10 @@ app.include_router(router)</code></pre></div>
   <p class="run">In a real project the router lives in its own file, such as <code>routers/notes.py</code>, and <code>main.py</code> imports it and calls <code>include_router</code>.</p>
   <h2>What’s different</h2>
   <ul class="points">
-    <li><code>APIRouter</code> is an Express <code>Router</code> or a Nest module: it groups routes under a prefix, and <code>app.include_router()</code> mounts it. Including copies the routes at that moment, so register them first.</li>
+    <li><code>APIRouter</code> is an Express <code>Router</code> or a Nest module: it groups routes under a prefix, and <code>app.include_router()</code> mounts it. Routes added to the router later are still picked up, but calling <code>include_router</code> after defining the routes keeps the file easy to read.</li>
     <li><code>Depends(fn)</code> is dependency injection with plain functions. FastAPI calls <code>fn</code> for each request, and <code>fn</code> can ask for headers, query parameters or other dependencies itself. There’s no container and no <code>@Injectable</code>.</li>
     <li>A guard is just a dependency that raises. Put it on one route, on a router (<code>dependencies=[...]</code>) or on the whole app.</li>
-    <li>A dependency that uses <code>yield</code> runs setup before the route and cleanup after it, like the context managers in lesson 28. It’s the usual way to open and close a database session per request.</li>
+    <li>A dependency that uses <code>yield</code> runs setup before the route and cleanup after it, like the context managers in lesson 7.4. It’s the usual way to open and close a database session per request.</li>
     <li>Tests swap dependencies with <code>app.dependency_overrides[get_notes] = lambda: FakeNotes()</code>, the equivalent of <code>overrideProvider</code> in Nest’s testing module.</li>
     <li><code>@app.exception_handler(NoteNotFound)</code> turns a domain error into a response for every route, like a Nest exception filter or Express error middleware.</li>
   </ul>
@@ -5095,6 +5274,7 @@ app.include_router(router)</code></pre></div>
 @app.get("/private", dependencies=[Depends(require_api_key)])
 def private() -&gt; dict[str, str]:
     return {"message": "you have the key"}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>Header()</code> tells FastAPI to read the parameter from a request header and maps <code>x_api_key</code> to <code>X-API-Key</code> by switching underscores to hyphens. The <code>None</code> default means a missing header reaches the check instead of failing validation with a 422. Any mismatch raises <code>HTTPException(401)</code>. Listing the dependency in <code>dependencies=[Depends(...)]</code> runs it before the route without passing its value in, much like an Express middleware attached to a single route.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="36-2"><p class="task-text">Build a notes <code>APIRouter</code> with list, get and create routes that reach the store through <code>Depends(get_store)</code>, so a test can swap in its own store.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="server">Store = Annotated[NotesStore, Depends(get_store)]
@@ -5119,6 +5299,7 @@ app.include_router(router)
 
 # in a test
 app.dependency_overrides[get_store] = lambda: NotesStore()</code></pre></details>
+      <details><summary>Explanation</summary><p>The <code>Store</code> alias combines the type and <code>Depends(get_store)</code> in one <code>Annotated</code>, so each route just declares <code>store: Store</code> and FastAPI calls <code>get_store</code> to supply it. The <code>APIRouter</code> groups the routes under the <code>/notes</code> prefix, which is why the list and create paths are the empty string, and <code>include_router</code> attaches it to the app. Since routes never build the store themselves, a test can set <code>app.dependency_overrides[get_store]</code> to a factory that returns a fresh <code>NotesStore</code>, and every route will use it.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="36-3"><p class="task-text">Register an exception handler that turns a <code>NoteNotFound</code> error from the service layer into a 404 with the body <code>{"error": "note_not_found", "note_id": 7}</code>, for every route.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="server">from fastapi.responses import JSONResponse
@@ -5129,8 +5310,13 @@ async def note_not_found_handler(request: Request, exc: NoteNotFound) -&gt; JSON
         status_code=404,
         content={"error": "note_not_found", "note_id": exc.note_id},
     )</code></pre></details>
+      <details><summary>Explanation</summary><p><code>@app.exception_handler(NoteNotFound)</code> registers an app-wide handler, so any route or service call that raises <code>NoteNotFound</code> ends up here instead of producing a 500. The handler builds the response itself with <code>JSONResponse</code>, choosing both the status code and the body, and reads <code>note_id</code> off the exception instance. This keeps the service layer free of HTTP details, much like an Express error middleware with the signature <code>(err, req, res, next)</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://fastapi.tiangolo.com/">fastapi</a>: web API framework</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="37" data-section="11" data-title="Shipping a web service" data-summary="Settings from the environment, logging, uvicorn in Docker, and a typed TypeScript client from OpenAPI.">
@@ -5188,11 +5374,11 @@ async def log_requests(request, call_next):
   <p class="run">In development, <code>uv run fastapi dev main.py</code> reloads on every change. In a container, start it with <code>uvicorn main:app --host 0.0.0.0 --port 8000</code>.</p>
   <h2>What’s different</h2>
   <ul class="points">
-    <li><code>BaseSettings</code> is a Pydantic model filled from environment variables, with the same types and validation as lesson 13. It validates when instantiated. Wrap it in an <code>@lru_cache</code> function and inject that function with <code>Depends</code> so tests can override it.</li>
+    <li><code>BaseSettings</code> is a Pydantic model filled from environment variables, with the same types and validation as lesson 3.5. It validates when instantiated. Wrap it in an <code>@lru_cache</code> function and inject that function with <code>Depends</code> so tests can override it.</li>
     <li>Logging is in the standard library. Each module gets <code>logging.getLogger(__name__)</code>, and the app configures it once at startup. Pass values as arguments (<code>logger.info("%s", path)</code>) rather than as an f-string. For JSON logs like pino, add structlog.</li>
     <li><code>@app.middleware("http")</code> wraps every request like Express middleware. Code before <code>await call_next(request)</code> runs before the route, and code after it sees the response.</li>
     <li>There’s no <code>app.listen()</code>. uvicorn imports your <code>app</code> object and serves it. <code>--workers 4</code> runs several processes like pm2 or <code>cluster</code>, but in containers you usually run one process each and scale the containers.</li>
-    <li>The Docker image is <code>python:3.15-slim</code> plus <code>uv sync --frozen</code>, the <code>npm ci</code> of uv. Copy <code>pyproject.toml</code> and <code>uv.lock</code> before your code so Docker caches the install.</li>
+    <li>The Docker image is <code>python:3.15-slim</code> plus <code>uv sync --locked</code>, the <code>npm ci</code> of uv. Copy <code>pyproject.toml</code> and <code>uv.lock</code> before your code so Docker caches the install.</li>
     <li>FastAPI’s <code>/openapi.json</code> is a contract your front end can compile against. <code>openapi-typescript</code> generates TypeScript types from it, so a renamed field becomes a <code>tsc</code> error instead of a bug in production.</li>
   </ul>
   <h2>See it</h2>
@@ -5230,6 +5416,7 @@ class Settings(BaseSettings):
     debug: bool = False
     port: int = 8000
     allowed_origins: list[str] = []   # NOTES_ALLOWED_ORIGINS='["http://localhost:5173"]'</code></pre></details>
+      <details><summary>Explanation</summary><p><code>BaseSettings</code> is a Pydantic model that fills its fields from environment variables, and <code>env_prefix="NOTES_"</code> maps <code>database_url</code> to <code>NOTES_DATABASE_URL</code> and so on. Because every environment variable is a string, Pydantic converts the values: <code>"true"</code> or <code>"1"</code> becomes a <code>bool</code>, the port becomes an <code>int</code>, and the list is parsed from JSON. <code>database_url</code> has no default, so creating <code>Settings()</code> fails straight away if it’s missing. That’s the same fail-fast check you’d write by hand with zod over <code>process.env</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="37-2"><p class="task-text">Add a middleware that logs one line per request, like <code>GET /health 200 1.3ms</code>, and a <code>GET /health</code> endpoint that returns the status and version.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="server">@app.middleware("http")
@@ -5244,6 +5431,7 @@ async def log_requests(request: Request, call_next) -&gt; Response:
 @app.get("/health")
 def health() -&gt; dict[str, str]:
     return {"status": "ok", "version": VERSION}</code></pre></details>
+      <details><summary>Explanation</summary><p>An <code>@app.middleware("http")</code> function wraps every request: it receives the request and <code>call_next</code>, awaits the rest of the app, and must return the response, just like <code>next()</code> in Express or Koa. <code>time.perf_counter()</code> is a high-resolution clock, similar to <code>performance.now()</code>, so subtracting the two readings gives the elapsed time. The log line uses <code>%</code>-style arguments, which lets <code>logging</code> skip formatting when the level is disabled. The health route just returns a dict with the status and the version constant.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="37-3" data-manual><p class="task-text">Put the notes service in a Docker image, run it, and generate a typed TypeScript client from its <code>/openapi.json</code>.</p>
       <details><summary>Solution</summary><pre><code class="language-bash"># Dockerfile
@@ -5251,14 +5439,21 @@ FROM python:3.15-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /uvx /bin/
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project
 COPY . .
 CMD ["uv", "run", "--no-sync", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 
 # then, in the front-end project
 npx openapi-typescript http://localhost:8000/openapi.json -o src/api.d.ts</code></pre></details>
+      <details><summary>Explanation</summary><p>The image starts from a slim Python base and copies the <code>uv</code> binaries from their official image. It installs dependencies from <code>pyproject.toml</code> and <code>uv.lock</code> before copying the source, so Docker can reuse that layer while only the code changes. <code>--locked</code> fails the build if <code>uv.lock</code> doesn’t match <code>pyproject.toml</code>, and <code>--no-dev</code> leaves out development tools. Uvicorn has to bind to <code>0.0.0.0</code> to be reachable from outside the container. Because FastAPI publishes an OpenAPI schema, <code>openapi-typescript</code> can generate TypeScript types for every route and model straight from <code>/openapi.json</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://www.uvicorn.org/">uvicorn</a>: ASGI server</li>
+    <li><a href="https://docs.pydantic.dev/latest/concepts/pydantic_settings/">pydantic-settings</a>: settings from environment variables</li>
+    <li><a href="https://www.structlog.org/">structlog</a>: structured logging</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="ci" data-section="11" data-title="CI and pre-commit" data-summary="Run a Python version matrix with setup-uv, cache dependencies and enforce local checks.">
@@ -5313,7 +5508,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v9
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ matrix.python }}
           enable-cache: true
@@ -5353,6 +5548,7 @@ def select_versions(versions: Iterable[str], minimum: str) -&gt; list[str]:
     return [version for version in versions if components(version) &gt;= floor]
 
 print(select_versions(["3.12", "3.13", "3.14"], "3.13"))  # ['3.13', '3.14']</code></pre></details>
+      <details><summary>Explanation</summary><p><code>str.partition(".")</code> splits on the first dot and returns an empty separator when there is none, so one call both splits the string and detects a missing dot. <code>isdecimal()</code> rejects empty or non-numeric parts before <code>int()</code> runs. Turning each version into an <code>(int, int)</code> tuple fixes the real bug: compared as strings, <code>"3.9"</code> sorts above <code>"3.13"</code>. Python compares tuples element by element, so <code>&gt;=</code> works directly, which you can’t do with arrays in TypeScript.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="ci-2"><p class="task-text">Implement a typed mean function that rejects empty input. Its tests also run Ruff and <code>mypy --strict</code> on the file.</p>
       <details><summary>Hint</summary><p>Check for an empty list before dividing, then return a float.</p></details>
@@ -5362,6 +5558,7 @@ print(select_versions(["3.12", "3.13", "3.14"], "3.13"))  # ['3.13', '3.14']</co
     return sum(values) / len(values)
 
 print(mean([1.0, 2.0, 3.0]))  # 2.0</code></pre></details>
+      <details><summary>Explanation</summary><p>An empty list is falsy, so <code>if not values</code> catches it and raises a clear <code>ValueError</code> instead of letting <code>len(values)</code> cause a <code>ZeroDivisionError</code>. After that, <code>sum(values) / len(values)</code> is enough, because <code>/</code> always returns a float. Full annotations on the parameter and return type are what let <code>mypy --strict</code> pass, which is similar to TypeScript’s <code>noImplicitAny</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="ci-3" data-manual><p class="task-text">Draft a version matrix and local Ruff/mypy hooks. Why keep the checks in CI?</p>
       <details><summary>Hint</summary><p>Local hooks can be skipped and may run with a different environment.</p></details>
@@ -5418,7 +5615,7 @@ hello = "hello_tool.cli:main"
 [build-system]
 requires = ["uv_build&gt;=0.13.5,&lt;0.14"]
 build-backend = "uv_build"</code></pre>
-  <p>In <code>src/hello_tool/cli.py</code>, define a no-argument entry point. The optional argument below makes it easy to test without changing the process’s real arguments.</p>
+  <p>In <code>src/hello_tool/cli.py</code>, next to an empty <code>src/hello_tool/__init__.py</code> (uv’s build backend requires one), define a no-argument entry point. The optional argument below makes it easy to test without changing the process’s real arguments.</p>
   <pre><code class="language-python" data-run>import argparse
 
 def main(argv: list[str] | None = None) -&gt; int:
@@ -5453,6 +5650,7 @@ def read_metadata(text: str) -&gt; tuple[str, str, dict[str, str]]:
 
 text = '[project]\nname = "hello"\nversion = "0.1.0"\n'
 print(read_metadata(text))  # ('hello', '0.1.0', {})</code></pre></details>
+      <details><summary>Explanation</summary><p><code>tomllib</code> is the standard-library TOML parser, and <code>loads</code> turns the text into plain dicts, lists and strings. Since the parsed data is untyped, like <code>JSON.parse</code> returning <code>any</code>, each field is checked with <code>isinstance</code> before use: <code>[project]</code> must be a table, and the name and version must be non-empty strings. <code>scripts</code> defaults to an empty dict, and <code>all(...)</code> confirms that every key and value is a string. After those checks the function can safely return the narrowed values as its declared tuple type.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="packaging-2"><p class="task-text">Write a testable console entry point that accepts a name, prints a greeting and returns zero; a missing name should report a usage error.</p>
       <details><summary>Hint</summary><p><code>argparse.ArgumentParser.parse_args(argv)</code> handles the missing argument.</p></details>
@@ -5546,6 +5744,7 @@ def greet(name: str, shout: bool = False, times: int = 1) -&gt; None:
         message = message.upper()
     for _ in range(times):
         typer.echo(message)</code></pre></details>
+      <details><summary>Explanation</summary><p>Typer reads the function signature to build the command-line interface. <code>name</code> has no default, so it becomes a required positional argument. <code>shout: bool = False</code> becomes a <code>--shout</code> flag, and <code>times: int = 1</code> becomes a <code>--times</code> option that is converted to an int for you. The body builds the message once, upper-cases it if needed and prints it with <code>typer.echo</code> in a <code>range</code> loop, so you never parse <code>argv</code> by hand as you would with commander or yargs.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="38-2"><p class="task-text">Build a calculator with <code>add</code> and <code>divide</code> subcommands. Dividing by zero prints an error to stderr and exits with code 1.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="terminal">@app.command()
@@ -5558,6 +5757,7 @@ def divide(a: float, b: float) -&gt; None:
         typer.echo("Error: can't divide by zero", err=True)
         raise typer.Exit(code=1)
     typer.echo(f"{a / b:g}")</code></pre></details>
+      <details><summary>Explanation</summary><p>Each <code>@app.command()</code> function becomes a subcommand named after the function, and its <code>float</code> parameters are parsed from positional arguments. <code>typer.echo(..., err=True)</code> writes the error to stderr. Raising <code>typer.Exit(code=1)</code> stops the command with a non-zero exit status, like <code>process.exit(1)</code> but in a way that tests can catch. The <code>:g</code> format spec drops trailing zeros, so <code>2.0 + 3.0</code> prints as <code>5</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="38-3"><p class="task-text">Write a command that counts the rows of a CSV file, or the distinct values of one column with <code>--column</code>. Let Typer reject paths that don’t exist.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-static="terminal">@app.command()
@@ -5576,8 +5776,13 @@ def count_rows(
         typer.echo(f"Error: no column named {column}", err=True)
         raise typer.Exit(code=1)
     typer.echo(f"{len({row[column] for row in rows})} distinct values in {column}")</code></pre></details>
+      <details><summary>Explanation</summary><p><code>typer.Argument(exists=True, dir_okay=False)</code> makes Typer check the path before the function runs, so a missing file or a directory produces a usage error automatically. The file is opened with <code>newline=""</code>, as the <code>csv</code> module requires, and <code>DictReader</code> yields one dict per row keyed by the header. <code>fieldnames</code> is read inside the <code>with</code> block, while the file is still open. The distinct count comes from the length of a set comprehension, and an unknown column goes to stderr with exit code 1.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://typer.tiangolo.com/">typer</a>: command-line apps</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="39" data-section="12" data-title="Data work with pandas" data-summary="DataFrames, column arithmetic and groupby: the part of Python with no real TypeScript equivalent.">
@@ -5661,6 +5866,7 @@ def add_revenue(orders: pd.DataFrame) -&gt; pd.DataFrame:
 
 orders = pd.DataFrame({"price": [10, 5], "qty": [2, 3]})
 print(add_revenue(orders)["revenue"].tolist())  # [20, 15]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>assign</code> returns a new DataFrame with the extra column and leaves the original untouched, much like spreading an object in TypeScript. Multiplying two columns works element-wise over the whole column at once, so no loop is needed. This vectorised form is the idiomatic pandas style, and it’s much faster than iterating over rows.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="39-2"><p class="task-text">Return the orders in one region with a quantity of at least <code>min_qty</code>, combining two masks.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run>import pandas as pd
@@ -5671,6 +5877,7 @@ def big_orders(orders: pd.DataFrame, region: str, min_qty: int) -&gt; pd.DataFra
 orders = pd.DataFrame({"region": ["EU", "US", "EU"], "qty": [2, 5, 4]})
 print(big_orders(orders, "EU", 3).to_dict("records"))
 # [{'region': 'EU', 'qty': 4}]</code></pre></details>
+      <details><summary>Explanation</summary><p>Each comparison on a column returns a boolean Series (a mask), and indexing the DataFrame with a mask keeps only the rows where it’s <code>True</code>. Masks are combined with <code>&amp;</code> rather than <code>and</code>, because <code>and</code> tries to turn a whole Series into a single bool and raises an error. The parentheses are required because <code>&amp;</code> binds more tightly than <code>==</code> and <code>&gt;=</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="39-3"><p class="task-text">Read an orders CSV and return the total revenue per region as a dict, highest first.</p>
       <details><summary>Solution</summary><pre><code class="language-python" data-run="files">from pathlib import Path
@@ -5684,8 +5891,13 @@ def revenue_by_region(csv_path: str) -&gt; dict[str, float]:
 
 Path("orders.csv").write_text("region,price,qty\nEU,10,2\nUS,5,3\nEU,4,1\n")
 print(revenue_by_region("orders.csv"))  # {'EU': 24, 'US': 15}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>read_csv</code> loads the file, and <code>assign</code> with a lambda adds <code>revenue</code> computed from the freshly loaded frame, so the whole thing fits in one chain. <code>groupby("region")["revenue"].sum()</code> returns a Series indexed by region, and <code>sort_values(ascending=False)</code> puts the largest total first. <code>to_dict()</code> turns the Series into a <code>{region: total}</code> dict, and since Python dicts keep insertion order, the highest-first order is preserved.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://pandas.pydata.org/docs/">pandas</a>: DataFrames and data analysis</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="arrays" data-section="12" data-title="NumPy and Polars" data-summary="Vectorized array operations and lazy, columnar queries alongside pandas.">
@@ -5751,6 +5963,7 @@ def scale_nonnegative(values: NDArray[np.float64], factor: float) -&gt; NDArray[
     return np.maximum(values * factor, 0.0)
 
 print(scale_nonnegative(np.array([-1.0, 2.0]), 3.0).tolist())  # [0.0, 6.0]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>values * factor</code> multiplies every element at once and returns a new array, so the input is never changed. <code>np.maximum</code> then compares each element with <code>0.0</code> and keeps the larger value, which clips negatives to zero. Note that <code>np.maximum</code> works element by element, unlike <code>np.max</code>, which reduces the array to one value. The <code>NDArray[np.float64]</code> annotations tell type checkers what kind of array goes in and comes out.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="arrays-2"><p class="task-text">Build a lazy Polars query that sums positive amounts by category and sorts the result. Do not collect inside the function.</p>
       <details><summary>Hint</summary><p>Filter, <code>group_by</code>, aggregate and sort the <code>LazyFrame</code>.</p></details>
@@ -5767,12 +5980,18 @@ def totals_by_category(frame: pl.LazyFrame) -&gt; pl.LazyFrame:
 frame = pl.LazyFrame({"category": ["b", "a", "b"], "amount": [5, 1, -2]})
 print(totals_by_category(frame).collect().to_dicts())
 # [{'category': 'a', 'total': 1}, {'category': 'b', 'total': 5}]</code></pre></details>
+      <details><summary>Explanation</summary><p>Each method on a <code>LazyFrame</code> adds a step to a query plan instead of running it. Returning the plan without calling <code>collect()</code> lets the caller add more steps, and lets Polars optimise the whole query, for example by filtering before grouping. <code>pl.col("amount")</code> is an expression rather than a value, so the filter, the <code>sum()</code> and the <code>alias("total")</code> rename are all just descriptions until the caller runs <code>collect()</code>.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="arrays-3" data-manual><p class="task-text">Choose NumPy, pandas or Polars for numerical arrays, an existing pandas analysis and a large file query. When does a lazy query run?</p>
       <details><summary>Hint</summary><p>Think about arrays, ecosystem compatibility and query planning.</p></details>
       <details><summary>Solution</summary><p>NumPy fits array math; pandas fits an existing pandas workflow; Polars is worth considering for lazy columnar queries. <code>collect()</code> executes the plan.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://numpy.org/doc/stable/">numpy</a>: numerical arrays</li>
+    <li><a href="https://docs.pola.rs/">polars</a>: fast, lazy DataFrames</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="llm" data-section="12" data-title="Calling LLM APIs" data-summary="Use an official SDK with structured responses, streaming, timeouts and mocked tests.">
@@ -5889,6 +6108,7 @@ def summarize(client: OpenAI, text: str) -&gt; Summary:
     if response.status != "completed" or response.output_parsed is None:
         raise ValueError("response was incomplete or contained no parsed result")
     return response.output_parsed</code></pre></details>
+      <details><summary>Explanation</summary><p><code>responses.parse</code> sends the request with <code>text_format=Summary</code>, so the SDK asks the model for output that matches the Pydantic schema and validates the reply into a <code>Summary</code> instance. A reply can still come back truncated or without parsed content, so the function checks <code>status == "completed"</code> and that <code>output_parsed</code> isn’t <code>None</code> before returning it. Network and API errors raised by the SDK are not caught, so they reach the caller unchanged. Because the client is passed in, tests can supply a fake one.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="llm-2"><p class="task-text">Collect async text deltas and return them only after a completed response. Reject refusals, failed or truncated streams, and empty output.</p>
       <details><summary>Hint</summary><p>Use <code>async with stream</code>, track completion, and join the text parts.</p></details>
@@ -5912,12 +6132,19 @@ async def collect_text(client: AsyncOpenAI, prompt: str) -&gt; str:
     if not completed or not text:
         raise RuntimeError("stream ended without a completed text response")
     return text</code></pre></details>
+      <details><summary>Explanation</summary><p>With <code>stream=True</code> the call returns an async event stream. <code>async with</code> makes sure it’s closed, and <code>async for</code> consumes it, much like <code>for await</code> over an async iterable in TypeScript. Text deltas are collected in a list, while refusal, failure and incomplete events raise straight away. A <code>response.completed</code> event sets the flag only when its final status really is <code>"completed"</code>. After the loop the parts are joined once with <code>"".join</code>, and the text is returned only if the stream completed and produced some output, so a stream that just stops can’t pass as a success.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="llm-3" data-manual><p class="task-text">Explain the risks of retrying a timed-out request and how to test it without an API call.</p>
       <details><summary>Hint</summary><p>The provider may already have processed the first request.</p></details>
       <details><summary>Solution</summary><p>Retries may repeat work or incur cost. Use bounded retries and idempotent side effects, avoid logging private prompts, and simulate timeouts with a mock transport.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://github.com/openai/openai-python">openai</a>: official OpenAI SDK</li>
+    <li><a href="https://pypi.org/project/httpx2/">httpx2</a>: async-ready HTTP client</li>
+    <li><a href="https://docs.pydantic.dev/">pydantic</a>: data validation with type hints</li>
+  </ul>
 </template>
 
 <template class="lesson" data-n="40" data-section="13" data-title="Where to go next" data-summary="An npm-to-Python phrasebook, habits to unlearn, and how to keep learning.">
@@ -5925,19 +6152,19 @@ async def collect_text(client: AsyncOpenAI, prompt: str) -&gt; str:
   <div class="compare">
     <div class="pane ts"><div class="pane-head">TypeScript (package.json)</div><pre><code class="language-typescript">{
   "dependencies": {
-    "express": "^5.0.0",
-    "zod": "^3.23.0",
-    "@prisma/client": "^6.0.0",
-    "axios": "^1.7.0",
-    "pino": "^9.0.0",
-    "commander": "^12.0.0",
-    "dotenv": "^16.4.0"
+    "express": "^5.3.0",
+    "zod": "^4.6.0",
+    "@prisma/client": "^7.10.0",
+    "axios": "^1.21.0",
+    "pino": "^10.4.0",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.0"
   },
   "devDependencies": {
-    "vitest": "^2.0.0",
-    "eslint": "^9.0.0",
-    "prettier": "^3.3.0",
-    "typescript": "^5.6.0"
+    "vitest": "^5.1.0",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.0",
+    "typescript": "^7.0.0"
   }
 }</code></pre></div>
     <div class="pane py"><div class="pane-head">Python (pyproject.toml)</div><pre><code class="language-toml">[project]
@@ -5945,7 +6172,7 @@ dependencies = [
     "fastapi",            # express
     "pydantic",           # zod
     "sqlalchemy",         # prisma
-    "httpx",              # axios
+    "httpx2",             # axios
     "structlog",          # pino
     "typer",              # commander
     "pydantic-settings",  # dotenv
@@ -5965,25 +6192,25 @@ dev = [
     <li>Each job usually has one standard tool. pytest, ruff and uv are close to universal, so there’s less to choose than on npm.</li>
     <li>Type hints are only checked when you run a checker. Keep mypy (or pyright, the checker inside VS Code’s Pylance) in CI, or the hints quietly go out of date.</li>
     <li>The official docs are the best source. The tutorial and library reference on <code>docs.python.org</code> are reliable and well written, and PEP 8 is the style guide that ruff enforces.</li>
-    <li>A new Python version comes out every October. Stay on a supported one: <code>uv python install 3.13</code> is all it takes to try the next.</li>
-    <li>Some libraries have separate sync and async APIs (httpx’s <code>Client</code> and <code>AsyncClient</code>, SQLAlchemy’s sessions). Pick one style per project and stick to it.</li>
+    <li>A new Python version comes out every October. Stay on a supported one: <code>uv python install 3.16</code> is all it takes to try the next one, and <code>uv run --python 3.16 …</code> runs your code on it.</li>
+    <li>Some libraries have separate sync and async APIs (httpx2’s <code>Client</code> and <code>AsyncClient</code>, SQLAlchemy’s sessions). Pick one style per project and stick to it.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
     <table class="truth">
       <thead><tr><th>npm</th><th>Python</th></tr></thead>
       <tbody>
-        <tr><td>express, nestjs</td><td><code>fastapi</code>, <code>django</code>, <code>flask</code> (lesson 10.4)</td></tr>
+        <tr><td>express, nestjs</td><td><code>fastapi</code>, <code>django</code>, <code>flask</code> (lesson 1.10.4)</td></tr>
         <tr><td>zod</td><td><code>pydantic</code> (lesson 3.5)</td></tr>
-        <tr><td>prisma, typeorm</td><td><code>sqlalchemy</code> + <code>alembic</code> for migrations (lesson 10.2)</td></tr>
-        <tr><td>axios, fetch</td><td><code>httpx</code></td></tr>
+        <tr><td>prisma, typeorm</td><td><code>sqlalchemy</code> + <code>alembic</code> for migrations (lesson 1.10.2)</td></tr>
+        <tr><td>axios, fetch</td><td><code>httpx2</code></td></tr>
         <tr><td>jest, vitest</td><td><code>pytest</code> (lesson 6.1)</td></tr>
         <tr><td>eslint, prettier</td><td><code>ruff</code> (lesson 5.3)</td></tr>
         <tr><td>tsc</td><td><code>mypy</code>, <code>pyright</code> (lesson 5.3)</td></tr>
         <tr><td>nodemon</td><td><code>fastapi dev</code>, <code>uvicorn --reload</code></td></tr>
-        <tr><td>dotenv</td><td><code>pydantic-settings</code> (lesson 11.1)</td></tr>
+        <tr><td>dotenv</td><td><code>pydantic-settings</code> (lesson 1.11.1)</td></tr>
         <tr><td>pino, winston</td><td><code>logging</code>, <code>structlog</code></td></tr>
-        <tr><td>commander, yargs</td><td><code>typer</code>, <code>argparse</code> (lesson 11.4)</td></tr>
+        <tr><td>commander, yargs</td><td><code>typer</code>, <code>argparse</code> (lesson 1.11.4)</td></tr>
         <tr><td>lodash</td><td><code>itertools</code>, <code>collections</code>, <code>functools</code></td></tr>
         <tr><td>date-fns, dayjs</td><td><code>datetime</code>, <code>zoneinfo</code></td></tr>
         <tr><td>bullmq</td><td><code>celery</code>, <code>rq</code>, <code>arq</code></td></tr>
@@ -6107,6 +6334,7 @@ def checkout(prices: list[int], save_total: Callable[[int], None]) -&gt; int:
 
 saved: list[int] = []
 print(checkout([3, 4], saved.append), saved)  # 7 [7]</code></pre></details>
+      <details><summary>Explanation</summary><p>The storage step comes in as a plain function typed <code>Callable[[int], None]</code>, so <code>checkout</code> doesn’t depend on any database and a test can pass something as simple as <code>list.append</code>. All validation happens before <code>save_total</code> is called: an empty list is falsy, and <code>any(...)</code> with a generator stops at the first negative price. <code>save_total</code> isn’t wrapped in <code>try</code>, so any storage error reaches the caller unchanged.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="architecture-3" data-manual><p class="task-text">Write an import-linter layers contract for <code>shop.api</code>, <code>shop.application</code> and <code>shop.domain</code>, and explain how a workspace member is declared.</p>
       <details><summary>Hint</summary><p>List layers from highest to lowest; a workspace source does not replace the dependency declaration.</p></details>
@@ -6204,6 +6432,7 @@ def unresolved_annotations(function: Callable[..., object]) -&gt; list[str]:
 def greet(user: User, times: int) -&gt; str: ...
 
 print(unresolved_annotations(greet))  # ['user']</code></pre></details>
+      <details><summary>Explanation</summary><p>Python 3.14 evaluates annotations lazily, so a function can name a type like <code>User</code> that doesn’t exist yet without failing at definition time. <code>annotationlib.get_annotations</code> with <code>Format.FORWARDREF</code> evaluates what it can and replaces any undefined name with a <code>ForwardRef</code> placeholder instead of raising <code>NameError</code>. The comprehension keeps the parameters whose annotation is a <code>ForwardRef</code> and skips the <code>"return"</code> key.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
     <li class="task" data-task="modern-3" data-manual><p class="task-text">Explain the normal and free-threaded builds, check the current GIL state, and say why shared mutable data still needs locks.</p>
       <details><summary>Hint</summary><p>The running GIL state can differ from the build’s capabilities.</p></details>
@@ -6592,7 +6821,7 @@ print(unresolved_annotations(greet))  # ['user']</code></pre></details>
     var legacyModule = /^#module-([1-8])$/.exec(hash);
     var sectionId = legacyModule ? "topic-" + legacyModules[legacyModule[1]] : hash.slice(1);
     var section = l && m[2] ? document.getElementById("lesson-" + l.n + "-practice")
-      : !l && /^#(?:curriculum|topic-\d+|module-[1-8])$/.test(hash) ? document.getElementById(sectionId) : null;
+      : !l && /^#(?:curriculum|get-started|topic-\d+|module-[1-8])$/.test(hash) ? document.getElementById(sectionId) : null;
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);
     if (!mobile.matches) revealCurrentLesson();

@@ -1,4 +1,4 @@
-# Exercise 20-1: Your first uv project
+# Exercise 5.2-1: Your first uv project
 
 Do this **outside** this exercise pack, for example in your home folder.
 
@@ -8,7 +8,7 @@ Do this **outside** this exercise pack, for example in your home folder.
    ```bash
    uv init hello-uv
    cd hello-uv
-   uv run main.py
+   uv run hello-uv
    ```
 
 3. Look around: which files did `uv init` create? Which one is your

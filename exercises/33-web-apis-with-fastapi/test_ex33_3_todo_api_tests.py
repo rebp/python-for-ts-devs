@@ -1,4 +1,4 @@
-"""Tests for exercise 33-3 (Web APIs with FastAPI).
+"""Tests for exercise 10.1-3 (Web APIs with FastAPI).
 
 Edit: ex33_3_todo_api_tests.py::
 """
@@ -70,7 +70,7 @@ def working_run(lesson_dir, tmp_path_factory):
 def test_your_tests_pass_against_your_todo_api(working_run):
     passed, output = working_run
     assert passed, (
-        "your tests fail against your todo API from exercise 33-2 "
+        "your tests fail against your todo API from exercise 10.1-2 "
         "(is that one finished?):\n" + output
     )
 

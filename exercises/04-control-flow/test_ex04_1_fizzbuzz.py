@@ -1,4 +1,4 @@
-"""Tests for exercise 04-1 (Control flow).
+"""Tests for exercise 1.4-1 (Control flow).
 
 Edit: ex04_1_fizzbuzz.py::fizzbuzz
 """

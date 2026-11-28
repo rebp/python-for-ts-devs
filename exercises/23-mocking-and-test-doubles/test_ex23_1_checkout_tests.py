@@ -1,4 +1,4 @@
-"""Tests for exercise 23-1 (Mocking and test doubles).
+"""Tests for exercise 6.2-1 (Mocking and test doubles).
 
 Edit: ex23_1_checkout_tests.py::
 """

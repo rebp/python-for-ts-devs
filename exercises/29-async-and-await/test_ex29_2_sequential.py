@@ -1,4 +1,4 @@
-"""Tests for exercise 29-2 (Async and await).
+"""Tests for exercise 8.1-2 (Async and await).
 
 Edit: ex29_2_sequential.py::run_one_by_one
 """

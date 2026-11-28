@@ -1,4 +1,4 @@
-"""Tests for exercise 03-1 (Functions).
+"""Tests for exercise 1.3-1 (Functions).
 
 Edit: ex03_1_area.py::area
 """

@@ -1,4 +1,4 @@
-# Exercise 21-3: Configure ruff (answer)
+# Exercise 5.3-3: Configure ruff (answer)
 
 ```toml
 [tool.ruff]

@@ -1,4 +1,4 @@
-"""Tests for exercise 19-2 (Modules and imports).
+"""Tests for exercise 5.1-2 (Modules and imports).
 
 Edit: shop/pricing.py::demo
 """

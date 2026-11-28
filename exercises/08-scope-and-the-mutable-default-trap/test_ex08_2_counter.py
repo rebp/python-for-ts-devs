@@ -1,4 +1,4 @@
-"""Tests for exercise 08-2 (Scope and the mutable default trap).
+"""Tests for exercise 2.4-2 (Scope and the mutable default trap).
 
 Edit: ex08_2_counter.py::make_counter
 """

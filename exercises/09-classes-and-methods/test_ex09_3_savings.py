@@ -1,4 +1,4 @@
-"""Tests for exercise 09-3 (Classes and methods).
+"""Tests for exercise 3.1-3 (Classes and methods).
 
 Edit: ex09_3_savings.py::SavingsAccount
 """

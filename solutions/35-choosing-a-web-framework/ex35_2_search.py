@@ -1,4 +1,4 @@
-"""Reference solution for exercise 35-2 (Choosing a web framework)."""
+"""Reference solution for exercise 10.4-2 (Choosing a web framework)."""
 
 from typing import Annotated
 

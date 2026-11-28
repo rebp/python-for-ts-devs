@@ -1,4 +1,4 @@
-"""Reference solution for exercise 36-3 (A real FastAPI service)."""
+"""Reference solution for exercise 10.5-3 (A real FastAPI service)."""
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse

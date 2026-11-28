@@ -1,4 +1,4 @@
-"""Tests for exercise 29-1 (Async and await).
+"""Tests for exercise 8.1-1 (Async and await).
 
 Edit: ex29_1_gather.py::say_after
 """

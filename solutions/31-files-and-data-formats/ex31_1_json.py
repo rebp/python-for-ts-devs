@@ -1,4 +1,4 @@
-"""Reference solution for exercise 31-1 (Files and data formats)."""
+"""Reference solution for exercise 9.1-1 (Files and data formats)."""
 
 import json
 from pathlib import Path

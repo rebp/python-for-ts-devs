@@ -1,4 +1,4 @@
-"""Tests for exercise 03-2 (Functions).
+"""Tests for exercise 1.3-2 (Functions).
 
 Edit: ex03_2_average.py::average
 """

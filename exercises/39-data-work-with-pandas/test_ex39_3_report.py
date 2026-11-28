@@ -1,4 +1,4 @@
-"""Tests for exercise 39-3 (Data work with pandas).
+"""Tests for exercise 12.1-3 (Data work with pandas).
 
 Edit: ex39_3_report.py::revenue_by_region
 """

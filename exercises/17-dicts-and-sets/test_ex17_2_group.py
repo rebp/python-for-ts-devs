@@ -1,4 +1,4 @@
-"""Tests for exercise 17-2 (Dicts and sets).
+"""Tests for exercise 4.3-2 (Dicts and sets).
 
 Edit: ex17_2_group.py::group_by_first_letter
 """

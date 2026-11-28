@@ -1,4 +1,4 @@
-"""Reference solution for exercise 38-3 (Command-line tools with Typer)."""
+"""Reference solution for exercise 11.4-3 (Command-line tools with Typer)."""
 
 import csv
 from pathlib import Path
@@ -27,7 +27,7 @@ def count_rows(
       your code runs (exit code 2). Declare the argument as
       Annotated[Path, typer.Argument(exists=True, dir_okay=False)].
 
-    Hint: csv.DictReader (lesson 31) gives you each row as a dict.
+    Hint: csv.DictReader (lesson 9.1) gives you each row as a dict.
     """
     with path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)

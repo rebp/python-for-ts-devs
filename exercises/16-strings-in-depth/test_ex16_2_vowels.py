@@ -1,4 +1,4 @@
-"""Tests for exercise 16-2 (Strings in depth).
+"""Tests for exercise 4.2-2 (Strings in depth).
 
 Edit: ex16_2_vowels.py::count_vowels
 """

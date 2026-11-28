@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14-3 (Typing in depth)."""
+"""Reference solution for exercise 3.6-3 (Typing in depth)."""
 
 from typing import Self
 

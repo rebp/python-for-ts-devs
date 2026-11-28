@@ -1,4 +1,4 @@
-"""Lesson 24 · Debugging · exercise 2.
+"""Lesson 6.4 · Debugging · exercise 2.
 
 Check your work with: uv run course.py
 """

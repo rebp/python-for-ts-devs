@@ -1,4 +1,4 @@
-"""Tests for exercise 12-2 (Optional values).
+"""Tests for exercise 3.4-2 (Optional values).
 
 Edit: ex12_2_parse_int.py::parse_int
 """

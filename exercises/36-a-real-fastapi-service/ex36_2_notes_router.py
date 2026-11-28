@@ -1,4 +1,4 @@
-"""Lesson 36 · A real FastAPI service · exercise 2.
+"""Lesson 10.5 · A real FastAPI service · exercise 2.
 
 Check your work with: uv run course.py
 """
@@ -77,4 +77,4 @@ def create_note(data: NoteIn) -> Note:
 
 
 app = FastAPI()
-app.include_router(router)  # keep this last: it copies the routes registered above
+app.include_router(router)  # mount the router on the app

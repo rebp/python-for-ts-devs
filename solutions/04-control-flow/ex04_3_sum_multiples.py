@@ -1,4 +1,4 @@
-"""Reference solution for exercise 04-3 (Control flow)."""
+"""Reference solution for exercise 1.4-3 (Control flow)."""
 
 
 def sum_multiples_while(limit: int = 100) -> int:

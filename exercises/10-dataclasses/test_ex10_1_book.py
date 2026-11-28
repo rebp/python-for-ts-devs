@@ -1,4 +1,4 @@
-"""Tests for exercise 10-1 (Dataclasses).
+"""Tests for exercise 3.2-1 (Dataclasses).
 
 Edit: ex10_1_book.py::Book
 """

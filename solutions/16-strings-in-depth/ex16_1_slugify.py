@@ -1,4 +1,4 @@
-"""Reference solution for exercise 16-1 (Strings in depth)."""
+"""Reference solution for exercise 4.2-1 (Strings in depth)."""
 
 
 def slugify(text: str) -> str:

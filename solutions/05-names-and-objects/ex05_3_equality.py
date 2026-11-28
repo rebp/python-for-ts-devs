@@ -1,4 +1,4 @@
-"""Reference solution for exercise 05-3 (Names and objects)."""
+"""Reference solution for exercise 2.1-3 (Names and objects)."""
 
 
 def compare(x: list[int], y: list[int]) -> tuple[bool, bool]:

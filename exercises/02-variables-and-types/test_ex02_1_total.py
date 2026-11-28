@@ -1,4 +1,4 @@
-"""Tests for exercise 02-1 (Variables and types).
+"""Tests for exercise 1.2-1 (Variables and types).
 
 Edit: ex02_1_total.py::order_line
 """

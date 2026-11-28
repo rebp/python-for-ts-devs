@@ -1,4 +1,4 @@
-# Exercise 08-3: Predict: reading a global you also assign
+# Exercise 2.4-3: Predict: reading a global you also assign
 
 Predict what happens, then run it:
 

@@ -1,4 +1,4 @@
-"""Tests for exercise 14-1 (Typing in depth).
+"""Tests for exercise 3.6-1 (Typing in depth).
 
 Edit: ex14_1_group_by.py::group_by
 """

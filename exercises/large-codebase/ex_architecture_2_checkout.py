@@ -1,4 +1,4 @@
-"""Lesson 13.2 · Structuring a large codebase · exercise 2.
+"""Lesson 1.13.2 · Structuring a large codebase · exercise 2.
 
 Check your work with: uv run course.py 13.2-2
 """

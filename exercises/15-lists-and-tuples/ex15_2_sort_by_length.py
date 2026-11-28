@@ -1,4 +1,4 @@
-"""Lesson 15 · Lists and tuples · exercise 2.
+"""Lesson 4.1 · Lists and tuples · exercise 2.
 
 Check your work with: uv run course.py
 """

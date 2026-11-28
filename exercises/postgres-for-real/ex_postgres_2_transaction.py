@@ -1,4 +1,4 @@
-"""Lesson 10.3 · Postgres for real · exercise 2.
+"""Lesson 1.10.3 · Postgres for real · exercise 2.
 
 Check your work with: uv run course.py 10.3-2
 """

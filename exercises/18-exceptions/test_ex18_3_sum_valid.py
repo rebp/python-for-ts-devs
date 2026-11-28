@@ -1,4 +1,4 @@
-"""Tests for exercise 18-3 (Exceptions).
+"""Tests for exercise 4.5-3 (Exceptions).
 
 Edit: ex18_3_sum_valid.py::sum_valid
 """

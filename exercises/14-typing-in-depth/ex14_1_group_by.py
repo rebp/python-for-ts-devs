@@ -1,4 +1,4 @@
-"""Lesson 14 · Typing in depth · exercise 1.
+"""Lesson 3.6 · Typing in depth · exercise 1.
 
 Check your work with: uv run course.py
 """

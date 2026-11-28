@@ -1,4 +1,4 @@
-"""Tests for exercise 04-3 (Control flow).
+"""Tests for exercise 1.4-3 (Control flow).
 
 Edit: ex04_3_sum_multiples.py::sum_multiples_while
 """

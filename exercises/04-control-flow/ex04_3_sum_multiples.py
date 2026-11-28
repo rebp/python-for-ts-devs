@@ -1,4 +1,4 @@
-"""Lesson 04 · Control flow · exercise 3.
+"""Lesson 1.4 · Control flow · exercise 3.
 
 Check your work with: uv run course.py
 """

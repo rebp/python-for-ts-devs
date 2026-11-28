@@ -1,4 +1,4 @@
-"""Tests for exercise 18-1 (Exceptions).
+"""Tests for exercise 4.5-1 (Exceptions).
 
 Edit: ex18_1_safe_divide.py::safe_divide
 """

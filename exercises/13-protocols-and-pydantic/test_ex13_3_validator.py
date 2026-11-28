@@ -1,4 +1,4 @@
-"""Tests for exercise 13-3 (Protocols and Pydantic).
+"""Tests for exercise 3.5-3 (Protocols and Pydantic).
 
 Edit: ex13_3_validator.py::Product
 """

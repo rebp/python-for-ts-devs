@@ -1,4 +1,4 @@
-# Exercise 05-1: Predict: a function that appends (answer)
+# Exercise 2.1-1: Predict: a function that appends (answer)
 
 It prints `['apple']`.
 

@@ -1,4 +1,4 @@
-"""Tests for exercise 30-2 (Threads, processes and the GIL).
+"""Tests for exercise 8.3-2 (Threads, processes and the GIL).
 
 Edit: ex30_2_counter.py::Counter
 """

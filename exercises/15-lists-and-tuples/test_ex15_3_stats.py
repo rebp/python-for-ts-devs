@@ -1,4 +1,4 @@
-"""Tests for exercise 15-3 (Lists and tuples).
+"""Tests for exercise 4.1-3 (Lists and tuples).
 
 Edit: ex15_3_stats.py::stats
 """

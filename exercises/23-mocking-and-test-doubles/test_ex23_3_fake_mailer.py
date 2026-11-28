@@ -1,4 +1,4 @@
-"""Tests for exercise 23-3 (Mocking and test doubles).
+"""Tests for exercise 6.2-3 (Mocking and test doubles).
 
 Edit: ex23_3_fake_mailer.py::FakeMailer
 """

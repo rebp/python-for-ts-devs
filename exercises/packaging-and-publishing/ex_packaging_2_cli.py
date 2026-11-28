@@ -1,4 +1,4 @@
-"""Lesson 11.3 · Packaging and publishing · exercise 2.
+"""Lesson 1.11.3 · Packaging and publishing · exercise 2.
 
 Check your work with: uv run course.py 11.3-2
 """

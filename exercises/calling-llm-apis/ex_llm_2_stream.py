@@ -1,4 +1,4 @@
-"""Lesson 12.3 · Calling LLM APIs · exercise 2.
+"""Lesson 1.12.3 · Calling LLM APIs · exercise 2.
 
 Check your work with: uv run course.py 12.3-2
 """

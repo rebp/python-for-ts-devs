@@ -1,4 +1,4 @@
-"""Tests for exercise 01-2 (Hello, Python).
+"""Tests for exercise 1.1-2 (Hello, Python).
 
 Edit: ex01_2_f_string.py::lived_in
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 31-1 (Files and data formats).
+"""Tests for exercise 9.1-1 (Files and data formats).
 
 Edit: ex31_1_json.py::filter_expensive
 """

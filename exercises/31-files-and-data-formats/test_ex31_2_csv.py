@@ -1,4 +1,4 @@
-"""Tests for exercise 31-2 (Files and data formats).
+"""Tests for exercise 9.1-2 (Files and data formats).
 
 Edit: ex31_2_csv.py::csv_to_json
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 13-1 (Protocols and Pydantic)."""
+"""Reference solution for exercise 3.5-1 (Protocols and Pydantic)."""
 
 from typing import Protocol
 

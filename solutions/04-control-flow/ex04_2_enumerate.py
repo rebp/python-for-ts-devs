@@ -1,4 +1,4 @@
-"""Reference solution for exercise 04-2 (Control flow)."""
+"""Reference solution for exercise 1.4-2 (Control flow)."""
 
 
 def print_ranking(scores: list[int]) -> None:

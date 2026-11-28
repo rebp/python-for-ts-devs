@@ -1,4 +1,4 @@
-"""Tests for exercise 08-1 (Scope and the mutable default trap).
+"""Tests for exercise 2.4-1 (Scope and the mutable default trap).
 
 Edit: ex08_1_mutable_default.py::add_tag
 """

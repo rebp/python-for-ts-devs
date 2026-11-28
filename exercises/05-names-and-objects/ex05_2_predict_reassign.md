@@ -1,4 +1,4 @@
-# Exercise 05-2: Predict: a function that reassigns
+# Exercise 2.1-2: Predict: a function that reassigns
 
 Predict the output, then run it:
 

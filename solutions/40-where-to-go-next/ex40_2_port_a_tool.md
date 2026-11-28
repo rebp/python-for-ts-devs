@@ -1,4 +1,4 @@
-# Exercise 40-2: Port something real (answer)
+# Exercise 13.1-2: Port something real (answer)
 
 There's no single answer, since it depends on what you ported. These are the
 things people porting from TypeScript most often notice.
@@ -25,7 +25,7 @@ things people porting from TypeScript most often notice.
 | --- | --- |
 | `for i in range(len(items))` | `for item in items`, or `enumerate(items)` |
 | `if x == None` | `if x is None` |
-| `def f(items=[])` | `def f(items=None)` (lesson 8) |
+| `def f(items=[])` | `def f(items=None)` (lesson 2.4) |
 | getters and setters | plain attributes, or `@property` when needed |
 | a class with one method | a function |
 | `try` blocks around everything | let exceptions propagate, catch where you can act |

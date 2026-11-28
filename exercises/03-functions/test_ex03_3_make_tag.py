@@ -1,4 +1,4 @@
-"""Tests for exercise 03-3 (Functions).
+"""Tests for exercise 1.3-3 (Functions).
 
 Edit: ex03_3_make_tag.py::make_tag
 """

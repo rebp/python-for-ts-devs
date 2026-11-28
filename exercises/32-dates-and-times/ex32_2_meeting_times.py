@@ -1,4 +1,4 @@
-"""Lesson 32 · Dates and times · exercise 2.
+"""Lesson 9.3 · Dates and times · exercise 2.
 
 Check your work with: uv run course.py
 """

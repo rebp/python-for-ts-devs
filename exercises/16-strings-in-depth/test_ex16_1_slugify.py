@@ -1,4 +1,4 @@
-"""Tests for exercise 16-1 (Strings in depth).
+"""Tests for exercise 4.2-1 (Strings in depth).
 
 Edit: ex16_1_slugify.py::slugify
 """

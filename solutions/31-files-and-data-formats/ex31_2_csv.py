@@ -1,4 +1,4 @@
-"""Reference solution for exercise 31-2 (Files and data formats)."""
+"""Reference solution for exercise 9.1-2 (Files and data formats)."""
 
 import csv
 import json

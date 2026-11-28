@@ -1,4 +1,4 @@
-"""Lesson 08 · Scope and the mutable default trap · exercise 2.
+"""Lesson 2.4 · Scope and the mutable default trap · exercise 2.
 
 Check your work with: uv run course.py
 """

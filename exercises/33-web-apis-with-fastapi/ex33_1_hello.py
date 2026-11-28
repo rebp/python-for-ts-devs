@@ -1,4 +1,4 @@
-"""Lesson 33 · Web APIs with FastAPI · exercise 1.
+"""Lesson 10.1 · Web APIs with FastAPI · exercise 1.
 
 Check your work with: uv run course.py
 """

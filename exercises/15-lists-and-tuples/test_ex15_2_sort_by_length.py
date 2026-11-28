@@ -1,4 +1,4 @@
-"""Tests for exercise 15-2 (Lists and tuples).
+"""Tests for exercise 4.1-2 (Lists and tuples).
 
 Edit: ex15_2_sort_by_length.py::sort_by_length
 """

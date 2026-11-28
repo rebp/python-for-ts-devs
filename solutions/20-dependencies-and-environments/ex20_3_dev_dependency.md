@@ -1,4 +1,4 @@
-# Exercise 20-3: A development dependency (answer)
+# Exercise 5.2-3: A development dependency (answer)
 
 ```bash
 uv add --dev pytest

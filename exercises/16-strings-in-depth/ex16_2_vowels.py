@@ -1,4 +1,4 @@
-"""Lesson 16 · Strings in depth · exercise 2.
+"""Lesson 4.2 · Strings in depth · exercise 2.
 
 Check your work with: uv run course.py
 """

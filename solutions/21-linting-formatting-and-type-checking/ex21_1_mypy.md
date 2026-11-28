@@ -1,4 +1,4 @@
-# Exercise 21-1: Catch a type error with mypy (answer)
+# Exercise 5.3-1: Catch a type error with mypy (answer)
 
 Running the file raises `TypeError: can only concatenate str (not "int") to str`,
 but only when that line executes. Type hints are ignored at runtime.

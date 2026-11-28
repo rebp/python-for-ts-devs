@@ -1,11 +1,11 @@
-# Exercise 20-2: Add a dependency
+# Exercise 5.2-2: Add a dependency
 
 In your `hello-uv` project from the previous exercise:
 
-1. Add the httpx package:
+1. Add the httpx2 package:
 
    ```bash
-   uv add httpx
+   uv add httpx2
    ```
 
 2. Open `pyproject.toml` and find where it was recorded.

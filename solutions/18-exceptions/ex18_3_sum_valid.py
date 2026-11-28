@@ -1,4 +1,4 @@
-"""Reference solution for exercise 18-3 (Exceptions)."""
+"""Reference solution for exercise 4.5-3 (Exceptions)."""
 
 
 def sum_valid(values: list[str]) -> int:

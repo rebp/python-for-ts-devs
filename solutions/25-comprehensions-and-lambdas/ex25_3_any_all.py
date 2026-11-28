@@ -1,4 +1,4 @@
-"""Reference solution for exercise 25-3 (Comprehensions and lambdas)."""
+"""Reference solution for exercise 7.1-3 (Comprehensions and lambdas)."""
 
 
 def someone_failed(scores: list[int]) -> bool:

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 33-1 (Web APIs with FastAPI)."""
+"""Reference solution for exercise 10.1-1 (Web APIs with FastAPI)."""
 
 from fastapi import FastAPI
 from pydantic import BaseModel

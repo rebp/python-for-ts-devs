@@ -1,4 +1,4 @@
-# Exercise 07-3: When `or` defaults become a bug
+# Exercise 2.3-3: When `or` defaults become a bug
 
 In the REPL, evaluate `0 or 8080`.
 

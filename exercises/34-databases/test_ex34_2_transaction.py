@@ -1,4 +1,4 @@
-"""Tests for exercise 34-2 (Databases).
+"""Tests for exercise 10.2-2 (Databases).
 
 Edit: ex34_2_transaction.py::transfer
 """

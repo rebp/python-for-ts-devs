@@ -1,4 +1,4 @@
-"""Reference solution for exercise 01-1 (Hello, Python)."""
+"""Reference solution for exercise 1.1-1 (Hello, Python)."""
 
 
 def introduce(name: str, language: str) -> None:

@@ -1,4 +1,4 @@
-"""Lesson 30 · Threads, processes and the GIL · exercise 2.
+"""Lesson 8.3 · Threads, processes and the GIL · exercise 2.
 
 Check your work with: uv run course.py
 """

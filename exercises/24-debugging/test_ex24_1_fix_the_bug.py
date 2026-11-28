@@ -1,4 +1,4 @@
-"""Tests for exercise 24-1 (Debugging).
+"""Tests for exercise 6.4-1 (Debugging).
 
 Edit: ex24_1_fix_the_bug.py::order_total
 """

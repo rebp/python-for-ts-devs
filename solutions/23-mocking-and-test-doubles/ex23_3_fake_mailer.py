@@ -1,4 +1,4 @@
-"""Reference solution for exercise 23-3 (Mocking and test doubles)."""
+"""Reference solution for exercise 6.2-3 (Mocking and test doubles)."""
 
 from collections.abc import Iterable
 from typing import Protocol
@@ -34,7 +34,7 @@ class FakeMailer:
 
     A fake has real behaviour, so tests check the result (what's in `sent`)
     instead of which methods were called. It's the kind of object you'd hand
-    to app.dependency_overrides in lesson 36.
+    to app.dependency_overrides in lesson 10.5.
     """
 
     def __init__(self, fail_for: Iterable[str] = ()) -> None:

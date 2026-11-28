@@ -1,4 +1,4 @@
-"""Lesson 25 · Comprehensions and lambdas · exercise 2.
+"""Lesson 7.1 · Comprehensions and lambdas · exercise 2.
 
 Check your work with: uv run course.py
 """

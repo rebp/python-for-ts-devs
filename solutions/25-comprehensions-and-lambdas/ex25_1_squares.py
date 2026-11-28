@@ -1,4 +1,4 @@
-"""Reference solution for exercise 25-1 (Comprehensions and lambdas)."""
+"""Reference solution for exercise 7.1-1 (Comprehensions and lambdas)."""
 
 
 def even_squares(limit: int = 20) -> list[int]:

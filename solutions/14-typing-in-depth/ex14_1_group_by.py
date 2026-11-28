@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14-1 (Typing in depth)."""
+"""Reference solution for exercise 3.6-1 (Typing in depth)."""
 
 from collections.abc import Callable, Iterable
 

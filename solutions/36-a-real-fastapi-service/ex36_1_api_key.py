@@ -1,4 +1,4 @@
-"""Reference solution for exercise 36-1 (A real FastAPI service)."""
+"""Reference solution for exercise 10.5-1 (A real FastAPI service)."""
 
 from typing import Annotated
 

@@ -1,4 +1,4 @@
-# Exercise 37-3: Ship it in Docker and give the front end a typed client (answer)
+# Exercise 11.1-3: Ship it in Docker and give the front end a typed client (answer)
 
 ## Dockerfile
 
@@ -13,7 +13,7 @@ WORKDIR /app
 # Dependencies first, so Docker caches this layer until uv.lock changes
 # (the same trick as copying package*.json before npm ci).
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project
 
 COPY . .
 
@@ -22,7 +22,7 @@ EXPOSE 8000
 CMD ["uv", "run", "--no-sync", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-`uv sync --frozen` is `npm ci`: it installs exactly what's in the lockfile and
+`uv sync --locked` is `npm ci`: it installs exactly what's in the lockfile and
 fails if the lockfile is out of date. `--no-dev` leaves out pytest, ruff and
 mypy.
 

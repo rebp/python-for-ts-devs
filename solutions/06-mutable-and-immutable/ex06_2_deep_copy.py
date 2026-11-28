@@ -1,4 +1,4 @@
-"""Reference solution for exercise 06-2 (Mutable and immutable)."""
+"""Reference solution for exercise 2.2-2 (Mutable and immutable)."""
 
 import copy
 

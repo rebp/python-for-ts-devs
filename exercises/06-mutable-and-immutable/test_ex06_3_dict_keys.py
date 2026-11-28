@@ -1,4 +1,4 @@
-"""Tests for exercise 06-3 (Mutable and immutable).
+"""Tests for exercise 2.2-3 (Mutable and immutable).
 
 Edit: ex06_3_dict_keys.py::try_as_key
 """

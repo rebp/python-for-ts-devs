@@ -1,4 +1,4 @@
-"""Reference solution for exercise 24-1 (Debugging)."""
+"""Reference solution for exercise 6.4-1 (Debugging)."""
 
 
 def to_cents(price: str) -> int:

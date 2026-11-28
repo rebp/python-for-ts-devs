@@ -1,4 +1,4 @@
-"""Reference solution for exercise 22-1 (Testing with pytest)."""
+"""Reference solution for exercise 6.1-1 (Testing with pytest)."""
 
 import pytest
 from slugify import slugify

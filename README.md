@@ -132,9 +132,9 @@ Your exercise progress lives in `progress.json` in this folder. It's in
 page are separate: the browser remembers them, and they don't sync with
 `course.py`. Exercise numbers combine the topic, lesson and task: `1.3-2` is
 the second exercise in lesson 1.3. Earlier exercise IDs such as `03-2` and
-old lesson links still work, and existing progress is retained. Existing
-exercise filenames and some comments keep their original IDs so updating the
-course does not rename files you may have edited.
+old lesson links still work, and existing progress is retained. Exercise
+filenames keep their original IDs so updating the course does not rename
+files you may have edited.
 
 ## Keeping your copy up to date
 

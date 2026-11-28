@@ -1,4 +1,4 @@
-"""Lesson 26 · Iterators and generators · exercise 3.
+"""Lesson 7.2 · Iterators and generators · exercise 3.
 
 Check your work with: uv run course.py
 """

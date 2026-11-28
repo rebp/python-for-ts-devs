@@ -1,4 +1,4 @@
-# Exercise 01-3: Explore the REPL (answer)
+# Exercise 1.1-3: Explore the REPL (answer)
 
 ```python
 >>> 2 ** 10   # 1024: power, like Math.pow(2, 10) or 2 ** 10 in JS

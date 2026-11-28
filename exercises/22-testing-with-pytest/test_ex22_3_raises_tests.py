@@ -1,4 +1,4 @@
-"""Tests for exercise 22-3 (Testing with pytest).
+"""Tests for exercise 6.1-3 (Testing with pytest).
 
 Edit: ex22_3_raises_tests.py::
 """

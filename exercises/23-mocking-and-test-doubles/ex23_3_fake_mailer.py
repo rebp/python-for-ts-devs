@@ -1,4 +1,4 @@
-"""Lesson 23 · Mocking and test doubles · exercise 3.
+"""Lesson 6.2 · Mocking and test doubles · exercise 3.
 
 Check your work with: uv run course.py
 """
@@ -37,7 +37,7 @@ class FakeMailer:
 
     A fake has real behaviour, so tests check the result (what's in `sent`)
     instead of which methods were called. It's the kind of object you'd hand
-    to app.dependency_overrides in lesson 36.
+    to app.dependency_overrides in lesson 10.5.
     """
 
     def __init__(self, fail_for: Iterable[str] = ()) -> None:

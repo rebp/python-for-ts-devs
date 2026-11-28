@@ -1,4 +1,4 @@
-"""Tests for exercise 33-1 (Web APIs with FastAPI).
+"""Tests for exercise 10.1-1 (Web APIs with FastAPI).
 
 Edit: ex33_1_hello.py::hello
 """

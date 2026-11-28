@@ -1,4 +1,4 @@
-"""Lesson 11 · Enums and match · exercise 1.
+"""Lesson 3.3 · Enums and match · exercise 1.
 
 Check your work with: uv run course.py
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 36-1 (A real FastAPI service).
+"""Tests for exercise 10.5-1 (A real FastAPI service).
 
 Edit: ex36_1_api_key.py::require_api_key
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 37-2 (Shipping a web service).
+"""Tests for exercise 11.1-2 (Shipping a web service).
 
 Edit: ex37_2_access_log.py::log_requests
 """

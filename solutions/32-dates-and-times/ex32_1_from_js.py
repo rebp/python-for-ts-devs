@@ -1,4 +1,4 @@
-"""Reference solution for exercise 32-1 (Dates and times)."""
+"""Reference solution for exercise 9.3-1 (Dates and times)."""
 
 from datetime import UTC, datetime
 

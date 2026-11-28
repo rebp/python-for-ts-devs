@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11-2 (Enums and match)."""
+"""Reference solution for exercise 3.3-2 (Enums and match)."""
 
 
 def handle(command: list[str]) -> str:

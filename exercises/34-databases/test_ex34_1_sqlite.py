@@ -1,4 +1,4 @@
-"""Tests for exercise 34-1 (Databases).
+"""Tests for exercise 10.2-1 (Databases).
 
 Edit: ex34_1_sqlite.py::save_and_list_notes
 """

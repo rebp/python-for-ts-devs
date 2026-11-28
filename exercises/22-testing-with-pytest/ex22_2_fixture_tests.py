@@ -1,4 +1,4 @@
-"""Lesson 22 · Testing with pytest · exercise 2.
+"""Lesson 6.1 · Testing with pytest · exercise 2.
 
 Write an account fixture that returns an Account with 100 deposited, and two
 tests that use it.

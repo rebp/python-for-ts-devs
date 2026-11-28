@@ -1,9 +1,9 @@
-# Exercise 37-3: Ship it in Docker and give the front end a typed client
+# Exercise 11.1-3: Ship it in Docker and give the front end a typed client
 
 You need Docker and Node.js for this one. Work in a scratch project, outside
 this folder.
 
-1. Create a project with the notes router from exercise 36-2 as `app.py`:
+1. Create a project with the notes router from exercise 10.5-2 as `app.py`:
 
    ```bash
    uv init notes-service && cd notes-service

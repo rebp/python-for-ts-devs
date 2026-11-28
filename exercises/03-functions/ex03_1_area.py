@@ -1,4 +1,4 @@
-"""Lesson 03 · Functions · exercise 1.
+"""Lesson 1.3 · Functions · exercise 1.
 
 Check your work with: uv run course.py
 """

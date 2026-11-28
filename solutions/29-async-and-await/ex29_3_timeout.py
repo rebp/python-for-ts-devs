@@ -1,4 +1,4 @@
-"""Reference solution for exercise 29-3 (Async and await)."""
+"""Reference solution for exercise 8.1-3 (Async and await)."""
 
 import asyncio
 import time

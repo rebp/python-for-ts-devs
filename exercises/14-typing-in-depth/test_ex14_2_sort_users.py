@@ -1,4 +1,4 @@
-"""Tests for exercise 14-2 (Typing in depth).
+"""Tests for exercise 3.6-2 (Typing in depth).
 
 Edit: ex14_2_sort_users.py::sort_users
 """

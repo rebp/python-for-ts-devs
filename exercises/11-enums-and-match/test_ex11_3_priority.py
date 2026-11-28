@@ -1,4 +1,4 @@
-"""Tests for exercise 11-3 (Enums and match).
+"""Tests for exercise 3.3-3 (Enums and match).
 
 Edit: ex11_3_priority.py::days_to_respond
 """

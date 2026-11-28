@@ -1,4 +1,4 @@
-"""Tests for exercise 22-1 (Testing with pytest).
+"""Tests for exercise 6.1-1 (Testing with pytest).
 
 Edit: ex22_1_slugify_tests.py::
 """

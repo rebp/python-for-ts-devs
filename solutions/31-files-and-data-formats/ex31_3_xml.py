@@ -1,4 +1,4 @@
-"""Reference solution for exercise 31-3 (Files and data formats)."""
+"""Reference solution for exercise 9.1-3 (Files and data formats)."""
 
 import xml.etree.ElementTree as ET
 

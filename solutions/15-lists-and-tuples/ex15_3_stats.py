@@ -1,4 +1,4 @@
-"""Reference solution for exercise 15-3 (Lists and tuples)."""
+"""Reference solution for exercise 4.1-3 (Lists and tuples)."""
 
 
 def stats(nums: list[float]) -> tuple[float, float, float]:

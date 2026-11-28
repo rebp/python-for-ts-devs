@@ -1,4 +1,4 @@
-"""Lesson 07 · Truthiness, None and equality · exercise 2.
+"""Lesson 2.3 · Truthiness, None and equality · exercise 2.
 
 Check your work with: uv run course.py
 """

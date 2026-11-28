@@ -1,4 +1,4 @@
-"""Reference solution for exercise 12-3 (Optional values)."""
+"""Reference solution for exercise 3.4-3 (Optional values)."""
 
 
 def display_name(user: dict) -> str:

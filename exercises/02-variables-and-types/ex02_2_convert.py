@@ -1,4 +1,4 @@
-"""Lesson 02 · Variables and types · exercise 2.
+"""Lesson 1.2 · Variables and types · exercise 2.
 
 Check your work with: uv run course.py
 """

@@ -1,4 +1,4 @@
-"""Lesson 12.2 · NumPy and Polars · exercise 2.
+"""Lesson 1.12.2 · NumPy and Polars · exercise 2.
 
 Check your work with: uv run course.py 12.2-2
 """

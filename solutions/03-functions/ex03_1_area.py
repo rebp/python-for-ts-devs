@@ -1,4 +1,4 @@
-"""Reference solution for exercise 03-1 (Functions)."""
+"""Reference solution for exercise 1.3-1 (Functions)."""
 
 
 def area(width: float, height: float = 1) -> float:

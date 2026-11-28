@@ -1,7 +1,7 @@
-# Exercise 35-3: Read your API's OpenAPI schema (answer)
+# Exercise 10.4-3: Read your API's OpenAPI schema (answer)
 
 `uv run fastapi dev` needs the FastAPI command-line tool. In a scratch project,
-install it with `uv add "fastapi[standard]"`, as in lesson 33.
+install it with `uv add "fastapi[standard]"`, as in lesson 10.1.
 
 The relevant parts of `/openapi.json` look like this (shortened):
 

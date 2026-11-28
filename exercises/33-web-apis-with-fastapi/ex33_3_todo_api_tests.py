@@ -1,4 +1,4 @@
-"""Lesson 33 · Web APIs with FastAPI · exercise 3.
+"""Lesson 10.1 · Web APIs with FastAPI · exercise 3.
 
 Test the todo API with FastAPI's TestClient and pytest.
 

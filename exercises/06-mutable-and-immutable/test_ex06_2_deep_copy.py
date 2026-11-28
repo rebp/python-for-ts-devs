@@ -1,4 +1,4 @@
-"""Tests for exercise 06-2 (Mutable and immutable).
+"""Tests for exercise 2.2-2 (Mutable and immutable).
 
 Edit: ex06_2_deep_copy.py::deep_copy_with_tag
 """

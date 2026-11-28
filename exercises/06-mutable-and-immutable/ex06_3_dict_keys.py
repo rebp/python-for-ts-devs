@@ -1,4 +1,4 @@
-"""Lesson 06 · Mutable and immutable · exercise 3.
+"""Lesson 2.2 · Mutable and immutable · exercise 3.
 
 Check your work with: uv run course.py
 """
@@ -12,6 +12,6 @@ def try_as_key(key: object) -> str:
     (type(err).__name__).
 
     Hint: wrap the assignment in try: ... except TypeError as err: ...
-    (lesson 18 covers exceptions properly; this is all you need for now).
+    (lesson 4.5 covers exceptions properly; this is all you need for now).
     """
     raise NotImplementedError("Your code here")

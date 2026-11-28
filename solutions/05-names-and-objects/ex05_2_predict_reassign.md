@@ -1,4 +1,4 @@
-# Exercise 05-2: Predict: a function that reassigns (answer)
+# Exercise 2.1-2: Predict: a function that reassigns (answer)
 
 It prints `['apple']`.
 

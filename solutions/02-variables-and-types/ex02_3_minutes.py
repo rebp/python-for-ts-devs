@@ -1,4 +1,4 @@
-"""Reference solution for exercise 02-3 (Variables and types)."""
+"""Reference solution for exercise 1.2-3 (Variables and types)."""
 
 
 def format_minutes(minutes: int) -> str:

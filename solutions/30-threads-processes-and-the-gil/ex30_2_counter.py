@@ -1,4 +1,4 @@
-"""Reference solution for exercise 30-2 (Threads, processes and the GIL)."""
+"""Reference solution for exercise 8.3-2 (Threads, processes and the GIL)."""
 
 import threading
 

@@ -1,4 +1,4 @@
-"""Tests for exercise 27-1 (Decorators).
+"""Tests for exercise 7.3-1 (Decorators).
 
 Edit: ex27_1_timed.py::timed
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 36-2 (A real FastAPI service)."""
+"""Reference solution for exercise 10.5-2 (A real FastAPI service)."""
 
 from typing import Annotated
 
@@ -80,4 +80,4 @@ def create_note(data: NoteIn, store: Store) -> Note:
 
 
 app = FastAPI()
-app.include_router(router)  # keep this last: it copies the routes registered above
+app.include_router(router)  # mount the router on the app

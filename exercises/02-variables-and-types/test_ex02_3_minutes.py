@@ -1,4 +1,4 @@
-"""Tests for exercise 02-3 (Variables and types).
+"""Tests for exercise 1.2-3 (Variables and types).
 
 Edit: ex02_3_minutes.py::format_minutes
 """

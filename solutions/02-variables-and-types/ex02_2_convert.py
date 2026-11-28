@@ -1,4 +1,4 @@
-"""Reference solution for exercise 02-2 (Variables and types)."""
+"""Reference solution for exercise 1.2-2 (Variables and types)."""
 
 
 def add_eight(text: str) -> int:

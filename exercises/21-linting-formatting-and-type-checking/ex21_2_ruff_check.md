@@ -1,4 +1,4 @@
-# Exercise 21-2: Lint and auto-fix with ruff
+# Exercise 5.3-2: Lint and auto-fix with ruff
 
 1. Create a scratch file, for example `scratch/messy.py`, with an unused import
    and an unused variable:

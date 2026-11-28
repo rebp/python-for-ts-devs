@@ -1,4 +1,4 @@
-"""Tests for exercise 28-3 (Context managers).
+"""Tests for exercise 7.4-3 (Context managers).
 
 Edit: ex28_3_timer_class.py::Timer
 """

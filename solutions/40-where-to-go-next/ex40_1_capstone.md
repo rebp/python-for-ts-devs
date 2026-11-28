@@ -1,4 +1,4 @@
-# Exercise 40-1: Build one small service end to end (answer)
+# Exercise 13.1-1: Build one small service end to end (answer)
 
 One reasonable layout, with the key pieces. Yours doesn't need to match it.
 
@@ -8,7 +8,7 @@ notes-service/
   uv.lock
   Dockerfile
   .dockerignore
-  notes/
+  src/notes_service/
     __init__.py
     settings.py     Settings(BaseSettings) and get_settings()
     db.py           engine, Base, get_session()
@@ -19,6 +19,9 @@ notes-service/
   tests/
     test_notes.py
 ```
+
+`uv init` creates a packaged `src/notes_service/` layout. Keep your modules
+there so `uv run pytest` can import them as `notes_service.…`.
 
 ## settings.py
 
@@ -47,7 +50,7 @@ from collections.abc import Iterator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session
 
-from notes.settings import get_settings
+from notes_service.settings import get_settings
 
 engine = create_engine(get_settings().database_url)
 
@@ -70,10 +73,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from notes.db import get_session
-from notes.models import Note
-from notes.schemas import NoteIn, NoteOut
-from notes.settings import Settings, get_settings
+from notes_service.db import get_session
+from notes_service.models import Note
+from notes_service.schemas import NoteIn, NoteOut
+from notes_service.settings import Settings, get_settings
 
 DbSession = Annotated[Session, Depends(get_session)]
 
@@ -112,9 +115,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from notes.db import Base, get_session
-from notes.main import app
-from notes.settings import Settings, get_settings
+from notes_service.db import Base, get_session
+from notes_service.main import app
+from notes_service.settings import Settings, get_settings
 
 
 @pytest.fixture

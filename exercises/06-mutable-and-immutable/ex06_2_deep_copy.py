@@ -1,4 +1,4 @@
-"""Lesson 06 · Mutable and immutable · exercise 2.
+"""Lesson 2.2 · Mutable and immutable · exercise 2.
 
 Check your work with: uv run course.py
 """

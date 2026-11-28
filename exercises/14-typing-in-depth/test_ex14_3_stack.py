@@ -1,4 +1,4 @@
-"""Tests for exercise 14-3 (Typing in depth).
+"""Tests for exercise 3.6-3 (Typing in depth).
 
 Edit: ex14_3_stack.py::Stack
 """

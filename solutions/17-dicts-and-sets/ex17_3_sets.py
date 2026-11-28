@@ -1,4 +1,4 @@
-"""Reference solution for exercise 17-3 (Dicts and sets)."""
+"""Reference solution for exercise 4.3-3 (Dicts and sets)."""
 
 
 def compare_weeks(

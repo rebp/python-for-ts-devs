@@ -1,4 +1,4 @@
-"""Tests for exercise 10-3 (Dataclasses).
+"""Tests for exercise 3.2-3 (Dataclasses).
 
 Edit: ex10_3_frozen.py::Point
 """

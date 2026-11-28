@@ -1,4 +1,4 @@
-"""Tests for exercise 32-3 (Dates and times).
+"""Tests for exercise 9.3-3 (Dates and times).
 
 Edit: ex32_3_business_days.py::add_business_days
 """

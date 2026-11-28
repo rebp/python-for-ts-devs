@@ -1,4 +1,4 @@
-"""Reference solution for exercise 32-2 (Dates and times)."""
+"""Reference solution for exercise 9.3-2 (Dates and times)."""
 
 from datetime import datetime
 from zoneinfo import ZoneInfo

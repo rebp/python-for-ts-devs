@@ -1,4 +1,4 @@
-"""Lesson 01 · Hello, Python · exercise 1.
+"""Lesson 1.1 · Hello, Python · exercise 1.
 
 Check your work with: uv run course.py
 """

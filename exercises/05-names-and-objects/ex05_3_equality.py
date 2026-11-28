@@ -1,4 +1,4 @@
-"""Lesson 05 · Names and objects · exercise 3.
+"""Lesson 2.1 · Names and objects · exercise 3.
 
 Check your work with: uv run course.py
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 23-2 (Mocking and test doubles)."""
+"""Reference solution for exercise 6.2-2 (Mocking and test doubles)."""
 
 from unittest.mock import patch
 

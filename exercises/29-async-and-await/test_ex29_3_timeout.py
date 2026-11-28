@@ -1,4 +1,4 @@
-"""Tests for exercise 29-3 (Async and await).
+"""Tests for exercise 8.1-3 (Async and await).
 
 Edit: ex29_3_timeout.py::slow_with_timeout
 """

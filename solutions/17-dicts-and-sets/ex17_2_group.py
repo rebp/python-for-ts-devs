@@ -1,4 +1,4 @@
-"""Reference solution for exercise 17-2 (Dicts and sets)."""
+"""Reference solution for exercise 4.3-2 (Dicts and sets)."""
 
 from collections import defaultdict
 

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 18-2 (Exceptions)."""
+"""Reference solution for exercise 4.5-2 (Exceptions)."""
 
 
 class InsufficientFunds(Exception):

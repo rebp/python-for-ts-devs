@@ -1,4 +1,4 @@
-"""Reference solution for exercise 03-2 (Functions)."""
+"""Reference solution for exercise 1.3-2 (Functions)."""
 
 
 def average(*nums: float) -> float:

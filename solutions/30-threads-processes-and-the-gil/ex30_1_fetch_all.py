@@ -1,4 +1,4 @@
-"""Reference solution for exercise 30-1 (Threads, processes and the GIL)."""
+"""Reference solution for exercise 8.3-1 (Threads, processes and the GIL)."""
 
 import time
 from concurrent.futures import ThreadPoolExecutor

@@ -1,4 +1,4 @@
-# Exercise 08-3: Predict: reading a global you also assign (answer)
+# Exercise 2.4-3: Predict: reading a global you also assign (answer)
 
 It raises `UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`.
 

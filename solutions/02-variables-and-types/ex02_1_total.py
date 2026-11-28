@@ -1,4 +1,4 @@
-"""Reference solution for exercise 02-1 (Variables and types)."""
+"""Reference solution for exercise 1.2-1 (Variables and types)."""
 
 
 def order_line(name: str, price: float, quantity: int) -> str:

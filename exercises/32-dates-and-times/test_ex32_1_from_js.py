@@ -1,4 +1,4 @@
-"""Tests for exercise 32-1 (Dates and times).
+"""Tests for exercise 9.3-1 (Dates and times).
 
 Edit: ex32_1_from_js.py::from_iso
 """

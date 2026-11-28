@@ -1,4 +1,4 @@
-"""Tests for exercise 07-2 (Truthiness, None and equality).
+"""Tests for exercise 2.3-2 (Truthiness, None and equality).
 
 Edit: ex07_2_get_port.py::get_port
 """

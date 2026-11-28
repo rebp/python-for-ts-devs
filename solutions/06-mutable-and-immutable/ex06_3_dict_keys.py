@@ -1,4 +1,4 @@
-"""Reference solution for exercise 06-3 (Mutable and immutable)."""
+"""Reference solution for exercise 2.2-3 (Mutable and immutable)."""
 
 
 def try_as_key(key: object) -> str:
@@ -9,7 +9,7 @@ def try_as_key(key: object) -> str:
     (type(err).__name__).
 
     Hint: wrap the assignment in try: ... except TypeError as err: ...
-    (lesson 18 covers exceptions properly; this is all you need for now).
+    (lesson 4.5 covers exceptions properly; this is all you need for now).
     """
     grid = {}
     try:

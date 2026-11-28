@@ -1,4 +1,4 @@
-"""Tests for exercise 38-1 (Command-line tools with Typer).
+"""Tests for exercise 11.4-1 (Command-line tools with Typer).
 
 Edit: ex38_1_greet.py::greet
 """

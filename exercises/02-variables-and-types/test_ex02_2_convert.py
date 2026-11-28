@@ -1,4 +1,4 @@
-"""Tests for exercise 02-2 (Variables and types).
+"""Tests for exercise 1.2-2 (Variables and types).
 
 Edit: ex02_2_convert.py::add_eight
 """

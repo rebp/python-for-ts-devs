@@ -1,4 +1,4 @@
-"""Reference solution for exercise 18-1 (Exceptions)."""
+"""Reference solution for exercise 4.5-1 (Exceptions)."""
 
 
 def safe_divide(a: float, b: float) -> float | None:

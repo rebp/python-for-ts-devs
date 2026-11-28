@@ -1,4 +1,4 @@
-"""Lesson 36 · A real FastAPI service · exercise 3.
+"""Lesson 10.5 · A real FastAPI service · exercise 3.
 
 Check your work with: uv run course.py
 """

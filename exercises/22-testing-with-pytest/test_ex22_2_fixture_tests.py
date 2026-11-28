@@ -1,4 +1,4 @@
-"""Tests for exercise 22-2 (Testing with pytest).
+"""Tests for exercise 6.1-2 (Testing with pytest).
 
 Edit: ex22_2_fixture_tests.py::
 """

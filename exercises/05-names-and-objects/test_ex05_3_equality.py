@@ -1,4 +1,4 @@
-"""Tests for exercise 05-3 (Names and objects).
+"""Tests for exercise 2.1-3 (Names and objects).
 
 Edit: ex05_3_equality.py::compare
 """

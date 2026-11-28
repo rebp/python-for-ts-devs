@@ -1,4 +1,4 @@
-"""Tests for exercise 01-1 (Hello, Python).
+"""Tests for exercise 1.1-1 (Hello, Python).
 
 Edit: ex01_1_me.py::introduce
 """

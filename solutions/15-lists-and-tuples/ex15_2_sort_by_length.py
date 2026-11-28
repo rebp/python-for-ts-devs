@@ -1,4 +1,4 @@
-"""Reference solution for exercise 15-2 (Lists and tuples)."""
+"""Reference solution for exercise 4.1-2 (Lists and tuples)."""
 
 
 def sort_by_length(words: list[str]) -> list[str]:

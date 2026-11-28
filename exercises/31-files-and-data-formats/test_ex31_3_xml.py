@@ -1,4 +1,4 @@
-"""Tests for exercise 31-3 (Files and data formats).
+"""Tests for exercise 9.1-3 (Files and data formats).
 
 Edit: ex31_3_xml.py::book_years
 """

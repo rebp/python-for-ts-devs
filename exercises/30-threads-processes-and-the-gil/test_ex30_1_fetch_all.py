@@ -1,4 +1,4 @@
-"""Tests for exercise 30-1 (Threads, processes and the GIL).
+"""Tests for exercise 8.3-1 (Threads, processes and the GIL).
 
 Edit: ex30_1_fetch_all.py::fetch_all
 """

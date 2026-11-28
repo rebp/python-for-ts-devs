@@ -1,4 +1,4 @@
-"""Tests for exercise 32-2 (Dates and times).
+"""Tests for exercise 9.3-2 (Dates and times).
 
 Edit: ex32_2_meeting_times.py::local_times
 """

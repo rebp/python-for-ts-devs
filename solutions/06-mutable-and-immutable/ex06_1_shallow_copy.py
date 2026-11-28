@@ -1,4 +1,4 @@
-"""Reference solution for exercise 06-1 (Mutable and immutable)."""
+"""Reference solution for exercise 2.2-1 (Mutable and immutable)."""
 
 
 def shallow_copy_with_tag(original: dict, tag: str) -> dict:

@@ -1,4 +1,4 @@
-# Exercise 05-1: Predict: a function that appends
+# Exercise 2.1-1: Predict: a function that appends
 
 Predict the output, then run it (save it as a file, or paste it into `uv run python`):
 

@@ -1,4 +1,4 @@
-"""The Account class from lessons 09 and 18. Exercises 22-2 and 22-3 test it."""
+"""The Account class from lessons 3.1 and 4.5. Exercises 6.1-2 and 6.1-3 test it."""
 
 
 class Account:

@@ -1,4 +1,4 @@
-"""Lesson 11.2 · CI and pre-commit · exercise 1.
+"""Lesson 1.11.2 · CI and pre-commit · exercise 1.
 
 Check your work with: uv run course.py 11.2-1
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 04-1 (Control flow)."""
+"""Reference solution for exercise 1.4-1 (Control flow)."""
 
 
 def fizzbuzz(limit: int = 20) -> None:

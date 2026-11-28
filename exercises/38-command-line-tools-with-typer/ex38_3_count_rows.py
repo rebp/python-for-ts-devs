@@ -1,4 +1,4 @@
-"""Lesson 38 · Command-line tools with Typer · exercise 3.
+"""Lesson 11.4 · Command-line tools with Typer · exercise 3.
 
 Check your work with: uv run course.py
 """
@@ -24,7 +24,7 @@ def count_rows(path: Path, column: str | None = None) -> None:
       your code runs (exit code 2). Declare the argument as
       Annotated[Path, typer.Argument(exists=True, dir_okay=False)].
 
-    Hint: csv.DictReader (lesson 31) gives you each row as a dict.
+    Hint: csv.DictReader (lesson 9.1) gives you each row as a dict.
     """
     raise NotImplementedError("Your code here")
 

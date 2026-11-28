@@ -1,4 +1,4 @@
-"""Tests for exercise 30-3 (Threads, processes and the GIL).
+"""Tests for exercise 8.3-3 (Threads, processes and the GIL).
 
 Edit: ex30_3_to_thread.py::load_reports
 """

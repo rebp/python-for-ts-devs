@@ -1,4 +1,4 @@
-"""Reference solution for exercise 39-2 (Data work with pandas)."""
+"""Reference solution for exercise 12.1-2 (Data work with pandas)."""
 
 import pandas as pd
 

@@ -1,4 +1,4 @@
-"""Lesson 31 · Files and data formats · exercise 1.
+"""Lesson 9.1 · Files and data formats · exercise 1.
 
 Check your work with: uv run course.py
 """

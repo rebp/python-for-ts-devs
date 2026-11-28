@@ -1,4 +1,4 @@
-"""A pretend web API client for exercise 23-2. You don't need to change it."""
+"""A pretend web API client for exercise 6.2-2. You don't need to change it."""
 
 
 def fetch_temperature(city: str) -> float:

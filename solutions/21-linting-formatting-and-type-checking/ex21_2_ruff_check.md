@@ -1,11 +1,11 @@
-# Exercise 21-2: Lint and auto-fix with ruff (answer)
+# Exercise 5.3-2: Lint and auto-fix with ruff (answer)
 
 ```python
 import os        # F401: `os` imported but unused. --fix removes it
 
 
 def f() -> None:
-    x = 1        # F841: local variable `x` is assigned to but never used
+    x = 1        # F841: Local variable `x` is assigned to but never used
 ```
 
 `ruff check` reports both. `ruff check --fix` removes the unused import, which

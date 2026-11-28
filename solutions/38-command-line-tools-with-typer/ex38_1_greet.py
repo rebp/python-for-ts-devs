@@ -1,4 +1,4 @@
-"""Reference solution for exercise 38-1 (Command-line tools with Typer)."""
+"""Reference solution for exercise 11.4-1 (Command-line tools with Typer)."""
 
 import typer
 

@@ -1,4 +1,4 @@
-"""Tests for exercise 10-2 (Dataclasses).
+"""Tests for exercise 3.2-2 (Dataclasses).
 
 Edit: ex10_2_version.py::sort_versions
 """

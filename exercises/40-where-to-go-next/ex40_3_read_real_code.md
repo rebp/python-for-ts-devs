@@ -1,4 +1,4 @@
-# Exercise 40-3: Read real Python
+# Exercise 13.1-3: Read real Python
 
 The fastest way to learn idiomatic Python is to read code by people who write
 it every day, and you already have plenty on your machine.

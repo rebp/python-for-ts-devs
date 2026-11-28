@@ -1,4 +1,4 @@
-"""Reference solution for exercise 16-2 (Strings in depth)."""
+"""Reference solution for exercise 4.2-2 (Strings in depth)."""
 
 
 def count_vowels(text: str) -> int:

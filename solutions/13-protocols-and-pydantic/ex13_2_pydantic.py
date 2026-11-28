@@ -1,4 +1,4 @@
-"""Reference solution for exercise 13-2 (Protocols and Pydantic)."""
+"""Reference solution for exercise 3.5-2 (Protocols and Pydantic)."""
 
 from pydantic import BaseModel, ValidationError
 

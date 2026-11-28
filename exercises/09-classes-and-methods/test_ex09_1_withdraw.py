@@ -1,4 +1,4 @@
-"""Tests for exercise 09-1 (Classes and methods).
+"""Tests for exercise 3.1-1 (Classes and methods).
 
 Edit: ex09_1_withdraw.py::Account.withdraw
 """

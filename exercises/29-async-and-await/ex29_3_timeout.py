@@ -1,4 +1,4 @@
-"""Lesson 29 · Async and await · exercise 3.
+"""Lesson 8.1 · Async and await · exercise 3.
 
 Check your work with: uv run course.py
 """

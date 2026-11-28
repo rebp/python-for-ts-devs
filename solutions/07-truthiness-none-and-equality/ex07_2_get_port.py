@@ -1,4 +1,4 @@
-"""Reference solution for exercise 07-2 (Truthiness, None and equality)."""
+"""Reference solution for exercise 2.3-2 (Truthiness, None and equality)."""
 
 
 def get_port(config: dict) -> int:

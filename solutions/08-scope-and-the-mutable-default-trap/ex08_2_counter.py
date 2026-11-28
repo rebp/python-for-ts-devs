@@ -1,4 +1,4 @@
-"""Reference solution for exercise 08-2 (Scope and the mutable default trap)."""
+"""Reference solution for exercise 2.4-2 (Scope and the mutable default trap)."""
 
 from collections.abc import Callable
 

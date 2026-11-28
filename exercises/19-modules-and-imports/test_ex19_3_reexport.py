@@ -1,4 +1,4 @@
-"""Tests for exercise 19-3 (Modules and imports).
+"""Tests for exercise 5.1-3 (Modules and imports).
 
 Edit: shop/__init__.py::
 """

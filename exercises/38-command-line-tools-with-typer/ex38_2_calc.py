@@ -1,4 +1,4 @@
-"""Lesson 38 · Command-line tools with Typer · exercise 2.
+"""Lesson 11.4 · Command-line tools with Typer · exercise 2.
 
 Check your work with: uv run course.py
 """

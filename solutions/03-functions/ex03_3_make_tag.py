@@ -1,4 +1,4 @@
-"""Reference solution for exercise 03-3 (Functions)."""
+"""Reference solution for exercise 1.3-3 (Functions)."""
 
 
 def make_tag(tag: str, text: str, **attrs: str) -> str:

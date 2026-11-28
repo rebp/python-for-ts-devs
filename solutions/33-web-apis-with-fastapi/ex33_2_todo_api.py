@@ -1,4 +1,4 @@
-"""Reference solution for exercise 33-2 (Web APIs with FastAPI)."""
+"""Reference solution for exercise 10.1-2 (Web APIs with FastAPI)."""
 
 from itertools import count
 

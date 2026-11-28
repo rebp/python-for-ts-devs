@@ -1,4 +1,4 @@
-"""Tests for exercise 33-2 (Web APIs with FastAPI).
+"""Tests for exercise 10.1-2 (Web APIs with FastAPI).
 
 Edit: ex33_2_todo_api.py::create_todo
 """

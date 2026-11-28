@@ -1,4 +1,4 @@
-"""Tests for exercise 12-1 (Optional values).
+"""Tests for exercise 3.4-1 (Optional values).
 
 Edit: ex12_1_first_word.py::first_word
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 07-1 (Truthiness, None and equality)."""
+"""Reference solution for exercise 2.3-1 (Truthiness, None and equality)."""
 
 
 def describe(value: object) -> str:

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 28-1 (Context managers)."""
+"""Reference solution for exercise 7.4-1 (Context managers)."""
 
 
 def upper_copy(src: str, dst: str) -> None:

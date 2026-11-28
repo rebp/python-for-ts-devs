@@ -1,4 +1,4 @@
-# Exercise 01-3: Explore the REPL
+# Exercise 1.1-3: Explore the REPL
 
 Open the Python REPL, Python's version of typing `node` in a terminal:
 

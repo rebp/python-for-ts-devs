@@ -1,4 +1,4 @@
-"""Tests for exercise 37-1 (Shipping a web service).
+"""Tests for exercise 11.1-1 (Shipping a web service).
 
 Edit: ex37_1_settings.py::Settings
 """

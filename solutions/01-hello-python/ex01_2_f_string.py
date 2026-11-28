@@ -1,4 +1,4 @@
-"""Reference solution for exercise 01-2 (Hello, Python)."""
+"""Reference solution for exercise 1.1-2 (Hello, Python)."""
 
 
 def lived_in(city: str, year: int) -> str:

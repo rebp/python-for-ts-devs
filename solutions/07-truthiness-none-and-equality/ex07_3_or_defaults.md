@@ -1,4 +1,4 @@
-# Exercise 07-3: When `or` defaults become a bug (answer)
+# Exercise 2.3-3: When `or` defaults become a bug (answer)
 
 1. `or` returns the first truthy operand (or the last operand if none is truthy).
    `0` is falsy, so `or` moves on and returns `8080`. It's JavaScript's `||`.

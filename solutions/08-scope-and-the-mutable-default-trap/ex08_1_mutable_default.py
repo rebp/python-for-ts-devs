@@ -1,4 +1,4 @@
-"""Reference solution for exercise 08-1 (Scope and the mutable default trap)."""
+"""Reference solution for exercise 2.4-1 (Scope and the mutable default trap)."""
 
 
 def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:

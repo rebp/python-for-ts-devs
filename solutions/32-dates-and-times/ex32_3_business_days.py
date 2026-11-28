@@ -1,4 +1,4 @@
-"""Reference solution for exercise 32-3 (Dates and times)."""
+"""Reference solution for exercise 9.3-3 (Dates and times)."""
 
 from datetime import date, timedelta
 
