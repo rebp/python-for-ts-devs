@@ -405,7 +405,7 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
       <a class="btn btn-primary" id="startBtn" href="#lesson-01">Start lesson 1.1</a>
       <a class="jump-link" href="#get-started">How the course works</a>
     </div>
-    <p class="hero-note" id="homeProg">13 topics · 55 lessons · 169 exercises · 137 test-checked · 32 self-checked</p>
+    <p class="hero-note" id="homeProg">13 topics · 59 lessons · 181 exercises · 145 test-checked · 36 self-checked</p>
     <figure class="hero-preview">
       <figcaption>Same task: keep the adults</figcaption>
       <div class="compare">
@@ -2947,6 +2947,41 @@ finally:
 
 print(parse_port("8080"))  # 8080</code></pre>
   <p>Try <code>"web"</code> and <code>"0"</code>: the first error keeps the failed conversion as its cause; the second reports a range problem without mislabeling it as a parse failure.</p>
+  <h2>Build an application error hierarchy</h2>
+  <p>Give your app one base exception with a <code>code</code> and <code>details</code>. Subclasses fix the code, so callers only pass a message. A <code>to_payload()</code> method turns any of them into a dict you can send as JSON.</p>
+  <p>Catch the base class where you can recover, such as at the edge of a request handler. Use <code>raise ... from err</code> when you wrap a lower-level error, so the original cause stays in the traceback.</p>
+  <pre><code class="language-python" data-run>import json
+
+class AppError(Exception):
+    code = "app_error"
+
+    def __init__(self, message: str, details: dict | None = None) -&gt; None:
+        super().__init__(message)
+        self.details = details or {}
+
+    def to_payload(self) -&gt; dict:
+        return {"code": self.code, "message": str(self), "details": self.details}
+
+class ValidationError(AppError):
+    code = "validation_error"
+
+class NotFoundError(AppError):
+    code = "not_found"
+
+class ExternalServiceError(AppError):
+    code = "external_service_error"
+
+def fetch_price(item: str) -&gt; float:
+    try:
+        raise TimeoutError("upstream timed out")
+    except TimeoutError as err:
+        raise ExternalServiceError("Price service failed", {"item": item}) from err
+
+try:
+    fetch_price("pen")
+except AppError as exc:
+    print(json.dumps(exc.to_payload()))
+    print(type(exc.__cause__).__name__)  # TimeoutError</code></pre>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="18-1"><p class="task-text">Write <code>safe_divide(a, b)</code> that returns <code>None</code> instead of crashing when <code>b</code> is 0.</p>
@@ -2993,6 +3028,137 @@ except InsufficientFunds as err:
 
 print(sum_valid(["1", "x", "3", ""]))  # 4</code></pre></details>
       <details><summary>Explanation</summary><p>The <code>try</code> sits inside the loop, so a bad value only skips that one item rather than ending the whole sum. <code>int(value)</code> raises <code>ValueError</code> for both <code>"x"</code> and the empty string, whereas JavaScript’s <code>Number("")</code> would silently give 0. The <code>!r</code> conversion prints the value with its quotes, which makes the empty string visible in the warning.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+</template>
+
+<template class="lesson" data-n="regex" data-section="4" data-title="Regular expressions" data-summary="Search, extract, replace and split text with the re module, and know when plain string methods are better.">
+  <p class="lead">TypeScript has regex literals such as <code>/\d+/g</code> and methods on strings. Python has no literal syntax. Patterns are ordinary strings, and the <code>re</code> module gives you a separate function for each job.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript</div><pre><code class="language-typescript">const line = "id=42 name=Ada";
+const m = line.match(/id=(?&lt;id&gt;\d+)/);
+console.log(m?.groups?.id);
+
+console.log(line.match(/\w+=\w+/g));
+console.log(line.replace(/=/g, ": "));</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python</div><pre><code class="language-python" data-run>import re
+
+line = "id=42 name=Ada"
+m = re.search(r"id=(?P&lt;id&gt;\d+)", line)
+print(m.group("id") if m else None)
+
+print(re.findall(r"\w+=\w+", line))
+print(re.sub(r"=", ": ", line))</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li>There are no <code>/…/</code> literals. Write patterns as raw strings, <code>r"\d+"</code>, so Python does not treat the backslashes as string escapes.</li>
+    <li><code>re.search</code> finds the first match anywhere. <code>re.match</code> only tries at the start. <code>re.fullmatch</code> needs the whole string to match.</li>
+    <li>There is no <code>g</code> flag. Use <code>re.findall</code> for a list of matches, <code>re.finditer</code> for match objects one at a time, and <code>re.sub</code>, which replaces every match by default.</li>
+    <li>Named groups are written <code>(?P&lt;name&gt;…)</code>. Read them with <code>m.group("name")</code> or all at once with <code>m.groupdict()</code>.</li>
+    <li>A failed search returns <code>None</code>, not an empty array. Check the result before you use it.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>TypeScript</th><th>Python</th></tr></thead>
+      <tbody>
+        <tr><td><code>str.match(/x/)</code></td><td><code>re.search(r"x", s)</code></td></tr>
+        <tr><td><code>/^x$/.test(s)</code></td><td><code>re.fullmatch(r"x", s) is not None</code></td></tr>
+        <tr><td><code>str.match(/x/g)</code>, <code>matchAll</code></td><td><code>re.findall</code>, <code>re.finditer</code></td></tr>
+        <tr><td><code>str.replace(/x/g, "y")</code></td><td><code>re.sub(r"x", "y", s)</code></td></tr>
+        <tr><td><code>str.split(/,\s*/)</code></td><td><code>re.split(r",\s*", s)</code></td></tr>
+        <tr><td><code>/x/i</code>, <code>/x/m</code></td><td><code>re.IGNORECASE</code>, <code>re.MULTILINE</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>One function per job instead of one regex object with flags that change its behaviour.</figcaption>
+  </figure>
+  <aside class="trap"><strong>TS trap</strong><p>In JavaScript a regex with the <code>g</code> flag keeps state in <code>lastIndex</code>, so calling <code>test</code> twice can give different answers. Python patterns hold no state. The other trap goes the opposite way: <code>re.match</code> sounds like <code>String.match</code>, but it only matches at the start of the string. Use <code>re.search</code> when you mean “anywhere”.</p></aside>
+  <h2>Groups, replacements and flags</h2>
+  <p><code>re.sub</code> can refer back to a group with <code>\1</code> or <code>\g&lt;name&gt;</code>. It can also take a function that gets each match and returns the replacement text.</p>
+  <pre><code class="language-python" data-run>import re
+
+print(re.sub(r"(\w+)@(\w+)", r"\2 at \1", "ada@home"))  # home at ada
+print(re.sub(r"\d+", lambda m: str(int(m.group()) * 2), "3 apples, 10 pears"))</code></pre>
+  <p>Compile a pattern you use often with <code>re.compile</code>. Flags combine with <code>|</code>. <code>re.VERBOSE</code> lets you spread a pattern over lines and add comments.</p>
+  <pre><code class="language-python" data-run>import re
+
+DATE = re.compile(
+    r"""
+    (?P&lt;year&gt;\d{4}) -   # year
+    (?P&lt;month&gt;\d{2}) -  # month
+    (?P&lt;day&gt;\d{2})      # day
+    """,
+    re.VERBOSE,
+)
+for m in DATE.finditer("from 2026-01-31 to 2026-02-14"):
+    print(m.groupdict())
+
+text = "Title\ntodo: one\nTODO: two"
+print(re.findall(r"^todo: (.+)$", text, re.IGNORECASE | re.MULTILINE))</code></pre>
+  <p><code>\b</code> is a word boundary: it matches between a word character and a non-word character. Use it to match whole words only. When part of a pattern comes from a user, pass it through <code>re.escape</code> so characters such as <code>.</code> and <code>+</code> are matched literally.</p>
+  <pre><code class="language-python" data-run>import re
+
+shortcut = "c++"
+print(re.escape(shortcut))  # c\+\+
+print(re.sub(r"\bcat\b", "dog", "cat catalog cat"))  # dog catalog dog
+print(re.sub(re.escape(shortcut), "C plus plus", "I like c++"))</code></pre>
+  <p>Note that <code>\b</code> needs a word character on one side. It will not work around a shortcut like <code>e.g.</code> that ends in a dot. <code>(?&lt;!\w)</code> and <code>(?!\w)</code> say “no word character before” and “no word character after”, which works for any text.</p>
+  <p>Quantifiers such as <code>*</code> and <code>+</code> are greedy: they take as much as they can. Add <code>?</code> to make them lazy.</p>
+  <pre><code class="language-python" data-run>import re
+
+html = "&lt;b&gt;bold&lt;/b&gt; and &lt;i&gt;italic&lt;/i&gt;"
+print(re.findall(r"&lt;.+&gt;", html))   # one long match
+print(re.findall(r"&lt;.+?&gt;", html))  # each tag
+print(re.split(r"\s*;\s*", "a ; b;c"))</code></pre>
+  <h2>When not to use regex</h2>
+  <p>String methods are clearer and faster for simple jobs. Reach for <code>re</code> only when you need a pattern.</p>
+  <pre><code class="language-python" data-run>name = "report.csv"
+print(name.endswith(".csv"), "port" in name)
+print("a,b,c".split(","), "  hi  ".strip())
+print("2026".isdigit(), "x-y".replace("-", "_"))</code></pre>
+  <p>Do not parse HTML, JSON or email addresses with your own regex. Use <code>html.parser</code>, <code>json</code> or a dedicated library instead.</p>
+  <h2>Practice</h2>
+  <ol class="tasks">
+    <li class="task" data-task="regex-1"><p class="task-text">Write <code>parse_line</code> to turn a log line such as <code>"2026-01-31 ERROR disk full"</code> into a dict with <code>date</code>, <code>level</code> and <code>message</code> keys. Return <code>None</code> unless the whole line matches.</p>
+      <details><summary>Hint</summary><p>Use named groups and <code>fullmatch</code>, then <code>groupdict()</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import re
+
+LINE = re.compile(r"(?P&lt;date&gt;\d{4}-\d{2}-\d{2}) (?P&lt;level&gt;[A-Z]+) (?P&lt;message&gt;.+)")
+
+def parse_line(line: str) -&gt; dict[str, str] | None:
+    match = LINE.fullmatch(line)
+    return match.groupdict() if match else None
+
+print(parse_line("2026-01-31 ERROR disk full"))
+print(parse_line("note: 2026-01-31 INFO started"))  # None</code></pre></details>
+      <details><summary>Explanation</summary><p>Each named group captures one part of the line, and <code>groupdict()</code> turns the match into the dict in one step. <code>fullmatch</code> rejects lines with extra text before or after, which <code>search</code> would accept. Compiling the pattern once at module level keeps the function short and avoids rebuilding it on every call.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="regex-2"><p class="task-text">Write <code>expand</code> to replace text shortcuts, such as <code>{"brb": "be right back"}</code>, with their expansions. Match whole words only, ignore case, and treat characters such as <code>.</code> and <code>+</code> in a shortcut literally.</p>
+      <details><summary>Hint</summary><p>Join the escaped shortcuts with <code>|</code>, longest first. Guard both ends with <code>(?&lt;!\w)</code> and <code>(?!\w)</code>, and pass a function to <code>sub</code> to look up the expansion.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import re
+
+def expand(text: str, shortcuts: dict[str, str]) -&gt; str:
+    if not shortcuts:
+        return text
+    lookup = {key.casefold(): value for key, value in shortcuts.items()}
+    keys = sorted(shortcuts, key=len, reverse=True)
+    alternatives = "|".join(re.escape(key) for key in keys)
+    pattern = re.compile(rf"(?&lt;!\w)(?:{alternatives})(?!\w)", re.IGNORECASE)
+    return pattern.sub(lambda m: lookup[m.group().casefold()], text)
+
+print(expand("BRB, e.g. tomorrow", {"brb": "be right back", "e.g.": "for example"}))</code></pre></details>
+      <details><summary>Explanation</summary><p><code>re.escape</code> stops a shortcut such as <code>e.g.</code> from matching <code>eXgX</code>. Sorting longest first means a longer shortcut wins over a shorter one that starts the same way. The lookarounds give whole-word matching even when a shortcut ends in punctuation, where <code>\b</code> would fail. Because matching ignores case, the function looks up the matched text in a case-folded dict. An empty dict would build an empty pattern that matches everywhere, so it returns early.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="regex-3" data-manual><p class="task-text">Predict the output of <code>re.match(r"\d+", "order 42")</code>, <code>re.search(r"\d+", "order 42").group()</code>, <code>re.findall(r"&lt;.+&gt;", "&lt;a&gt;&lt;b&gt;")</code>, <code>re.findall(r"&lt;.+?&gt;", "&lt;a&gt;&lt;b&gt;")</code> and <code>re.split(r"\s*,\s*", "a , b,c")</code>. Explain each one.</p>
+      <details><summary>Hint</summary><p>Think about where <code>match</code> anchors and how much <code>+</code> takes.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import re
+
+print(re.match(r"\d+", "order 42"))                 # None
+print(re.search(r"\d+", "order 42").group())        # 42
+print(re.findall(r"&lt;.+&gt;", "&lt;a&gt;&lt;b&gt;"))              # ['&lt;a&gt;&lt;b&gt;']
+print(re.findall(r"&lt;.+?&gt;", "&lt;a&gt;&lt;b&gt;"))             # ['&lt;a&gt;', '&lt;b&gt;']
+print(re.split(r"\s*,\s*", "a , b,c"))              # ['a', 'b', 'c']</code></pre><p><code>match</code> only tries at the start, where there is a letter. <code>search</code> scans the whole string. Greedy <code>.+</code> runs to the last <code>&gt;</code>; lazy <code>.+?</code> stops at the first. <code>split</code> cuts at each comma and its surrounding spaces.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -3044,6 +3210,44 @@ if __name__ == "__main__":
   <h2>Run a package module by name</h2>
   <p>From the directory containing a package, run <code>uv run python -m tools.report</code> to execute <code>tools/report.py</code> with package context. Inside the module, <code>from .formatting import title</code> then resolves to <code>tools/formatting.py</code>. Running the file by path instead can leave Python without that package context, and the relative import fails.</p>
   <p>Put executable work in a <code>main()</code> function and call it under the <code>__main__</code> check. Then importing <code>tools.report</code> in a test defines the function without printing anything or starting a job. Absolute imports resolve on Python’s module search path, not against a TypeScript-style project alias.</p>
+  <h2>Module-level instances and shared state</h2>
+  <p>A module runs once, the first time it’s imported. Python caches it in <code>sys.modules</code>, so every later import gets the same object. A module-level <code>settings = Settings()</code> or <code>client = Client()</code> acts like a singleton, just like an exported instance in an ES module.</p>
+  <p>That’s convenient but hard to test: every importer shares the same object, and swapping it means patching. Accept the dependency in the constructor with a default, so production code stays short and tests can pass a fake.</p>
+  <pre><code class="language-python" data-run>class Store:
+    def get(self, key: str) -&gt; str:
+        return f"real {key}"
+
+default_store = Store()  # created once, shared by every importer
+
+class Service:
+    def __init__(self, store: Store | None = None) -&gt; None:
+        self.store = store if store is not None else default_store
+
+    def describe(self, key: str) -&gt; str:
+        return self.store.get(key)
+
+class FakeStore(Store):
+    def get(self, key: str) -&gt; str:
+        return f"fake {key}"
+
+print(Service().describe("theme"))             # real theme
+print(Service(FakeStore()).describe("theme"))  # fake theme
+
+_cache: dict[str, int] = {}
+_calls = 0
+
+def lookup(key: str) -&gt; int:
+    global _calls       # rebinding a module name needs global
+    _calls += 1
+    _cache[key] = len(key)  # mutating doesn’t
+    return _cache[key]
+
+lookup("a"); lookup("bc")
+print(_calls, _cache)  # 2 {'a': 1, 'bc': 2}</code></pre>
+  <ul class="points">
+    <li>Assigning to a module-level name inside a function needs <code>global</code>; calling methods on it or setting keys doesn’t.</li>
+    <li>For a cache, <code>functools.cache</code> or a small class is often cleaner than a <code>global</code> counter.</li>
+  </ul>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="19-1"><p class="task-text">Create the <code>shop</code> package from the diagram with an <code>apply_discount(price, percent)</code> function, and call it from <code>main.py</code>.</p>
@@ -3119,6 +3323,21 @@ uvx some-tool</code></pre></div>
   <h2>Change dependencies or reproduce them</h2>
   <p>Use <code>uv add</code> when changing what the project needs, and <code>uv sync</code> when installing what’s already declared. <code>uv add --dev pytest</code> records pytest as a development dependency; importing it in your app would make the app depend on a tool that production may not install.</p>
   <p>In CI, use <code>uv sync --locked</code> to fail if <code>uv.lock</code> is out of date rather than silently resolving a new environment. Keep <code>pyproject.toml</code> and <code>uv.lock</code> in the same change when you add or update a dependency.</p>
+  <h2>Read a requirements.txt</h2>
+  <p>Many projects list dependencies in <code>requirements.txt</code>, one per line. Each line can have a version specifier and an environment marker after <code>;</code> that limits it to some platforms.</p>
+  <pre><code class="language-text">requests&gt;=2.31        # 2.31 or newer
+pydantic==2.9.2       # exactly this version
+rich~=13.7            # 13.7 or newer, but below 14
+pywin32&gt;=306; sys_platform == "win32"
+tensorflow-macos; sys_platform == "darwin" and platform_machine == "arm64"</code></pre>
+  <p>Install it inside a virtual environment with pip, or let uv do it. To move to <code>pyproject.toml</code>, add each line with <code>uv add</code>. Markers work there too.</p>
+  <pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+uv pip install -r requirements.txt   # same, with uv
+uv add -r requirements.txt           # record them in pyproject.toml
+uv add "pywin32&gt;=306; sys_platform == 'win32'"</code></pre>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="20-1" data-manual><p class="task-text">Install uv, run <code>uv init hello-uv</code>, go into the new <code>hello-uv</code> folder, and run it with <code>uv run hello-uv</code>.</p>
@@ -3434,6 +3653,39 @@ fake_lookup = create_autospec(lookup, return_value="Ready")
 print(fake_lookup("status", locale="en"))  # Ready
 fake_lookup.assert_called_once_with("status", locale="en")</code></pre>
   <p>Try calling <code>fake_lookup("status", "en")</code>. It raises <code>TypeError</code> because <code>locale</code> is keyword-only. Autospec checks the calling convention, not the annotated argument types.</p>
+  <h2>Hand-written fakes through the constructor</h2>
+  <p>If a class takes its dependency in the constructor, a test can pass a small fake class instead of patching. Type the dependency as a <code>Protocol</code>, and any class with matching methods fits. The fake is plain code you can read, and it can record what happened.</p>
+  <p>Use <code>unittest.mock.patch</code> when the code reaches for a module-level object you can’t pass in, such as a shared client or <code>time.time</code>.</p>
+  <pre><code class="language-python" data-run>from typing import Protocol
+from unittest.mock import patch
+import time
+
+class Mailer(Protocol):
+    def send(self, to: str, body: str) -&gt; None: ...
+
+class Signup:
+    def __init__(self, mailer: Mailer) -&gt; None:
+        self.mailer = mailer
+
+    def register(self, email: str) -&gt; None:
+        self.mailer.send(email, "Welcome")
+
+class FakeMailer:
+    def __init__(self) -&gt; None:
+        self.sent: list[tuple[str, str]] = []
+
+    def send(self, to: str, body: str) -&gt; None:
+        self.sent.append((to, body))
+
+fake = FakeMailer()
+Signup(fake).register("ada@example.com")
+print(fake.sent)  # [('ada@example.com', 'Welcome')]
+
+def stamp() -&gt; float:
+    return time.time()
+
+with patch("time.time", return_value=100.0):
+    print(stamp())  # 100.0</code></pre>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="23-1"><p class="task-text">Test a <code>checkout(total, gateway)</code> function by passing a <code>Mock</code> as the gateway: check the result, check that <code>charge</code> got the amount in cents, and simulate a declined card with <code>side_effect</code>.</p>
@@ -3802,6 +4054,160 @@ print(drain_queue([3, 1, 2]))  # [3, 1, 2]</code></pre></details>
     <li class="task" data-task="profiling-3" data-manual><p class="task-text">Choose a tool to find a slow function in a whole script, then explain how you would compare two candidate implementations.</p>
       <details><summary>Hint</summary><p>Whole-program profiling and microbenchmarking answer different questions.</p></details>
       <details><summary>Solution</summary><p>Start with cProfile and snakeviz, or sample with py-spy. Once you know the hot spot, compare equivalent implementations with timeit and representative input.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+</template>
+
+<template class="lesson" data-n="logging" data-section="6" data-title="Logging instead of print" data-summary="Module loggers, levels, one-time setup, lazy arguments, tracebacks with logger.exception and testing logs with caplog.">
+  <p class="lead">In TypeScript you reach for <code>console.log</code>. In Python, <code>print(..., flush=True)</code> works for a quick look, but it has no levels, no timestamps and no off switch. The standard <code>logging</code> module gives you all three.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript</div><pre><code class="language-typescript">function loadReport(name: string): void {
+  console.debug(`opening ${name}`);
+  console.info(`loaded ${name}`);
+  console.warn("report is empty");
+  console.error("could not save report");
+}
+
+loadReport("sales");</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python</div><pre><code class="language-python" data-run>import logging
+import sys
+
+logger = logging.getLogger(__name__)
+
+def load_report(name: str) -&gt; None:
+    logger.debug("opening %s", name)
+    logger.info("loaded %s", name)
+    logger.warning("report is empty")
+    logger.error("could not save report")
+
+logging.basicConfig(level=logging.INFO, stream=sys.stdout,
+                    format="%(levelname)s %(name)s %(message)s")
+load_report("sales")</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li>Each module makes its own logger with <code>logger = logging.getLogger(__name__)</code>. The name shows where a line came from, and you can turn modules up or down one by one.</li>
+    <li>Levels go <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>. Anything below the configured level is dropped, so debug lines can stay in the code.</li>
+    <li>Configure logging once, at the entry point, with <code>logging.basicConfig</code>. Modules only log; they never decide where logs go.</li>
+    <li>Pass values as arguments: <code>logger.info("loaded %s in %.1fs", name, secs)</code>. The string is only built if the line is actually emitted. An f-string is always built, even when the level is off.</li>
+    <li>Inside <code>except</code>, <code>logger.exception("...")</code> logs at <code>ERROR</code> and adds the full traceback.</li>
+    <li>Logging writes to stderr by default and is thread-safe. Add <code>%(threadName)s</code> to the format to see which background thread wrote a line.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth wide">
+      <thead><tr><th>Need</th><th>TypeScript</th><th>Python</th></tr></thead>
+      <tbody>
+        <tr><td>Detail for debugging</td><td><code>console.debug</code></td><td><code>logger.debug</code></td></tr>
+        <tr><td>Normal progress</td><td><code>console.info</code> / <code>console.log</code></td><td><code>logger.info</code></td></tr>
+        <tr><td>Something odd</td><td><code>console.warn</code></td><td><code>logger.warning</code></td></tr>
+        <tr><td>A failure</td><td><code>console.error</code></td><td><code>logger.error</code>, or <code>logger.exception</code> in <code>except</code></td></tr>
+        <tr><td>The app can’t go on</td><td>no built-in level</td><td><code>logger.critical</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Each level has a number; the logger drops anything below the level you set. On a small screen, swipe sideways to see the whole table.</figcaption>
+  </figure>
+  <aside class="trap"><strong>TS trap</strong><p><code>logger.info("user", name)</code> is not <code>console.log("user", name)</code>. Extra arguments fill <code>%s</code> placeholders in the message. With no placeholder, logging reports a formatting error instead of your line. Write <code>logger.info("user %s", name)</code>.</p></aside>
+  <h2>Handlers, formatters and keeping tracebacks</h2>
+  <p>A logger hands each record to its handlers. A handler decides where the record goes, such as the console (<code>StreamHandler</code>) or a file that rolls over at a size limit (<code>RotatingFileHandler</code>). A formatter decides how the line looks. <code>basicConfig</code> wires these up for the root logger in one call.</p>
+  <pre><code class="language-python" data-run>import logging
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    stream=sys.stdout,
+    format="%(levelname)s %(name)s %(threadName)s %(message)s",
+)
+logger = logging.getLogger("prices")
+
+def parse_price(text: str) -&gt; float:
+    try:
+        return float(text)
+    except ValueError:
+        logger.exception("bad price %r, using 0.0", text)
+        return 0.0
+
+print(parse_price("12.5"), parse_price("twelve"))</code></pre>
+  <p>The traceback is printed after the message. Compare that with <code>except Exception: pass</code>, which hides the error completely, so nobody learns that anything went wrong.</p>
+  <p>A real app usually logs to the console and to a file. Put the full format and both handlers in the entry point:</p>
+  <pre><code class="language-python" data-static="excerpt">from logging.handlers import RotatingFileHandler
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(threadName)s %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        RotatingFileHandler("app.log", maxBytes=1_000_000, backupCount=3),
+    ],
+)</code></pre>
+  <p>A library should never call <code>basicConfig</code> or add handlers. It only calls <code>getLogger(__name__)</code> and logs. The app that uses it chooses the level, the format and the destination.</p>
+  <p>To check logs in a test, use pytest’s <code>caplog</code> fixture. It collects every record, so you can assert on its level and message:</p>
+  <pre><code class="language-python" data-static="tests">import logging
+
+def test_warns_on_empty(caplog):
+    with caplog.at_level(logging.WARNING):
+        import_rows([])
+    assert caplog.records[0].levelname == "WARNING"
+    assert caplog.records[0].getMessage() == "no rows to import"</code></pre>
+  <h2>Practice</h2>
+  <ol class="tasks">
+    <li class="task" data-task="logging-1"><p class="task-text">Replace the prints in <code>import_rows</code> with a module logger: <code>DEBUG</code> for each skipped empty row, <code>WARNING</code> when there are no rows, and <code>INFO</code> with the final count. Use lazy <code>%</code>-style arguments, not f-strings.</p>
+      <details><summary>Hint</summary><p>Write <code>logger.info("imported %d of %d rows", imported, len(rows))</code>. The test checks the record’s level, message and <code>args</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import logging
+import sys
+
+logger = logging.getLogger(__name__)
+
+def import_rows(rows: list[str]) -&gt; int:
+    if not rows:
+        logger.warning("no rows to import")
+        return 0
+    imported = 0
+    for index, row in enumerate(rows):
+        if not row.strip():
+            logger.debug("skipping empty row %d", index)
+            continue
+        imported += 1
+    logger.info("imported %d of %d rows", imported, len(rows))
+    return imported
+
+logging.basicConfig(level=logging.DEBUG, stream=sys.stdout,
+                    format="%(levelname)s %(message)s")
+print(import_rows(["a", " ", "b"]))</code></pre></details>
+      <details><summary>Explanation</summary><p>Each message picks the level that matches what happened: routine detail is <code>DEBUG</code>, an odd input is <code>WARNING</code>, the summary is <code>INFO</code>. Passing the values as arguments keeps the message template fixed and only builds the string when the level is on. The function never configures logging; the caller does.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="logging-2"><p class="task-text">Rewrite <code>load_settings</code> so a parse failure is no longer hidden by <code>except Exception: pass</code>. Log it with <code>logger.exception("could not load settings")</code> and return an empty dict. JSON that isn’t an object also counts as a failure.</p>
+      <details><summary>Hint</summary><p>Raise <code>TypeError</code> inside the <code>try</code> for a non-dict result, so one <code>except</code> handles both cases.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import json
+import logging
+import sys
+
+logger = logging.getLogger(__name__)
+
+def load_settings(text: str) -&gt; dict[str, object]:
+    try:
+        data = json.loads(text)
+        if not isinstance(data, dict):
+            raise TypeError(f"expected an object, got {type(data).__name__}")
+        return data
+    except Exception:
+        logger.exception("could not load settings")
+        return {}
+
+logging.basicConfig(stream=sys.stdout, format="%(levelname)s %(message)s")
+print(load_settings('{"debug": true}'), load_settings("[1, 2]"))</code></pre></details>
+      <details><summary>Explanation</summary><p>The fallback still keeps the app running, but now the failure leaves a record. <code>logger.exception</code> logs at <code>ERROR</code> and attaches the active exception, so the log shows the traceback and the real cause. Only call it inside an <code>except</code> block.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="logging-3" data-manual><p class="task-text">Write the logging setup for an app’s entry point: <code>basicConfig</code> at <code>INFO</code>, a format with time, level, logger name, thread name and message, a console handler and a <code>RotatingFileHandler</code> for <code>app.log</code> (1 MB, 3 backups). Then explain why a library should not call <code>basicConfig</code>.</p>
+      <details><summary>Hint</summary><p><code>basicConfig</code> takes a <code>handlers=[...]</code> list and only runs once.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(threadName)s %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        RotatingFileHandler("app.log", maxBytes=1_000_000, backupCount=3),
+    ],
+)</code></pre><p>A library can’t know where the app wants its logs or at what level. Because <code>basicConfig</code> only runs once, a library that calls it can also make the app’s own setup do nothing. Libraries only call <code>getLogger(__name__)</code> and log.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -4218,6 +4624,17 @@ try:
 except ValueError as exc:
     print(exc)</code></pre>
   <p>The order is <code>Enter</code>, <code>Exit</code>, then <code>Invalid report</code>. In a class-based manager, <code>__exit__</code> receives the exception details and a truthy return suppresses it. Don’t suppress failures just to handle cleanup.</p>
+  <h2>Ignore one error with suppress</h2>
+  <p><code>contextlib.suppress(SomeError)</code> is a short, readable replacement for <code>try: ... except SomeError: pass</code>. It says up front which error you expect and that ignoring it is fine.</p>
+  <pre><code class="language-python" data-run>from contextlib import suppress
+
+cache = {"a": 1}
+
+with suppress(KeyError):
+    del cache["missing"]
+
+print(cache)  # {'a': 1}</code></pre>
+  <aside class="trap"><strong>TS trap</strong><p>Like an empty <code>catch {}</code>, <code>suppress(Exception)</code> hides real bugs such as typos and <code>TypeError</code>. Keep the suppressed set narrow and the block short.</p></aside>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="28-1"><p class="task-text">Copy <code>input.txt</code> to <code>output.txt</code> in uppercase, using a single <code>with</code> statement for both files.</p>
@@ -4342,6 +4759,42 @@ async def main() -&gt; None:
 
 asyncio.run(main())</code></pre>
   <p>If the second operation needs the first result, use two awaits instead. For concurrent work that should cancel its siblings on failure, see <code>TaskGroup</code> in <a href="#lesson-asyncprod">Lesson 8.2</a>.</p>
+  <h2>Keep task references and run a service</h2>
+  <p><code>asyncio.create_task</code> returns a task. The event loop only keeps a weak reference to it, so a fire-and-forget task with no other reference can be garbage-collected before it finishes. Keep tasks in a set and drop them when done, or use a <code>TaskGroup</code>.</p>
+  <pre><code class="language-python" data-run>import asyncio
+
+tasks: set[asyncio.Task] = set()
+
+async def job(n: int) -&gt; None:
+    await asyncio.sleep(0.01)
+    print("done", n)
+
+async def main() -&gt; None:
+    for n in range(2):
+        task = asyncio.create_task(job(n))
+        tasks.add(task)
+        task.add_done_callback(tasks.discard)
+    await asyncio.sleep(0.05)
+    print("left:", len(tasks))  # left: 0
+
+asyncio.run(main())</code></pre>
+  <p>A long-running service waits forever inside <code>async with server:</code>. <code>await asyncio.Event().wait()</code> or <code>await asyncio.Future()</code> never completes on its own. Ctrl+C raises <code>KeyboardInterrupt</code> out of <code>asyncio.run</code>; catch it there for a clean exit, or use <code>loop.add_signal_handler</code> on Unix to set an event and shut down gracefully.</p>
+  <pre><code class="language-python" data-static="server">import asyncio
+
+async def handle(reader, writer) -&gt; None:
+    writer.write(b"hello\n")
+    await writer.drain()
+    writer.close()
+
+async def main() -&gt; None:
+    server = await asyncio.start_server(handle, "127.0.0.1", 8000)
+    async with server:
+        await asyncio.Event().wait()  # run until cancelled
+
+try:
+    asyncio.run(main())
+except KeyboardInterrupt:
+    print("Shutting down")</code></pre>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="29-1"><p class="task-text">Write <code>async def say_after(text, seconds)</code> that sleeps and then prints. Run three of them at once with <code>gather</code> and time the total.</p>
@@ -4671,6 +5124,194 @@ print(asyncio.run(load_reports([1, 2])))  # {1: 'report 1', 2: 'report 2'}</code
   </ol>
 </template>
 
+<template class="lesson" data-n="eventloop" data-section="8" data-title="Threads, callbacks and the event loop" data-summary="Background threads you stop cleanly, callbacks from other threads, and handing work to asyncio safely.">
+  <p class="lead">Some libraries don’t return a promise. They take a callback and call it whenever something happens: a sensor reading, a key press, a progress update. In Node that callback always runs on the one event-loop thread. In Python it often runs on the library’s own thread, and that changes what the callback is allowed to touch.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Node)</div><pre><code class="language-typescript">import { EventEmitter } from "node:events";
+
+const sensor = new EventEmitter();
+sensor.on("reading", (value: number) =&gt; {
+  // Always on the event-loop thread.
+  readings.push(value);
+});
+
+const timer = setInterval(() =&gt; {
+  sensor.emit("reading", read());
+}, 100);
+clearInterval(timer);</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python</div><pre><code class="language-python" data-static="threads">import asyncio
+import threading
+
+stop = threading.Event()
+
+def worker(on_reading) -&gt; None:
+    while not stop.is_set():
+        on_reading(read())   # on THIS thread
+        stop.wait(0.1)       # sleeps, but wakes on stop
+
+async def main() -&gt; None:
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[float] = asyncio.Queue()
+
+    def on_reading(value: float) -&gt; None:
+        loop.call_soon_threadsafe(queue.put_nowait, value)
+
+    thread = threading.Thread(target=worker, args=(on_reading,), daemon=True)
+    thread.start()
+    print(await queue.get())
+    stop.set()
+    thread.join(timeout=1)</code></pre></div>
+  </div>
+  <p class="run">Add <code>print(threading.current_thread().name)</code> inside a callback to see which thread runs it.</p>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li><code>threading.Thread(target=fn, daemon=True)</code> creates a thread and <code>.start()</code> runs it. <code>.join(timeout=1)</code> waits for it to end, but gives up after a second. A <strong>daemon</strong> thread doesn’t keep the program alive: when the main thread exits, it’s killed mid-step. That’s fine for a background poller, not for one that writes files.</li>
+    <li>To stop a worker loop, share a <code>threading.Event</code>. The loop checks <code>stop.is_set()</code> and waits with <code>stop.wait(interval)</code> instead of <code>time.sleep(interval)</code>. <code>wait</code> returns as soon as someone calls <code>stop.set()</code>, so stopping is instant, like <code>clearInterval</code>.</li>
+    <li>The observer pattern is a list of callbacks typed as <code>Callable[[float], None]</code>. <code>subscribe</code> appends one and <code>notify</code> calls each, like <code>emitter.on</code> and <code>emitter.emit</code>. Protect the list with a <code>Lock</code> if threads can subscribe while you notify.</li>
+    <li>A library may call your callback on its thread. Keep the callback short (a slow one delays the library’s next event) and thread-safe: append under a lock, or hand the value off through <code>queue.Queue</code>.</li>
+    <li>To get a value from a thread into asyncio, capture the loop first with <code>loop = asyncio.get_running_loop()</code> while you’re in async code. From the thread, <code>loop.call_soon_threadsafe(fn, *args)</code> schedules a plain function on the loop, and <code>asyncio.run_coroutine_threadsafe(coro, loop)</code> schedules a coroutine and returns a <code>concurrent.futures.Future</code> you can block on with <code>.result(timeout=1)</code>.</li>
+    <li><code>asyncio.create_task</code> keeps only a weak reference to the task. Store it, or it can be garbage collected before it finishes. Keep tasks in a set and remove each one with <code>task.add_done_callback(tasks.discard)</code>.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth plain">
+      <thead><tr><th>The job</th><th>In Node</th><th>In Python</th></tr></thead>
+      <tbody>
+        <tr><td>Run something in the background</td><td><code>setInterval</code></td><td><code>threading.Thread(target=…, daemon=True)</code></td></tr>
+        <tr><td>Stop it</td><td><code>clearInterval</code></td><td><code>stop.set()</code> then <code>thread.join(timeout)</code></td></tr>
+        <tr><td>Register listeners</td><td><code>emitter.on</code></td><td>a list of <code>Callable[[float], None]</code></td></tr>
+        <tr class="diff"><td>Which thread runs a callback</td><td>Always the event-loop thread</td><td>Whichever thread calls it</td></tr>
+        <tr class="diff"><td>Pass a value from a thread to async code</td><td>Not needed</td><td><code>loop.call_soon_threadsafe(queue.put_nowait, v)</code></td></tr>
+        <tr class="diff"><td>Run a coroutine from a thread</td><td>Not needed</td><td><code>asyncio.run_coroutine_threadsafe(coro, loop)</code></td></tr>
+        <tr><td>Fire and forget a task</td><td>Call the async function</td><td><code>create_task</code> and keep the reference</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Highlighted rows exist only because Python callbacks can run on other threads.</figcaption>
+  </figure>
+  <aside class="trap"><strong>TS trap</strong><p>In JavaScript, a callback can never interrupt your code, so it can push to any array or resolve any promise. In Python, a callback from a library may run on another thread while your event loop is busy. asyncio objects aren’t thread-safe: calling <code>queue.put_nowait</code>, <code>future.set_result</code> or <code>loop.create_task</code> from that thread may lose the wake-up, so an <code>await</code> sleeps forever. You also can’t <code>await</code> from a plain thread at all. Go through <code>call_soon_threadsafe</code> or <code>run_coroutine_threadsafe</code>.</p></aside>
+  <h2>A second event loop, and stopping on the first finish</h2>
+  <p>Sometimes your main thread is busy with something else (a GUI, a blocking library) and you still need async code. Start an event loop in its own thread and send it coroutines:</p>
+  <pre><code class="language-python" data-static="threads">import asyncio
+import threading
+
+loop = asyncio.new_event_loop()
+thread = threading.Thread(target=loop.run_forever, daemon=True)
+thread.start()
+
+async def greet(name: str) -&gt; str:
+    await asyncio.sleep(0.1)
+    return f"hello {name}"
+
+future = asyncio.run_coroutine_threadsafe(greet("Ada"), loop)
+print(future.result(timeout=1))  # blocks this thread, not the loop
+
+loop.call_soon_threadsafe(loop.stop)
+thread.join(timeout=1)
+loop.close()</code></pre>
+  <p>If the thread owns all of its async work, <code>threading.Thread(target=asyncio.run, args=(main(),))</code> is simpler: <code>asyncio.run</code> creates and closes the loop for you.</p>
+  <p>A connection often has a reader task and a writer task. When either one ends, the other should stop too. <code>asyncio.wait</code> with <code>return_when=FIRST_COMPLETED</code> returns as soon as one is done, and you cancel the rest:</p>
+  <pre><code class="language-python" data-run>import asyncio
+
+async def reader() -&gt; str:
+    await asyncio.sleep(0.05)
+    return "reader closed"
+
+async def writer() -&gt; str:
+    await asyncio.sleep(10)
+    return "writer done"
+
+async def main() -&gt; None:
+    tasks = {asyncio.create_task(reader()), asyncio.create_task(writer())}
+    done, pending = await asyncio.wait(
+        tasks, return_when=asyncio.FIRST_COMPLETED
+    )
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print([task.result() for task in done])  # ['reader closed']
+
+asyncio.run(main())</code></pre>
+  <p>And the pattern for tasks you start and don’t await right away:</p>
+  <pre><code class="language-python" data-run>import asyncio
+
+background: set[asyncio.Task[None]] = set()
+
+async def save(value: int) -&gt; None:
+    await asyncio.sleep(0.01)
+    print("saved", value)
+
+async def main() -&gt; None:
+    for value in range(3):
+        task = asyncio.create_task(save(value))
+        background.add(task)
+        task.add_done_callback(background.discard)
+    await asyncio.sleep(0.05)
+    print("still tracked:", len(background))  # 0
+
+asyncio.run(main())</code></pre>
+  <h2>Practice</h2>
+  <ol class="tasks">
+    <li class="task" data-task="eventloop-1"><p class="task-text">Write a <code>Ticker</code> class that calls <code>read()</code> every <code>interval</code> seconds on a daemon thread and passes the value to every subscribed listener. <code>stop()</code> must end the thread right away, even with a long interval.</p>
+      <details><summary>Hint</summary><p>Wait with <code>self._stop.wait(self._interval)</code>, where <code>self._stop</code> is a <code>threading.Event</code>. Copy the listener list under a lock before calling them.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="threads">import threading
+from collections.abc import Callable
+
+class Ticker:
+    def __init__(self, read: Callable[[], float], interval: float) -&gt; None:
+        self._read = read
+        self._interval = interval
+        self._listeners: list[Callable[[float], None]] = []
+        self._lock = threading.Lock()
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def subscribe(self, listener: Callable[[float], None]) -&gt; None:
+        with self._lock:
+            self._listeners.append(listener)
+
+    def start(self) -&gt; None:
+        self._stop.clear()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    def stop(self) -&gt; None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1)
+            self._thread = None
+
+    def _run(self) -&gt; None:
+        while not self._stop.is_set():
+            value = self._read()
+            with self._lock:
+                listeners = list(self._listeners)
+            for listener in listeners:
+                listener(value)
+            self._stop.wait(self._interval)</code></pre></details>
+      <details><summary>Explanation</summary><p>The loop runs on its own daemon thread, so it never blocks the caller and won’t keep the program alive. <code>self._stop.wait(interval)</code> sleeps like <code>time.sleep</code> but returns the moment <code>stop()</code> sets the event, so <code>join</code> finishes at once. Listeners are copied under the lock and called outside it, so a listener that subscribes another one can’t deadlock. <code>join(timeout=1)</code> makes sure a stuck listener can’t hang <code>stop()</code> forever.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="eventloop-2"><p class="task-text">A pretend sensor library calls your callback from its own thread. Write <code>async def collect_readings(count)</code> that starts it and returns the first <code>count</code> readings in order, passing each one to the event loop safely through an <code>asyncio.Queue</code>.</p>
+      <details><summary>Hint</summary><p>Call <code>asyncio.get_running_loop()</code> before you start the sensor. In the callback, use <code>loop.call_soon_threadsafe(queue.put_nowait, value)</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="threads">import asyncio
+
+async def collect_readings(count: int) -&gt; list[float]:
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[float] = asyncio.Queue()
+
+    def on_reading(value: float) -&gt; None:
+        loop.call_soon_threadsafe(queue.put_nowait, value)
+
+    start_sensor(on_reading, count)
+    return [await queue.get() for _ in range(count)]</code></pre></details>
+      <details><summary>Explanation</summary><p><code>on_reading</code> runs on the sensor’s thread, where touching the queue directly isn’t safe. <code>call_soon_threadsafe</code> asks the loop to run <code>queue.put_nowait(value)</code> on its own thread and wakes it up, so <code>await queue.get()</code> sees every value. The loop has to be captured in async code first: from the sensor’s thread, <code>get_running_loop()</code> would raise because no loop runs there. Values arrive in the order they were scheduled.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="eventloop-3" data-manual><p class="task-text">A sensor thread calls <code>queue.put_nowait</code> on an <code>asyncio.Queue</code> directly, and the async loop starts <code>asyncio.create_task(save(value))</code> for each value without storing the task. Explain what can go wrong with each, and how to fix it.</p>
+      <details><summary>Hint</summary><p>Which thread runs <code>put_nowait</code>? And who holds a reference to the task?</p></details>
+      <details><summary>Solution</summary><p><code>asyncio.Queue</code> isn’t thread-safe: called from another thread, it can fail to wake the loop, so <code>await queue.get()</code> may wait forever, or its state can get corrupted. Capture the loop and use <code>loop.call_soon_threadsafe(queue.put_nowait, value)</code>. The loop keeps only a weak reference to tasks, so an unstored task can be garbage collected before it finishes and its errors vanish. Keep tasks in a set with <code>task.add_done_callback(tasks.discard)</code>, or use a <code>TaskGroup</code>.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+</template>
+
 <template class="lesson" data-n="31" data-section="9" data-title="Files and data formats" data-summary="pathlib, JSON, CSV and XML with the standard library.">
   <p class="lead">Python’s standard library reads and writes the common data formats without installing anything. <code>pathlib</code> makes working with paths pleasant.</p>
   <div class="compare">
@@ -4744,6 +5385,38 @@ source = StringIO('name,quantity\n"Pens, blue",3\n')
 for row in csv.DictReader(source):
     print(row["name"], int(row["quantity"]))  # Pens, blue 3</code></pre>
   <p><code>StringIO</code> lets you try the example without a file. For a real file, use <code>open(path, encoding="utf-8", newline="")</code> in a <code>with</code> block so the CSV reader handles the line endings and Python closes the file.</p>
+  <h2>Write a file safely</h2>
+  <p>Writing straight to <code>settings.json</code> can leave a half-written file if the process crashes. Write to a temporary file in the same directory, flush it to disk with <code>os.fsync</code>, then swap it in with <code>os.replace</code>. The replace is atomic, so readers see the old file or the new one, never a mix.</p>
+  <pre><code class="language-python" data-run>import json
+import os
+import tempfile
+import time
+from pathlib import Path
+
+def write_json_atomic(target: Path, data: dict) -&gt; None:
+    fd, tmp = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        for attempt in range(5):
+            try:
+                os.replace(tmp, target)
+                return
+            except PermissionError:  # Windows: file open elsewhere
+                if attempt == 4:
+                    raise
+                time.sleep(0.1)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "settings.json"
+    write_json_atomic(path, {"theme": "dark"})
+    print(path.read_text(encoding="utf-8"))</code></pre>
+  <p>On Windows, <code>os.replace</code> can raise <code>PermissionError</code> while another process has the target open, so a short retry helps.</p>
   <h2>Practice</h2>
   <ol class="tasks">
     <li class="task" data-task="31-1"><p class="task-text">Read a JSON list of products (each with <code>name</code> and <code>price</code>) and write the ones over 20 to <code>expensive.json</code>.</p>
@@ -5644,6 +6317,272 @@ async def note_not_found_handler(request: Request, exc: NoteNotFound) -&gt; JSON
   <h2>Libraries used</h2>
   <ul>
     <li><a href="https://fastapi.tiangolo.com/">fastapi</a>: web API framework</li>
+  </ul>
+</template>
+
+<template class="lesson" data-n="websockets" data-section="10" data-title="WebSockets" data-summary="Real-time servers and clients with the websockets library: messages, broadcasting, reconnects and keepalive.">
+  <p class="lead">HTTP answers one request at a time. A WebSocket keeps one connection open, so the server and the client can both send messages whenever they want. That is how a chat room or a live dashboard works. In Python, the <code>websockets</code> library gives you a server and a client built on <code>asyncio</code>.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Node ws + browser)</div><pre><code class="language-typescript">// server.ts
+import { WebSocketServer } from "ws";
+
+const wss = new WebSocketServer({ host: "127.0.0.1", port: 8765 });
+wss.on("connection", (socket) =&gt; {
+  socket.on("message", (data) =&gt; {
+    socket.send(`echo: ${data}`);
+  });
+});
+
+// in the browser
+const ws = new WebSocket("ws://127.0.0.1:8765");
+ws.onopen = () =&gt; ws.send("hi");
+ws.onmessage = (event) =&gt; console.log(event.data);</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python (websockets)</div><pre><code class="language-python" data-static="server">import asyncio
+from websockets.asyncio.server import serve, ServerConnection
+
+async def handler(websocket: ServerConnection) -&gt; None:
+    async for message in websocket:
+        await websocket.send(f"echo: {message}")
+
+async def main() -&gt; None:
+    async with serve(handler, "127.0.0.1", 8765) as server:
+        await server.serve_forever()
+
+asyncio.run(main())</code></pre></div>
+  </div>
+  <p class="run">Run it with <code>uv add websockets</code> and <code>uv run server.py</code>. In another terminal, <code>uv run python -m websockets ws://127.0.0.1:8765</code> opens an interactive client.</p>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li><code>serve(handler, host, port)</code> calls your <code>handler</code> once per connection. The handler is a coroutine that lives as long as the connection does.</li>
+    <li>You don’t register an <code>on("message")</code> callback. You write <code>async for message in websocket</code>, and the loop ends when the client disconnects.</li>
+    <li><code>await websocket.send(...)</code> and <code>await websocket.recv()</code> are coroutines. Text frames arrive as <code>str</code>, binary frames as <code>bytes</code>.</li>
+    <li>The client is <code>async with connect(uri) as websocket:</code>. The connection closes when the block ends, even after an error.</li>
+    <li>Pings and timeouts are on by default: the library sends a ping every 20 seconds and closes a connection that doesn’t answer within 20 seconds.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>Task</th><th>Browser / Node <code>ws</code></th><th>Python <code>websockets</code></th></tr></thead>
+      <tbody>
+        <tr><td>Start a server</td><td><code>new WebSocketServer({ port })</code></td><td><code>async with serve(handler, host, port)</code></td></tr>
+        <tr><td>Open a client</td><td><code>new WebSocket(url)</code></td><td><code>async with connect(uri) as ws</code></td></tr>
+        <tr><td>Receive</td><td><code>ws.onmessage = (e) =&gt; …</code></td><td><code>async for message in ws</code> or <code>await ws.recv()</code></td></tr>
+        <tr><td>Send</td><td><code>ws.send(data)</code></td><td><code>await ws.send(data)</code></td></tr>
+        <tr><td>Notice a disconnect</td><td><code>ws.onclose</code></td><td>the loop ends, or <code>ConnectionClosed</code> is raised</td></tr>
+        <tr><td>Send to many</td><td>loop over <code>wss.clients</code></td><td><code>broadcast(clients, message)</code></td></tr>
+        <tr><td>Reconnect</td><td>write it yourself</td><td><code>async for ws in connect(uri)</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The same ideas, but Python reads messages in a loop instead of in callbacks.</figcaption>
+  </figure>
+  <aside class="trap"><strong>TS trap</strong><p>In the browser you get <code>onmessage</code> callbacks. In Python you iterate messages inside a coroutine, so code after the <code>async for</code> loop only runs once the connection has closed. If your handler raises an exception, the library logs it and closes only that connection, with code 1011. Other clients keep going, and the server keeps running.</p></aside>
+  <h2>A message protocol and a chat room</h2>
+  <p>A WebSocket only moves strings and bytes. Most apps agree on a small JSON shape such as <code>{"type": ..., "payload": ...}</code>, then pick a handler by <code>type</code>. A dict of handlers keeps this easy to extend. Always answer bad input with an error message instead of crashing the connection.</p>
+  <pre><code class="language-python" data-run>import json
+from collections.abc import Callable
+from typing import Any
+
+HANDLERS: dict[str, Callable[[Any], dict]] = {
+    "ping": lambda payload: {"type": "pong", "payload": payload},
+    "join": lambda payload: {"type": "joined", "payload": f"welcome, {payload}"},
+}
+
+def dispatch(raw: str) -&gt; str:
+    try:
+        message = json.loads(raw)
+    except json.JSONDecodeError:
+        return json.dumps({"type": "error", "payload": "invalid JSON"})
+    handler = HANDLERS.get(message.get("type")) if isinstance(message, dict) else None
+    if handler is None:
+        return json.dumps({"type": "error", "payload": "unknown type"})
+    return json.dumps(handler(message.get("payload")))
+
+print(dispatch('{"type": "join", "payload": "Ada"}'))
+print(dispatch('{"type": "dance"}'))</code></pre>
+  <p>A chat room keeps a set of connected clients. Add the client when the handler starts, and remove it in a <code>finally</code> block, so it leaves the set however the connection ends. Sending to a client that just disconnected raises <code>ConnectionClosed</code>; drop that client and carry on.</p>
+  <pre><code class="language-python" data-static="server">from websockets.asyncio.server import ServerConnection, broadcast
+from websockets.exceptions import ConnectionClosed
+
+clients: set[ServerConnection] = set()
+
+async def handler(websocket: ServerConnection) -&gt; None:
+    clients.add(websocket)
+    try:
+        async for message in websocket:
+            for client in list(clients):  # copy: the set may change while we await
+                if client is websocket:
+                    continue
+                try:
+                    await client.send(message)
+                except ConnectionClosed:
+                    clients.discard(client)
+    finally:
+        clients.discard(websocket)
+
+# Or, without waiting for each client:
+#     broadcast(clients, message)
+# It sends to every open connection and skips the ones that are closed.</code></pre>
+  <p><code>broadcast()</code> doesn’t wait for slow clients. That makes it the right choice for a live dashboard with many viewers. The manual loop is useful when you want to know which sends failed.</p>
+  <h2>A client that reads and writes at once</h2>
+  <p>A client usually has to receive messages while it also sends them. Run a reader task and a writer task side by side. The writer takes outgoing messages from an <code>asyncio.Queue</code>, so the rest of your code can call <code>queue.put_nowait(...)</code> without touching the socket. When either task ends, cancel the other one.</p>
+  <pre><code class="language-python" data-static="network">import asyncio
+from websockets.asyncio.client import ClientConnection, connect
+
+async def reader(websocket: ClientConnection) -&gt; None:
+    async for message in websocket:
+        print("got", message)
+
+async def writer(websocket: ClientConnection, outgoing: asyncio.Queue[str]) -&gt; None:
+    while True:
+        await websocket.send(await outgoing.get())
+
+async def main() -&gt; None:
+    outgoing: asyncio.Queue[str] = asyncio.Queue()
+    outgoing.put_nowait('{"type": "join", "payload": "Ada"}')
+    async with connect("ws://127.0.0.1:8765", open_timeout=5) as websocket:
+        tasks = [
+            asyncio.create_task(reader(websocket)),
+            asyncio.create_task(writer(websocket, outgoing)),
+        ]
+        done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        for task in pending:
+            task.cancel()
+
+asyncio.run(main())</code></pre>
+  <p>The same pattern, with plain coroutines instead of a socket, so you can run it:</p>
+  <pre><code class="language-python" data-run>import asyncio
+
+async def reader(incoming: list[str]) -&gt; None:
+    for message in incoming:  # stands in for: async for message in websocket
+        await asyncio.sleep(0.01)
+        print("got", message)
+
+async def writer(outgoing: asyncio.Queue[str]) -&gt; None:
+    while True:
+        print("sent", await outgoing.get())
+
+async def main() -&gt; None:
+    outgoing: asyncio.Queue[str] = asyncio.Queue()
+    for text in ["hi", "bye"]:
+        outgoing.put_nowait(text)
+    tasks = [asyncio.create_task(reader(["a", "b"])), asyncio.create_task(writer(outgoing))]
+    done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+    for task in pending:
+        task.cancel()
+    print("reader finished, writer cancelled")
+
+asyncio.run(main())</code></pre>
+  <h2>Reconnects, keepalive and timeouts</h2>
+  <p>Networks drop. Use <code>connect()</code> as an async iterator and the library reconnects for you. It waits longer after each failure (exponential backoff with jitter, capped at 60 seconds), and resets the wait after a successful connection.</p>
+  <pre><code class="language-python" data-static="network">import asyncio
+from websockets.asyncio.client import connect
+from websockets.exceptions import ConnectionClosed
+
+async def main() -&gt; None:
+    async for websocket in connect("ws://127.0.0.1:8765"):
+        try:
+            async for message in websocket:
+                print(message)
+        except ConnectionClosed:
+            continue  # the next loop turn reconnects
+
+asyncio.run(main())</code></pre>
+  <p>If you write the retry yourself, the idea is small: double the delay after each failure, cap it, and add a little randomness so many clients don’t retry at the same moment.</p>
+  <pre><code class="language-python" data-run>import random
+from collections.abc import Iterator
+
+def delays(start: float = 1, cap: float = 30) -&gt; Iterator[float]:
+    delay = start
+    while True:
+        yield min(delay, cap) + random.uniform(0, 0.5)
+        delay *= 2
+
+gen = delays()
+print([round(next(gen)) for _ in range(7)])  # roughly [1, 2, 4, 8, 16, 30, 30]</code></pre>
+  <ul class="points">
+    <li><code>ping_interval</code> and <code>ping_timeout</code> (both 20 seconds by default) detect dead connections. Pass <code>None</code> to turn them off.</li>
+    <li><code>open_timeout</code> (10 seconds) limits the handshake. Wrap a single <code>recv()</code> in <code>asyncio.timeout(...)</code> when you need an answer in time.</li>
+    <li>Bind to <code>"127.0.0.1"</code> for a server only your machine should reach. <code>"0.0.0.0"</code> or <code>None</code> listens on every network interface.</li>
+    <li>Port <code>0</code> asks the OS for a free port. Read it back with <code>server.sockets[0].getsockname()[1]</code>, which is handy in tests.</li>
+  </ul>
+  <h2>Practice</h2>
+  <ol class="tasks">
+    <li class="task" data-task="websockets-1"><p class="task-text">Write <code>dispatch(raw)</code> for a JSON protocol. <code>ping</code> replies <code>pong</code> with the same payload, <code>echo</code> echoes the payload, and <code>add</code> replies <code>sum</code> with the total of a list of numbers. Invalid JSON, a non-object, a missing type, an unknown type or a bad payload reply with type <code>error</code> and a short reason.</p>
+      <details><summary>Hint</summary><p>Catch <code>json.JSONDecodeError</code>, check <code>isinstance(message, dict)</code>, then look the type up in a dict of handlers.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>import json
+from collections.abc import Callable
+from typing import Any
+
+def _sum(payload: Any) -&gt; float:
+    if not isinstance(payload, list) or not all(
+        isinstance(n, (int, float)) and not isinstance(n, bool) for n in payload
+    ):
+        raise ValueError("add needs a list of numbers")
+    return sum(payload)
+
+HANDLERS: dict[str, tuple[str, Callable[[Any], Any]]] = {
+    "ping": ("pong", lambda payload: payload),
+    "echo": ("echo", lambda payload: payload),
+    "add": ("sum", _sum),
+}
+
+def _error(reason: str) -&gt; str:
+    return json.dumps({"type": "error", "payload": reason})
+
+def dispatch(raw: str) -&gt; str:
+    try:
+        message = json.loads(raw)
+    except json.JSONDecodeError:
+        return _error("invalid JSON")
+    if not isinstance(message, dict) or "type" not in message:
+        return _error("expected an object with a type")
+    entry = HANDLERS.get(message["type"])
+    if entry is None:
+        return _error(f"unknown type: {message['type']!r}")
+    reply_type, handle = entry
+    try:
+        result = handle(message.get("payload"))
+    except ValueError as error:
+        return _error(str(error))
+    return json.dumps({"type": reply_type, "payload": result})
+
+print(dispatch('{"type": "add", "payload": [1, 2, 3.5]}'))
+print(dispatch('{"type": "dance"}'))</code></pre></details>
+      <details><summary>Explanation</summary><p>Each check guards the next step: first the text must be JSON, then it must be an object with a <code>type</code>, then the type must be known. The dict maps each type to its reply type and a function, so adding a message type is one new line. A bad payload raises <code>ValueError</code> inside its handler, and <code>dispatch</code> turns that into an error reply. The function never touches the network, which makes it easy to test, and the server handler only has to call it.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="websockets-2"><p class="task-text">Finish <code>ChatRoom.handler</code>. Register each client in <code>self.clients</code>, send every message it sends to all <em>other</em> clients, drop clients that raise <code>ConnectionClosed</code>, and always remove the client when it leaves. The test starts a real server on a free port on <code>127.0.0.1</code>.</p>
+      <details><summary>Hint</summary><p>Use <code>try</code> / <code>finally</code> around <code>async for message in websocket</code>, and loop over <code>list(self.clients)</code> because the set can change while you await.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="server">from websockets.asyncio.server import ServerConnection
+from websockets.exceptions import ConnectionClosed
+
+class ChatRoom:
+    def __init__(self) -&gt; None:
+        self.clients: set[ServerConnection] = set()
+
+    async def handler(self, websocket: ServerConnection) -&gt; None:
+        self.clients.add(websocket)
+        try:
+            async for message in websocket:
+                for client in list(self.clients):
+                    if client is websocket:
+                        continue
+                    try:
+                        await client.send(message)
+                    except ConnectionClosed:
+                        self.clients.discard(client)
+        finally:
+            self.clients.discard(websocket)</code></pre></details>
+      <details><summary>Explanation</summary><p>The handler runs once per connection, so adding <code>websocket</code> at the start registers exactly that client. The <code>async for</code> loop ends when the client disconnects, and the <code>finally</code> block removes it even if an exception ends the loop early. Copying the set with <code>list()</code> matters: another handler can add or remove a client while this one is waiting on <code>send</code>, and changing a set while you iterate it raises <code>RuntimeError</code>. Catching <code>ConnectionClosed</code> per client means one dead socket doesn’t stop the message from reaching everyone else. <code>broadcast(self.clients - {websocket}, message)</code> would also work and doesn’t wait for slow clients.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="websockets-3" data-manual><p class="task-text">Design reconnect with backoff for a live dashboard client. Write the delays for the first six attempts, starting at 1 second and capped at 30. Explain why the delay is capped and why you add jitter. Decide what happens to messages sent while the client is disconnected, and when the backoff resets.</p>
+      <details><summary>Hint</summary><p>Think about a thousand clients that all lost the connection at the same moment.</p></details>
+      <details><summary>Solution</summary><p>The delays are 1, 2, 4, 8, 16 and 30 seconds. The cap stops the client from waiting minutes after the server is back. Jitter spreads clients out so they don’t all reconnect at once and overload the server again. A closed WebSocket doesn’t buffer anything, so keep outgoing messages in a bounded queue and send them after the reconnect, or drop them and tell the user. Ask the server for the current state after reconnecting, because you missed updates. Reset the backoff once a connection succeeds.</p></details>
+      <details><summary>Explanation</summary><p>Exponential backoff gives a struggling server room to recover, because each client tries less often the longer the outage lasts. Without a cap, a ten-minute outage could leave clients waiting far longer than needed. Without jitter, every client that dropped together retries on the same schedule, which is a self-made traffic spike. The library’s <code>async for websocket in connect(uri)</code> does all of this for you. What it can’t decide is your message policy, which depends on the app: a chat message should be queued, a stale cursor position can be dropped.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://websockets.readthedocs.io/">websockets</a>: WebSocket servers and clients built on asyncio</li>
   </ul>
 </template>
 
@@ -6779,13 +7718,13 @@ print(unresolved_annotations(greet))  # ['user']</code></pre></details>
     1: { name: "Python fundamentals", blurb: "Syntax, types, functions and control flow.", ids: ["01", "02", "03", "04"] },
     2: { name: "How Python handles data", blurb: "Names, mutability, truthiness and scope.", ids: ["05", "06", "07", "08"] },
     3: { name: "Classes and types", blurb: "Classes, validation, the data model and typing.", ids: ["09", "10", "11", "12", "13", "14", "datamodel", "generics", "oop"] },
-    4: { name: "Collections and errors", blurb: "Lists, strings, dictionaries, sets and exceptions.", ids: ["15", "16", "17", "smallfeatures", "18"] },
+    4: { name: "Collections and errors", blurb: "Lists, strings, dictionaries, sets and exceptions.", ids: ["15", "16", "17", "smallfeatures", "18", "regex"] },
     5: { name: "Modules and tooling", blurb: "Imports, uv, linting and type checking.", ids: ["19", "20", "21"] },
-    6: { name: "Testing and debugging", blurb: "Tests, mocks, coverage, debugging and profiling.", ids: ["22", "23", "coverage", "24", "profiling"] },
+    6: { name: "Testing and debugging", blurb: "Tests, mocks, coverage, debugging and profiling.", ids: ["22", "23", "coverage", "24", "profiling", "logging"] },
     7: { name: "Pythonic Python", blurb: "Comprehensions, generators, decorators and context managers.", ids: ["25", "26", "27", "28"] },
-    8: { name: "Concurrency", blurb: "Async, threads, processes and the GIL.", ids: ["29", "asyncprod", "30"] },
+    8: { name: "Concurrency", blurb: "Async, threads, processes and the GIL.", ids: ["29", "asyncprod", "30", "eventloop"] },
     9: { name: "Files and data formats", blurb: "Files, structured data and dates.", ids: ["31", "xml", "32"] },
-    10: { name: "Web APIs and databases", blurb: "FastAPI, databases and web frameworks.", ids: ["33", "34", "postgres", "35", "36"] },
+    10: { name: "Web APIs and databases", blurb: "FastAPI, databases and web frameworks.", ids: ["33", "34", "postgres", "35", "36", "websockets"] },
     11: { name: "Shipping and packaging", blurb: "Services, CI, packages and command-line tools.", ids: ["37", "ci", "packaging", "38"] },
     12: { name: "Data and AI", blurb: "DataFrames, arrays and LLM APIs.", ids: ["39", "arrays", "llm"] },
     13: { name: "Going further", blurb: "Projects, larger codebases and recent Python releases.", ids: ["40", "architecture", "modern"] }
