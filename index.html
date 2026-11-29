@@ -405,7 +405,7 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
       <a class="btn btn-primary" id="startBtn" href="#lesson-01">Start lesson 1.1</a>
       <a class="jump-link" href="#get-started">How the course works</a>
     </div>
-    <p class="hero-note" id="homeProg">13 topics · 59 lessons · 181 exercises · 145 test-checked · 36 self-checked</p>
+    <p class="hero-note" id="homeProg">14 topics · 63 lessons · 193 exercises · 153 test-checked · 40 self-checked</p>
     <figure class="hero-preview">
       <figcaption>Same task: keep the adults</figcaption>
       <div class="compare">
@@ -1697,7 +1697,7 @@ print(user.age)  # 36, converted to int</code></pre></div>
     <li>Python’s types are nominal by default. A <code>Protocol</code> makes them structural: any object with a <code>name: str</code> fits <code>HasName</code>, no inheritance needed.</li>
     <li>Type hints never validate at runtime. Pydantic does: it parses dicts (for example, JSON) into typed objects and raises a <code>ValidationError</code> listing every problem.</li>
     <li>By default Pydantic converts compatible values, like <code>"36"</code> to <code>36</code>. Use strict mode to refuse that.</li>
-    <li>Install it with <code>uv add pydantic</code>. FastAPI (lesson 1.10.1) uses it for every request.</li>
+    <li>Install it with <code>uv add pydantic</code>. FastAPI (lesson 10.1) uses it for every request.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -3885,7 +3885,7 @@ test_words()</code></pre></details>
     <li>A chained error prints two tracebacks. <em>The above exception was the direct cause of the following exception</em> means someone wrapped it with <code>raise ... from err</code> (lesson 4.5). <em>During handling of the above exception, another exception occurred</em> usually means a bug inside an <code>except</code> block. The root cause is in the first one.</li>
     <li>In tests, <code>uv run pytest -x --pdb</code> stops at the first failure and opens pdb right where it failed (lesson 6.1). <code>--lf</code> reruns only the tests that failed last time.</li>
     <li>To debug a FastAPI app in VS Code, add a <code>launch.json</code> entry with <code>"type": "debugpy"</code>, <code>"module": "uvicorn"</code> and <code>"args": ["main:app", "--reload"]</code>, then set breakpoints in your routes.</li>
-    <li>In production you get logs, not a debugger. <code>logger.exception("...")</code> inside an <code>except</code> block logs the whole traceback (lesson 1.11.1), and <code>traceback.format_exc()</code> gives it to you as a string. <code>python -X dev</code> turns on extra warnings, such as files you never closed.</li>
+    <li>In production you get logs, not a debugger. <code>logger.exception("...")</code> inside an <code>except</code> block logs the whole traceback (lesson 11.1), and <code>traceback.format_exc()</code> gives it to you as a string. <code>python -X dev</code> turns on extra warnings, such as files you never closed.</li>
   </ul>
   <h2>See it</h2>
   <figure class="figure"><div class="figure-scroll">
@@ -5041,7 +5041,7 @@ if __name__ == "__main__":
     <li><code>ThreadPoolExecutor</code> runs blocking calls side by side. <code>pool.map(fn, items)</code> returns results in input order, like <code>Promise.all</code>, and the <code>with</code> block waits for every thread to finish.</li>
     <li><code>ProcessPoolExecutor</code> is the equivalent of <code>worker_threads</code> or <code>cluster</code>: separate processes, each with its own interpreter and GIL, so computation really runs in parallel. Arguments and results are pickled to cross between processes, and the start-up code must sit under <code>if __name__ == "__main__":</code>.</li>
     <li>Threads share every object, so shared state needs a <code>threading.Lock</code>. To hand work from one thread to another, use <code>queue.Queue</code>, which does its own locking, like <code>postMessage</code> between workers.</li>
-    <li>From async code, <code>await asyncio.to_thread(blocking_fn, arg)</code> runs a blocking call in a thread without freezing the event loop. FastAPI does the same for every plain <code>def</code> route (lesson 1.10.1).</li>
+    <li>From async code, <code>await asyncio.to_thread(blocking_fn, arg)</code> runs a blocking call in a thread without freezing the event loop. FastAPI does the same for every plain <code>def</code> route (lesson 10.1).</li>
     <li><code>async with asyncio.TaskGroup() as tg:</code> (Python 3.11) starts several tasks and waits for all of them. If one fails, it cancels the rest, which <code>Promise.all</code> never does.</li>
   </ul>
   <h2>See it</h2>
@@ -5054,7 +5054,7 @@ if __name__ == "__main__":
         <tr><td>CPU-heavy work (hashing, resizing images, parsing)</td><td><code>worker_threads</code></td><td><code>ProcessPoolExecutor</code></td></tr>
         <tr><td>Passing work between threads</td><td><code>postMessage</code></td><td><code>queue.Queue</code></td></tr>
         <tr class="diff"><td>Protecting shared state</td><td>Not needed: one thread</td><td><code>threading.Lock</code></td></tr>
-        <tr><td>Several server processes</td><td><code>cluster</code>, pm2</td><td><code>uvicorn --workers</code> (lesson 1.11.1)</td></tr>
+        <tr><td>Several server processes</td><td><code>cluster</code>, pm2</td><td><code>uvicorn --workers</code> (lesson 11.1)</td></tr>
       </tbody>
     </table></div>
     <figcaption>Highlighted rows are the ones Node developers don’t have to think about.</figcaption>
@@ -5617,7 +5617,7 @@ print(sent.isoformat())
     <li>A datetime with a <code>tzinfo</code> is <em>aware</em>: it’s a real instant. One without is <em>naive</em>: just a wall-clock reading. Comparing or subtracting the two raises <code>TypeError: can't compare offset-naive and offset-aware datetimes</code>. Store and send aware UTC values, and convert to local time only for display.</li>
     <li>Use <code>datetime.now(UTC)</code>. The old <code>datetime.utcnow()</code> is deprecated because it returns a naive value that only looks like UTC.</li>
     <li><code>astimezone(ZoneInfo("Europe/Madrid"))</code> converts between zones and gets daylight saving time right. The names are the same IANA names that <code>Intl.DateTimeFormat</code> takes.</li>
-    <li>For JSON, use <code>isoformat()</code> and <code>fromisoformat()</code>. Since Python 3.11, <code>fromisoformat</code> accepts the <code>Z</code> that <code>toISOString()</code> produces. Pydantic models (lesson 3.5) and FastAPI (lesson 1.10.1) parse and send datetimes as ISO strings for you.</li>
+    <li>For JSON, use <code>isoformat()</code> and <code>fromisoformat()</code>. Since Python 3.11, <code>fromisoformat</code> accepts the <code>Z</code> that <code>toISOString()</code> produces. Pydantic models (lesson 3.5) and FastAPI (lesson 10.1) parse and send datetimes as ISO strings for you.</li>
     <li>Months start at 1: <code>date(2026, 3, 29)</code> is 29 March, where <code>new Date(2026, 3, 29)</code> would be 29 April. <code>weekday()</code> returns 0 for Monday, unlike <code>getDay()</code>, where 0 is Sunday.</li>
     <li>Formatting uses <code>%</code> codes: <code>d.strftime("%Y-%m-%d")</code> to format and <code>datetime.strptime(text, "%d/%m/%Y")</code> to parse, instead of date-fns tokens like <code>yyyy-MM-dd</code>.</li>
     <li>Arithmetic on two datetimes in the same zone is wall-clock arithmetic: one day after noon on 28 March in Madrid is noon on 29 March, although only 23 hours passed. For elapsed time, convert to UTC first.</li>
@@ -6115,7 +6115,7 @@ def get_item(request, item_id):
 
 urlpatterns = [path("items/&lt;int:item_id&gt;", get_item)]</code></pre></div>
   </div>
-  <p class="run">The FastAPI version is in lesson 10.1. To try the other two, run <code>uv add flask</code> or <code>uv add django</code> in a scratch project.</p>
+  <p class="run">The FastAPI version is in lesson 10.1. To try the other two, run <code>uv add flask</code> or <code>uv add django</code> in a scratch project. Section 14 teaches Django in depth: the ORM, projects and migrations, Django REST Framework and testing.</p>
   <h2>What’s different</h2>
   <ul class="points">
     <li><strong>FastAPI</strong> is the closest to NestJS with Zod: type hints drive validation, and the OpenAPI docs come for free. It’s the usual pick for a new JSON API.</li>
@@ -7467,17 +7467,17 @@ dev = [
     <table class="truth">
       <thead><tr><th>npm</th><th>Python</th></tr></thead>
       <tbody>
-        <tr><td>express, nestjs</td><td><code>fastapi</code>, <code>django</code>, <code>flask</code> (lesson 1.10.4)</td></tr>
+        <tr><td>express, nestjs</td><td><code>fastapi</code>, <code>django</code>, <code>flask</code> (lesson 10.4)</td></tr>
         <tr><td>zod</td><td><code>pydantic</code> (lesson 3.5)</td></tr>
-        <tr><td>prisma, typeorm</td><td><code>sqlalchemy</code> + <code>alembic</code> for migrations (lesson 1.10.2)</td></tr>
+        <tr><td>prisma, typeorm</td><td><code>sqlalchemy</code> + <code>alembic</code> for migrations (lesson 10.2)</td></tr>
         <tr><td>axios, fetch</td><td><code>httpx2</code></td></tr>
         <tr><td>jest, vitest</td><td><code>pytest</code> (lesson 6.1)</td></tr>
         <tr><td>eslint, prettier</td><td><code>ruff</code> (lesson 5.3)</td></tr>
         <tr><td>tsc</td><td><code>mypy</code>, <code>pyright</code> (lesson 5.3)</td></tr>
         <tr><td>nodemon</td><td><code>fastapi dev</code>, <code>uvicorn --reload</code></td></tr>
-        <tr><td>dotenv</td><td><code>pydantic-settings</code> (lesson 1.11.1)</td></tr>
+        <tr><td>dotenv</td><td><code>pydantic-settings</code> (lesson 11.1)</td></tr>
         <tr><td>pino, winston</td><td><code>logging</code>, <code>structlog</code></td></tr>
-        <tr><td>commander, yargs</td><td><code>typer</code>, <code>argparse</code> (lesson 1.11.4)</td></tr>
+        <tr><td>commander, yargs</td><td><code>typer</code>, <code>argparse</code> (lesson 11.4)</td></tr>
         <tr><td>lodash</td><td><code>itertools</code>, <code>collections</code>, <code>functools</code></td></tr>
         <tr><td>date-fns, dayjs</td><td><code>datetime</code>, <code>zoneinfo</code></td></tr>
         <tr><td>bullmq</td><td><code>celery</code>, <code>rq</code>, <code>arq</code></td></tr>
@@ -7708,6 +7708,1667 @@ print(unresolved_annotations(greet))  # ['user']</code></pre></details>
   </ol>
 </template>
 
+<template class="lesson" data-n="djangoorm" data-section="14" data-title="Django models and the ORM" data-summary="Apps, models and relations, lazy querysets, lookups, Q and F, aggregates, and fixing N+1 with select_related and prefetch_related.">
+  <p class="lead">Django is a full framework with its own ORM. You describe tables as model classes, and <code>Model.objects</code> builds queries for you. It plays the role Prisma or TypeORM plays in a TypeScript app, but the schema is Python code and every query is a lazy object you can keep refining.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Prisma)</div><pre><code class="language-typescript">// schema.prisma
+model Author {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[]
+}
+model Book {
+  id       Int    @id @default(autoincrement())
+  title    String
+  pages    Int
+  author   Author @relation(fields: [authorId], references: [id])
+  authorId Int
+}
+
+// query
+const books = await prisma.book.findMany({
+  where: { pages: { gte: 200 }, author: { name: { contains: "ada", mode: "insensitive" } } },
+  include: { author: true },
+  orderBy: { title: "asc" },
+});</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python (Django)</div><pre><code class="language-python" data-static="excerpt"># library/models.py
+from django.db import models
+
+
+class Author(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+
+class Book(models.Model):
+    title = models.CharField(max_length=200)
+    pages = models.IntegerField()
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
+
+
+# query (no await: Django's ORM is synchronous by default)
+books = (
+    Book.objects.filter(pages__gte=200, author__name__icontains="ada")
+    .select_related("author")
+    .order_by("title")
+)</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li>A Django project is a set of <em>apps</em>: small packages such as <code>library</code> or <code>blog</code>, each with its own <code>models.py</code>, admin and migrations. An app is listed in <code>INSTALLED_APPS</code>, and its tables are named <code>&lt;app&gt;_&lt;model&gt;</code>, like <code>library_book</code>.</li>
+    <li>A model is a class that inherits from <code>models.Model</code>. Each field is a class attribute: <code>CharField</code>, <code>IntegerField</code>, <code>BooleanField</code>, <code>DateTimeField(auto_now_add=True)</code>, <code>UUIDField(default=uuid.uuid4)</code>. Django adds an <code>id</code> primary key for you.</li>
+    <li>Choices are a <code>models.TextChoices</code> enum, like a TypeScript string union with labels. The model gets <code>get_genre_display()</code> for the label.</li>
+    <li>A <code>ForeignKey</code> needs <code>on_delete</code> (<code>CASCADE</code>, <code>PROTECT</code>, <code>SET_NULL</code>…). Its <code>related_name</code> names the way back: <code>author.books.all()</code>. <code>ManyToManyField</code> creates the join table for you, and <code>OneToOneField</code> is a unique foreign key.</li>
+    <li><code>class Meta</code> holds table options: default <code>ordering</code>, <code>constraints</code>, <code>indexes</code> and <code>verbose_name</code>. <code>__str__</code> is how a row shows up in the admin and the shell.</li>
+    <li>Lookups use double underscores instead of nested objects: <code>pages__gte=200</code>, <code>published__year=2024</code>, <code>id__in=[1, 2]</code>, and across relations <code>author__name__icontains="ada"</code>. Several keyword arguments are joined with AND.</li>
+    <li><code>Q</code> objects add OR and NOT (<code>Q(a) | Q(b)</code>, <code>~Q(a)</code>). <code>F("field")</code> refers to a column in the database, for field-to-field comparisons and race-free updates like <code>update(stock=F("stock") - 1)</code>.</li>
+    <li>The ORM is synchronous by default. You don’t <code>await</code> a query; Django also has async variants such as <code>aget()</code> and <code>async for</code>.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>You want</th><th>Prisma</th><th>Django</th><th>Runs SQL?</th></tr></thead>
+      <tbody>
+        <tr><td>Build a query</td><td><code>prisma.book.findMany({ where })</code></td><td><code>Book.objects.filter(...)</code></td><td>No, it’s lazy</td></tr>
+        <tr><td>Refine it</td><td>a new call</td><td><code>.exclude(...)</code>, <code>.order_by("-pages")</code></td><td>No</td></tr>
+        <tr><td>One row</td><td><code>findUniqueOrThrow</code></td><td><code>.get(pk=1)</code></td><td>Yes</td></tr>
+        <tr><td>First row or nothing</td><td><code>findFirst</code></td><td><code>.first()</code></td><td>Yes</td></tr>
+        <tr><td>Insert</td><td><code>create</code></td><td><code>.create(...)</code>, <code>.get_or_create(...)</code></td><td>Yes</td></tr>
+        <tr><td>Bulk change</td><td><code>updateMany</code> / <code>deleteMany</code></td><td><code>.update(...)</code> / <code>.delete()</code></td><td>Yes</td></tr>
+        <tr><td>Count, exists</td><td><code>count</code></td><td><code>.count()</code>, <code>.exists()</code></td><td>Yes</td></tr>
+        <tr><td>Plain values</td><td><code>select</code></td><td><code>.values("title")</code>, <code>.values_list("title", flat=True)</code></td><td>No, still lazy</td></tr>
+        <tr><td>Per-row totals</td><td><code>_count</code> in <code>include</code></td><td><code>.annotate(n=Count("books"))</code></td><td>No</td></tr>
+        <tr><td>One total</td><td><code>aggregate</code></td><td><code>.aggregate(total=Sum("pages"))</code></td><td>Yes, returns a dict</td></tr>
+        <tr><td>Load a relation</td><td><code>include</code></td><td><code>.select_related("author")</code> (JOIN), <code>.prefetch_related("tags")</code> (second query)</td><td>No</td></tr>
+        <tr><td>Use the rows</td><td><code>await</code></td><td><code>for</code>, <code>list()</code>, <code>len()</code>, <code>bool()</code>, <code>[0]</code></td><td>Yes, once, then cached</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Most queryset methods return a new queryset and run nothing. SQL runs when you ask for rows or for a single answer.</figcaption>
+  </figure>
+  <p class="run">The whole thing in one script. A real project gets its settings from <code>settings.py</code> and its tables from <code>manage.py migrate</code>; here both are done by hand so the file runs on its own:</p>
+  <pre><code class="language-python" data-static="unsupported-library">import django
+from django.apps import AppConfig
+from django.conf import settings
+
+
+class Library(AppConfig):  # one app, defined right here
+    name, label, path = "__main__", "library", "."
+
+
+settings.configure(
+    INSTALLED_APPS=["__main__.Library"],
+    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
+    DEFAULT_AUTO_FIELD="django.db.models.BigAutoField",
+    USE_TZ=True,
+)
+django.setup()
+from django.db import connection, models
+from django.db.models import Count, F, Q, Sum
+
+
+class Author(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    def __str__(self) -&gt; str:
+        return self.name
+
+
+class Book(models.Model):
+    class Genre(models.TextChoices):
+        FICTION = "fiction", "Fiction"
+        SCIENCE = "science", "Science"
+
+    title = models.CharField(max_length=200)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
+    genre = models.CharField(max_length=20, choices=Genre.choices, default=Genre.FICTION)
+    pages = models.IntegerField()
+    copies = models.IntegerField(default=1)
+    copies_out = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["title"]
+
+    def __str__(self) -&gt; str:
+        return self.title
+
+
+with connection.schema_editor() as editor:  # stands in for `manage.py migrate`
+    editor.create_model(Author)
+    editor.create_model(Book)
+
+ada = Author.objects.create(name="Ada")
+grace = Author.objects.create(name="Grace")
+Book.objects.create(title="Notes", author=ada, pages=120, copies=2)
+Book.objects.create(title="Engines", author=ada, pages=400, genre="science", copies_out=1)
+Book.objects.create(title="Compilers", author=grace, pages=300, genre="science")
+
+long_books = Book.objects.filter(pages__gte=200)  # no SQL yet
+science = long_books.filter(genre=Book.Genre.SCIENCE).exclude(author__name="Grace")
+print(science.query)  # the SQL Django will run
+print(list(science))  # runs now: [&lt;Book: Engines&gt;]
+
+print(Book.objects.filter(author__name__icontains="gra").count())  # 1
+print(Book.objects.filter(Q(pages__lt=150) | Q(genre="science")).values_list("title", flat=True))
+print(Book.objects.filter(copies_out__lt=F("copies")).values_list("title", flat=True))
+Book.objects.filter(title="Notes").update(copies_out=F("copies_out") + 1)  # one UPDATE
+print(ada.books.count(), Author.objects.filter(books__title="Compilers").get())
+print(Author.objects.annotate(n=Count("books")).values_list("name", "n"))
+print(Book.objects.aggregate(total=Sum("pages")))</code></pre>
+  <aside class="trap"><strong>TS trap</strong><p>A queryset isn’t a promise you forgot to await, and it isn’t an array. <code>Book.objects.filter(...)</code> runs nothing until you iterate it, slice it with a step, or call <code>len()</code>, <code>bool()</code> or <code>list()</code> on it. Then each foreign key you touch inside a loop, like <code>book.author.name</code>, runs one more query per row: the N+1 problem. It works in development with ten rows and crawls in production with ten thousand.</p></aside>
+  <h2>N+1, select_related and prefetch_related</h2>
+  <p>A foreign key you haven’t loaded is fetched the first time you read it. Looping over 100 books and printing each author runs 1 query for the books and 100 for the authors.</p>
+  <p><code>select_related("author")</code> follows foreign keys and one-to-one fields with a SQL JOIN, so the authors arrive in the same query. <code>prefetch_related("tags")</code> handles the other direction and many-to-many: it runs one extra query for all the related rows and matches them up in Python. You can chain through relations (<code>select_related("book__author")</code>) and use both on one queryset.</p>
+  <p>To see what runs, print <code>queryset.query</code> for the SQL, or wrap code in <code>CaptureQueriesContext</code> and count. With <code>DEBUG = True</code>, <code>django.db.connection.queries</code> lists every query of the request. <code>Exists</code>, <code>Subquery</code> and <code>OuterRef</code> put a correlated subquery inside one statement instead of looping in Python.</p>
+  <pre><code class="language-python" data-static="unsupported-library">import django
+from django.apps import AppConfig
+from django.conf import settings
+
+
+class Library(AppConfig):  # one app, defined right here
+    name, label, path = "__main__", "library", "."
+
+
+settings.configure(
+    INSTALLED_APPS=["__main__.Library"],
+    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
+    DEFAULT_AUTO_FIELD="django.db.models.BigAutoField",
+    USE_TZ=True,
+)
+django.setup()
+from django.db import connection, models
+from django.db.models import Exists, OuterRef
+from django.test.utils import CaptureQueriesContext
+
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+
+class Tag(models.Model):
+    name = models.CharField(max_length=50)
+
+
+class Book(models.Model):
+    title = models.CharField(max_length=200)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
+    tags = models.ManyToManyField(Tag, related_name="books")
+
+
+with connection.schema_editor() as editor:
+    for model in (Author, Tag, Book):
+        editor.create_model(model)
+
+python = Tag.objects.create(name="python")
+for n in range(5):
+    author = Author.objects.create(name=f"Author {n}")
+    book = Book.objects.create(title=f"Book {n}", author=author)
+    book.tags.add(python)
+
+
+def count(label, read):  # how many SQL queries does read() run?
+    with CaptureQueriesContext(connection) as queries:
+        read()
+    print(f"{label}: {len(queries)}")
+
+
+count("lazy loop", lambda: [b.author.name for b in Book.objects.all()])
+count("select_related", lambda: [b.author.name for b in Book.objects.select_related("author")])
+count("prefetch_related", lambda: [
+    [t.name for t in b.tags.all()] for b in Book.objects.prefetch_related("tags")
+])
+
+tagged = Book.objects.filter(author=OuterRef("pk"), tags__name="python")
+print(Author.objects.filter(Exists(tagged)).count())</code></pre>
+  <p>Put the queries you repeat on a custom QuerySet. <code>as_manager()</code> makes its methods available on <code>Book.objects</code> and on every queryset built from it, so they chain like the built-in ones:</p>
+  <pre><code class="language-python" data-static="excerpt">from typing import Self
+
+from django.db import models
+from django.db.models import F
+
+
+class BookQuerySet(models.QuerySet):
+    def available(self) -&gt; Self:
+        return self.filter(copies_out__lt=F("copies"))
+
+    def by(self, name: str) -&gt; Self:
+        return self.filter(author__name=name)
+
+
+class Book(models.Model):
+    ...
+    objects = BookQuerySet.as_manager()
+
+
+Book.objects.available().by("Ada").order_by("-pages")  # chains like built-in methods</code></pre>
+  <p>Relations and <code>Meta</code> options on a bigger model:</p>
+  <pre><code class="language-python" data-static="excerpt">import uuid
+
+from django.db import models
+
+
+class Loan(models.Model):
+    code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    book = models.ForeignKey("Book", on_delete=models.PROTECT, related_name="loans")
+    member = models.ForeignKey("Member", on_delete=models.CASCADE, related_name="loans")
+    returned = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]  # newest first unless a query says otherwise
+        indexes = [models.Index(fields=["member", "returned"])]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["book"],
+                condition=models.Q(returned=False),
+                name="one_open_loan_per_book",
+            )
+        ]
+        verbose_name = "loan"
+        verbose_name_plural = "loans"
+
+
+class Profile(models.Model):
+    member = models.OneToOneField("Member", on_delete=models.CASCADE, related_name="profile")</code></pre>
+  <h2>Practice</h2>
+  <p>The tests run with an in-memory SQLite database, so you don’t need a Django project. Each exercise file keeps <code>app_label</code> in its <code>Meta</code> so Django knows which app the models belong to.</p>
+  <ol class="tasks">
+    <li class="task" data-task="djangoorm-1"><p class="task-text">Give <code>Author</code>, <code>Tag</code> and <code>Book</code> their fields: a <code>Genre</code> TextChoices, a UUID code, a foreign key with <code>related_name="books"</code>, a many-to-many to tags, <code>auto_now_add</code>, default ordering, a unique constraint on author and title, and <code>__str__</code>.</p>
+      <details><summary>Hint</summary><p>Nest <code>class Genre(models.TextChoices)</code> inside <code>Book</code> and pass <code>choices=Genre.choices</code>. Constraints go in <code>Meta.constraints</code> as <code>models.UniqueConstraint(fields=[...], name=...)</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">import uuid
+
+from django.db import models
+
+
+class Author(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    class Meta:
+        app_label = "djangoorm_1"
+        ordering = ("name",)
+
+    def __str__(self) -&gt; str:
+        return self.name
+
+
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        app_label = "djangoorm_1"
+        ordering = ("name",)
+
+    def __str__(self) -&gt; str:
+        return self.name
+
+
+class Book(models.Model):
+    class Genre(models.TextChoices):
+        FICTION = "fiction", "Fiction"
+        SCIENCE = "science", "Science"
+        HISTORY = "history", "History"
+
+    code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    title = models.CharField(max_length=200)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
+    tags = models.ManyToManyField(Tag, related_name="books", blank=True)
+    genre = models.CharField(
+        max_length=20, choices=Genre.choices, default=Genre.FICTION
+    )
+    pages = models.IntegerField()
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        app_label = "djangoorm_1"
+        ordering = ("title",)
+        constraints = (
+            models.UniqueConstraint(
+                fields=["author", "title"], name="unique_title_per_author"
+            ),
+        )
+
+    def __str__(self) -&gt; str:
+        return f"{self.title} by {self.author.name}"</code></pre></details>
+      <details><summary>Explanation</summary><p>Each field is a class attribute, and the field class picks the column type. <code>default=uuid.uuid4</code> passes the function, not a call, so every row gets a fresh UUID. <code>related_name="books"</code> on both the foreign key and the many-to-many gives <code>author.books</code> and <code>tag.books</code>; the names don’t clash because they live on different models. <code>on_delete=models.CASCADE</code> deletes an author’s books with the author. <code>Meta.ordering</code> applies to every query that doesn’t call <code>order_by</code>, and the <code>UniqueConstraint</code> becomes a database constraint, so a duplicate raises <code>IntegrityError</code>. <code>__str__</code> reads <code>self.author.name</code>, which costs a query if the author isn’t loaded yet.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangoorm-2"><p class="task-text">Write a custom <code>BookQuerySet.available()</code> and eight query functions using lookups, <code>Q</code>, <code>F</code>, <code>annotate</code>, <code>aggregate</code>, <code>select_related</code> and <code>prefetch_related</code>. The tests check the results and how many queries each one runs.</p>
+      <details><summary>Hint</summary><p><code>values_list("title", flat=True)</code> gives plain titles. <code>lend</code> is one <code>update()</code> on a filtered queryset, and <code>update()</code> returns how many rows it changed.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">class BookQuerySet(models.QuerySet["Book"]):
+    def available(self) -&gt; Self:
+        return self.filter(copies_out__lt=F("copies_total"))
+
+
+def titles_by_author_name(fragment: str) -&gt; list[str]:
+    return list(
+        Book.objects.filter(author__name__icontains=fragment).values_list(
+            "title", flat=True
+        )
+    )
+
+
+def long_or_recent(min_pages: int, since_year: int) -&gt; list[str]:
+    query = Q(pages__gte=min_pages) | Q(year__gte=since_year)
+    return list(Book.objects.filter(query).values_list("title", flat=True))
+
+
+def available_titles() -&gt; list[str]:
+    return list(Book.objects.available().values_list("title", flat=True))
+
+
+def lend(book_id: int) -&gt; bool:
+    updated = (
+        Book.objects.available()
+        .filter(pk=book_id)
+        .update(copies_out=F("copies_out") + 1)
+    )
+    return updated == 1
+
+
+def book_counts() -&gt; dict[str, int]:
+    authors = Author.objects.annotate(book_count=Count("books"))
+    return {author.name: author.book_count for author in authors}
+
+
+def total_pages() -&gt; int:
+    return Book.objects.aggregate(total=Sum("pages"))["total"] or 0
+
+
+def titles_with_authors() -&gt; list[str]:
+    books = Book.objects.select_related("author")
+    return [f"{book.title} ({book.author.name})" for book in books]
+
+
+def tags_by_title() -&gt; dict[str, list[str]]:
+    books = Book.objects.prefetch_related("tags")
+    return {book.title: [tag.name for tag in book.tags.all()] for book in books}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>available()</code> compares two columns, so it needs <code>F("copies_total")</code>; a plain number would be fixed in Python. <code>lend</code> filters to available books and updates in one statement, so two people can’t take the last copy at the same time: the database checks and increments together. <code>Count("books")</code> follows the reverse relation with a LEFT JOIN and GROUP BY, so authors with no books get 0. <code>aggregate</code> returns <code>{"total": None}</code> on an empty table, hence <code>or 0</code>. Without <code>select_related</code>, <code>titles_with_authors</code> would run one query per book, and without <code>prefetch_related</code>, <code>tags_by_title</code> would do the same for tags.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangoorm-3" data-manual><p class="task-text">A page of open loans runs 101 queries for 50 loans. Say which line runs the first query and why, find the other 100, fix it to one query, and say what you’d add to also print each book’s tags.</p>
+      <details><summary>Hint</summary><p>Querysets are lazy, and a foreign key you haven’t loaded is fetched the first time you touch it.</p></details>
+      <details><summary>Solution</summary><p><code>len(loans)</code> runs the first query; <code>filter()</code> only builds the queryset. Each <code>loan.book</code> then runs a query (50), and each <code>book.author</code> another (50). Join both with <code>select_related</code>, and add <code>.prefetch_related("book__tags")</code> for tags, which makes 2 queries in total:</p><pre><code class="language-python" data-static="excerpt">loans = Loan.objects.filter(returned=False).select_related("book__author")
+print("Open loans:", len(loans))  # 1 query, with JOINs to book and author
+for loan in loans:  # uses the rows len() already loaded
+    print(loan.book.title, "by", loan.book.author.name)</code></pre></details>
+      <details><summary>Explanation</summary><p><code>len()</code> evaluates the queryset and caches the rows, so the loop that follows doesn’t query again; calling <code>.count()</code> and then looping would run two queries. <code>select_related</code> can follow foreign keys through <code>__</code>, so one JOIN brings in books and authors. Many-to-many rows can’t fit in one row per loan, which is why tags need <code>prefetch_related</code> and its second query. Check the count with <code>CaptureQueriesContext</code> in a test or <code>connection.queries</code> with <code>DEBUG = True</code>.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.djangoproject.com/">django</a>: web framework with its own ORM</li>
+    <li><a href="https://pytest-django.readthedocs.io/">pytest-django</a>: pytest fixtures for Django, used by the exercise tests</li>
+  </ul>
+</template>
+
+<template class="lesson" data-n="djangoproject" data-section="14" data-title="Django projects: settings, migrations and the admin" data-summary="Project and app layout, settings, URLs and views, migrations and data migrations, the admin, management commands, signals and transactions.">
+  <p class="lead">A Django project is a folder of settings plus a set of apps. One command creates it, <code>manage.py</code> runs everything else (the dev server, migrations, the shell, your own commands), and the admin gives you a back office for your models for free. In Express you assemble all of this yourself; Django ships it with conventions.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Express)</div><pre><code class="language-typescript">// app.ts
+import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/books/:id", async (req, res) =&gt; {
+  const book = await prisma.book.findUnique({ where: { id: Number(req.params.id) } });
+  if (!book) return res.status(404).json({ error: "not found" });
+  res.json({ title: book.title });
+});
+
+app.listen(Number(process.env.PORT ?? 3000));</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python (Django)</div><pre><code class="language-python" data-static="excerpt"># library/views.py
+from django.http import HttpRequest, JsonResponse
+from django.shortcuts import get_object_or_404
+
+from library.models import Book
+
+
+def book_detail(request: HttpRequest, pk: int) -&gt; JsonResponse:
+    book = get_object_or_404(Book, pk=pk)  # raises Http404
+    return JsonResponse({"title": book.title})
+
+
+# library/urls.py
+from django.urls import path
+
+from library import views
+
+urlpatterns = [path("books/&lt;int:pk&gt;/", views.book_detail, name="book-detail")]</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li><code>django-admin startproject mysite .</code> creates <code>manage.py</code> and a <code>mysite/</code> package with <code>settings.py</code>, <code>urls.py</code>, <code>wsgi.py</code> and <code>asgi.py</code>. That package is the <em>project</em>: configuration only.</li>
+    <li><code>uv run manage.py startapp library</code> creates an <em>app</em>: <code>models.py</code>, <code>views.py</code>, <code>admin.py</code>, <code>apps.py</code>, <code>tests.py</code> and <code>migrations/</code>. An app is a feature package, like a module folder in a NestJS app. It only exists for Django once it’s in <code>INSTALLED_APPS</code>.</li>
+    <li><code>apps.py</code> holds an <code>AppConfig</code> subclass with the app’s <code>name</code>. Its <code>ready()</code> method runs once at startup, which is where signal receivers get imported.</li>
+    <li><code>settings.py</code> is a plain Python module of UPPERCASE constants. Code reads them with <code>from django.conf import settings</code>, never by importing <code>mysite.settings</code>, so tests can override them.</li>
+    <li>Routing is a list: <code>urlpatterns</code> in <code>urls.py</code> maps paths to views, and <code>include("library.urls")</code> mounts an app’s list under a prefix, like <code>app.use("/library", router)</code>. A view takes an <code>HttpRequest</code> and returns an <code>HttpResponse</code>; there’s no <code>res</code> to mutate.</li>
+    <li>Migrations are files in each app’s <code>migrations/</code> folder that Django writes for you by comparing your models to the previous migrations. They’re committed, reviewed and run on deploy, like Prisma Migrate.</li>
+    <li><code>django.contrib.admin</code> builds list, search, filter and edit pages from your models. Register a model in <code>admin.py</code> and it shows up at <code>/admin/</code>.</li>
+  </ul>
+  <h2>See it</h2>
+  <pre><code class="language-bash">uv add django
+uv run django-admin startproject mysite .
+uv run manage.py startapp library
+uv run manage.py migrate              # create the built-in tables (auth, admin, sessions)
+uv run manage.py createsuperuser
+uv run manage.py runserver            # http://127.0.0.1:8000/admin/</code></pre>
+  <pre><code class="language-text">.
+├── manage.py
+├── mysite/             # the project: settings and root URLs
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+└── library/            # an app
+    ├── admin.py
+    ├── apps.py
+    ├── migrations/
+    │   └── __init__.py
+    ├── models.py
+    ├── tests.py
+    └── views.py</code></pre>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>You want</th><th>Node / Express</th><th>Django</th></tr></thead>
+      <tbody>
+        <tr><td>Start the dev server</td><td><code>npm run dev</code></td><td><code>manage.py runserver</code></td></tr>
+        <tr><td>Config</td><td><code>.env</code> + a config module</td><td><code>settings.py</code> (reading env vars)</td></tr>
+        <tr><td>Routes</td><td><code>app.get("/books/:id", ...)</code></td><td><code>path("books/&lt;int:pk&gt;/", view)</code></td></tr>
+        <tr><td>Middleware</td><td><code>app.use(fn)</code></td><td><code>MIDDLEWARE</code> list in settings</td></tr>
+        <tr><td>Create a migration</td><td><code>prisma migrate dev</code></td><td><code>manage.py makemigrations</code></td></tr>
+        <tr><td>Apply migrations</td><td><code>prisma migrate deploy</code></td><td><code>manage.py migrate</code></td></tr>
+        <tr><td>A one-off script</td><td><code>scripts/cleanup.ts</code></td><td>a management command</td></tr>
+        <tr><td>Admin UI</td><td>build it, or a SaaS tool</td><td><code>django.contrib.admin</code></td></tr>
+      </tbody>
+    </table>
+  </div></figure>
+  <h2>Settings</h2>
+  <p>The generated <code>settings.py</code> has a hard-coded <code>SECRET_KEY</code> and <code>DEBUG = True</code>. Before anything leaves your machine, read secrets and per-environment values from environment variables, the way you’d use <code>process.env</code>:</p>
+  <pre><code class="language-python" data-static="excerpt"># mysite/settings.py
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]  # crash at startup if missing
+DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"  # never True in production
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost").split(",")
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "library",  # or "library.apps.LibraryConfig"
+]
+
+MIDDLEWARE = [  # runs top to bottom on the request, bottom to top on the response
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+]
+
+ROOT_URLCONF = "mysite.urls"
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ.get("DB_NAME", "library"),
+        "USER": os.environ.get("DB_USER", "library"),
+        "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+        "HOST": os.environ.get("DB_HOST", "localhost"),
+        "PORT": os.environ.get("DB_PORT", "5432"),
+        "CONN_MAX_AGE": 60,  # reuse connections between requests
+    }
+}
+
+TIME_ZONE = "UTC"
+USE_TZ = True  # store aware datetimes in UTC</code></pre>
+  <p><code>manage.py</code> picks the settings module from <code>DJANGO_SETTINGS_MODULE</code>. A common way to split settings per environment is a package: <code>mysite/settings/base.py</code> with everything shared, and <code>dev.py</code> / <code>prod.py</code> that start with <code>from .base import *</code> and change a few values. Then run with <code>DJANGO_SETTINGS_MODULE=mysite.settings.prod</code>. Libraries such as django-environ add typed parsing of env vars, but <code>os.environ</code> is enough to start.</p>
+  <pre><code class="language-python" data-static="excerpt">from django.conf import settings
+
+
+def page_size() -&gt; int:
+    # Your own settings work too: add PAGE_SIZE = 20 to settings.py.
+    return getattr(settings, "PAGE_SIZE", 20)</code></pre>
+  <h2>URLs and views</h2>
+  <p>A request goes through the middleware, then Django walks <code>ROOT_URLCONF</code> top to bottom, calls the first view whose pattern matches with the captured values as keyword arguments, and sends back the response the view returns. A view is a function, or a class with one method per HTTP verb:</p>
+  <pre><code class="language-python" data-static="excerpt"># mysite/urls.py
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("library/", include("library.urls")),
+]
+
+
+# library/views.py
+from django.http import HttpRequest, JsonResponse
+from django.views import View
+
+from library.models import Book
+
+
+class BookList(View):
+    def get(self, request: HttpRequest) -&gt; JsonResponse:
+        titles = list(Book.objects.values_list("title", flat=True))
+        return JsonResponse({"titles": titles})
+
+
+# library/urls.py
+from django.urls import path
+
+from library import views
+
+app_name = "library"
+urlpatterns = [
+    path("books/", views.BookList.as_view(), name="book-list"),
+    path("books/&lt;int:pk&gt;/", views.book_detail, name="book-detail"),
+]</code></pre>
+  <p><code>reverse("library:book-detail", args=[3])</code> builds <code>/library/books/3/</code> from the name, so URLs are never hard-coded. Django also ships generic class-based views (<code>ListView</code>, <code>DetailView</code>) and templates for HTML pages; for JSON APIs most projects use Django REST framework, covered in the next lesson.</p>
+  <h2>Migrations</h2>
+  <p>Change a model, then let Django write the migration and apply it:</p>
+  <pre><code class="language-bash">uv run manage.py makemigrations library     # writes library/migrations/0002_book_isbn.py
+uv run manage.py sqlmigrate library 0002    # print the SQL it will run
+uv run manage.py migrate                    # apply everything not yet applied
+uv run manage.py showmigrations library     # [X] applied, [ ] pending
+uv run manage.py migrate library 0001       # roll back to 0001</code></pre>
+  <p>A migration file is ordinary Python: a list of <code>dependencies</code> (the migrations that must run first) and a list of <code>operations</code>. Django records which ones ran in the <code>django_migrations</code> table.</p>
+  <pre><code class="language-python" data-static="excerpt"># library/migrations/0002_book_isbn.py (generated)
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+    dependencies = [("library", "0001_initial")]
+
+    operations = [
+        migrations.AddField(
+            model_name="book",
+            name="isbn",
+            field=models.CharField(blank=True, default="", max_length=13),
+        ),
+    ]</code></pre>
+  <p>Schema changes are generated; changes to the <em>data</em> are yours to write. Create an empty migration with <code>makemigrations library --empty -n fill_isbn</code> and add a <code>RunPython</code> operation with a forwards function and, so it can be rolled back, a backwards one. Both receive <code>apps</code>, a registry of <em>historical</em> models frozen at that point in the migration history, and the schema editor:</p>
+  <pre><code class="language-python" data-static="excerpt"># library/migrations/0003_fill_isbn.py
+from django.db import migrations
+
+
+def forwards(apps, schema_editor):
+    Book = apps.get_model("library", "Book")  # not: from library.models import Book
+    for book in Book.objects.filter(isbn=""):
+        book.isbn = f"TMP{book.pk:010d}"
+        book.save(update_fields=["isbn"])
+
+
+def backwards(apps, schema_editor):
+    apps.get_model("library", "Book").objects.filter(isbn__startswith="TMP").update(isbn="")
+
+
+class Migration(migrations.Migration):
+    dependencies = [("library", "0002_book_isbn")]
+
+    operations = [migrations.RunPython(forwards, backwards)]</code></pre>
+  <p>Importing the real model would use today’s fields. It works now and breaks months later, when someone runs all the migrations on a fresh database and the class asks for columns that 0003 hasn’t created yet. Historical models also have no custom methods or managers, so don’t rely on them in a migration. When an app collects hundreds of migrations, <code>manage.py squashmigrations library 0001 0040</code> merges them into one file.</p>
+  <h2>The admin</h2>
+  <pre><code class="language-python" data-static="excerpt"># library/admin.py
+from django.contrib import admin
+
+from library.models import Book
+
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = ["title", "author", "genre", "is_published", "created_at"]
+    list_filter = ["genre", "is_published"]
+    search_fields = ["title", "author__name"]  # lookups across relations work
+    readonly_fields = ["created_at"]
+    list_select_related = ["author"]  # avoid N+1 on the list page
+    ordering = ["title"]</code></pre>
+  <p>Staff users (<code>is_staff=True</code>) log in at <code>/admin/</code> and see the models their permissions allow. The admin is meant for trusted internal users, not as your product’s UI.</p>
+  <h2>Management commands</h2>
+  <p>A file at <code>library/management/commands/&lt;name&gt;.py</code> (with <code>__init__.py</code> in both folders) that defines a class called <code>Command</code> becomes <code>manage.py &lt;name&gt;</code>, with settings and the database ready. Arguments use argparse:</p>
+  <pre><code class="language-python" data-static="excerpt"># library/management/commands/close_overdue.py
+from argparse import ArgumentParser
+from typing import Any
+
+from django.core.management.base import BaseCommand, CommandError
+
+from library.models import Loan
+
+
+class Command(BaseCommand):
+    help = "Mark loans overdue after a number of days."
+
+    def add_arguments(self, parser: ArgumentParser) -&gt; None:
+        parser.add_argument("--days", type=int, default=14)
+        parser.add_argument("--dry-run", action="store_true")  # options["dry_run"]
+
+    def handle(self, *args: Any, **options: Any) -&gt; None:
+        if options["days"] &lt; 1:
+            raise CommandError("--days must be at least 1")  # exit code 1, clean message
+        count = Loan.objects.overdue(options["days"]).count()
+        self.stdout.write(self.style.SUCCESS(f"{count} overdue loan(s)"))</code></pre>
+  <pre><code class="language-bash">uv run manage.py close_overdue --days 30 --dry-run
+uv run manage.py help close_overdue</code></pre>
+  <p>Use <code>self.stdout.write</code> instead of <code>print</code>: <code>call_command("close_overdue", days=30, stdout=buffer)</code> runs the command from code or a test and captures its output. They’re what you run from cron or a scheduled job.</p>
+  <h2>Signals</h2>
+  <p>Signals let code react to events from elsewhere: <code>post_save</code> fires after every <code>save()</code> of a model, with <code>created=True</code> on the insert.</p>
+  <pre><code class="language-python" data-static="excerpt"># library/signals.py
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+from library.models import Member, Profile
+
+
+@receiver(post_save, sender=Member)
+def create_profile(sender, instance: Member, created: bool, **kwargs) -&gt; None:
+    if created:
+        Profile.objects.create(member=instance)
+
+
+# library/apps.py
+from django.apps import AppConfig
+
+
+class LibraryConfig(AppConfig):
+    name = "library"
+
+    def ready(self) -&gt; None:
+        from library import signals  # noqa: F401  (importing connects the receivers)</code></pre>
+  <p>Receivers run synchronously, inside the caller’s <code>save()</code> and its transaction, and nothing at the call site says they exist. <code>Member.objects.create()</code> quietly running three receivers is hard to follow and easy to break; <code>bulk_create</code> and <code>update()</code> don’t send <code>post_save</code> at all. Use signals to react to models you don’t own (contrib apps, third-party packages). For your own code, an explicit call such as <code>create_member(...)</code> that creates the profile is easier to read and test.</p>
+  <h2>Transactions</h2>
+  <p>By default each query commits on its own (autocommit). <code>transaction.atomic</code>, as a decorator or a context manager, groups queries so they all commit or all roll back; an exception leaving the block rolls it back. Nested <code>atomic</code> blocks become savepoints.</p>
+  <pre><code class="language-python" data-static="excerpt">from django.db import transaction
+from django.db.models import F
+
+from shop.models import Order, Product
+from shop.tasks import send_confirmation
+
+
+@transaction.atomic
+def place_order(product_id: int, quantity: int, email: str) -&gt; Order:
+    product = Product.objects.select_for_update().get(pk=product_id)  # lock the row
+    if product.stock &lt; quantity:
+        raise ValueError("out of stock")  # rolls back everything
+    Product.objects.filter(pk=product_id).update(stock=F("stock") - quantity)
+    order = Order.objects.create(product=product, quantity=quantity, email=email)
+    transaction.on_commit(lambda: send_confirmation(order.pk))  # only if we commit
+    return order</code></pre>
+  <ul class="points">
+    <li><code>select_for_update()</code> runs <code>SELECT ... FOR UPDATE</code>: other transactions that try to lock the same row wait until this one ends, so two checkouts can’t both see the last item in stock. It must be inside <code>atomic</code>. (SQLite ignores it and locks the whole database on write.)</li>
+    <li><code>F("stock") - quantity</code> makes the database do the arithmetic, so the update can’t overwrite a change made since you read the row. Read-modify-write in Python (<code>product.stock -= 1; product.save()</code>) loses updates under load.</li>
+    <li><code>transaction.on_commit(fn)</code> runs <code>fn</code> after the outermost transaction commits, and drops it on rollback. Use it for anything outside the database: emails, queued tasks, webhooks, cache purges.</li>
+  </ul>
+  <aside class="trap"><strong>TS trap</strong><p>In Node you’d <code>await sendEmail()</code> right after the insert. Inside <code>transaction.atomic</code>, that email goes out immediately, and if a later line raises, the transaction rolls back: the customer has a confirmation for an order that doesn’t exist. A queued task can be worse, because the worker may look up the row before the commit and not find it. Anything that leaves the database goes in <code>transaction.on_commit</code>. The same applies to signal receivers: they run inside your <code>save()</code> and its transaction, so a <code>post_save</code> receiver that sends email has the same bug.</p></aside>
+  <h2>Practice</h2>
+  <p>The tests use an in-memory SQLite database and no project folder: the command class and the migration functions live in the exercise module, and the tests call them directly. pytest-django’s <code>django_capture_on_commit_callbacks</code> fixture collects <code>on_commit</code> callbacks, because every test runs inside a transaction that never commits.</p>
+  <ol class="tasks">
+    <li class="task" data-task="djangoproject-1"><p class="task-text">Write a <code>Command</code> that deactivates members not seen for <code>--days</code> days (default 90), with <code>--dry-run</code> and a <code>CommandError</code> for bad input. Then write the <code>forwards</code> and <code>backwards</code> functions of a data migration that fill and clear <code>display_name</code> through <code>apps.get_model</code>.</p>
+      <details><summary>Hint</summary><p><code>parser.add_argument("--dry-run", action="store_true")</code> arrives as <code>options["dry_run"]</code>. <code>queryset.update(...)</code> returns the number of rows it changed. The tests pass <code>django.apps.apps</code> as <code>apps</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">from argparse import ArgumentParser
+from datetime import timedelta
+from typing import Any
+
+from django.core.management.base import BaseCommand, CommandError
+from django.db import models
+from django.utils import timezone
+
+
+class Member(models.Model):
+    name = models.CharField(max_length=100)
+    display_name = models.CharField(max_length=100, blank=True, default="")
+    is_active = models.BooleanField(default=True)
+    last_seen = models.DateTimeField()
+
+    class Meta:
+        app_label = "djangoproject_1"
+
+
+class Command(BaseCommand):
+    help = "Deactivate members who haven't been seen for a number of days."
+
+    def add_arguments(self, parser: ArgumentParser) -&gt; None:
+        parser.add_argument("--days", type=int, default=90)
+        parser.add_argument("--dry-run", action="store_true")
+
+    def handle(self, *args: Any, **options: Any) -&gt; None:
+        days: int = options["days"]
+        if days &lt; 1:
+            raise CommandError("--days must be at least 1")
+        cutoff = timezone.now() - timedelta(days=days)
+        stale = Member.objects.filter(is_active=True, last_seen__lt=cutoff)
+        if options["dry_run"]:
+            self.stdout.write(f"Would deactivate {stale.count()} member(s)")
+            return
+        count = stale.update(is_active=False)
+        self.stdout.write(self.style.SUCCESS(f"Deactivated {count} member(s)"))
+
+
+def forwards(apps: Any, schema_editor: Any) -&gt; None:
+    member_model = apps.get_model("djangoproject_1", "Member")
+    for member in member_model.objects.filter(display_name=""):
+        member.display_name = member.name.title()
+        member.save(update_fields=["display_name"])
+
+
+def backwards(apps: Any, schema_editor: Any) -&gt; None:
+    member_model = apps.get_model("djangoproject_1", "Member")
+    member_model.objects.update(display_name="")</code></pre></details>
+      <details><summary>Explanation</summary><p>argparse turns <code>--dry-run</code> into the key <code>dry_run</code>. The stale members are one queryset, so <code>count()</code> and <code>update()</code> each run a single query, and <code>update()</code> returns how many rows changed. <code>CommandError</code> is the exception Django prints as a clean error with exit code 1 instead of a traceback. Writing to <code>self.stdout</code> lets <code>call_command(..., stdout=buffer)</code> capture the output. <code>forwards</code> gets the model from the <code>apps</code> argument, so in a real migration it sees the historical fields; <code>save(update_fields=[...])</code> writes only that column.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangoproject-2"><p class="task-text">Write <code>transfer()</code> between two accounts: atomic, with <code>select_for_update</code>, <code>F()</code> updates, a notification sent with <code>transaction.on_commit</code>, and a full rollback when a check fails partway. Add a <code>post_save</code> receiver that logs created transfers.</p>
+      <details><summary>Hint</summary><p>Decorate <code>transfer</code> with <code>@transaction.atomic</code> so an exception anywhere undoes the debit. Build the message first, then <code>transaction.on_commit(lambda: notify(message))</code>. The receiver gets <code>created</code> as a keyword argument.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">from collections.abc import Callable
+from typing import Any
+
+from django.db import models, transaction
+from django.db.models import F
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+audit_log: list[str] = []
+
+
+class InsufficientFunds(Exception):
+    pass
+
+
+class Account(models.Model):
+    owner = models.CharField(max_length=100)
+    balance = models.IntegerField(default=0)
+
+    class Meta:
+        app_label = "djangoproject_2"
+
+
+class Transfer(models.Model):
+    source = models.ForeignKey(Account, on_delete=models.PROTECT, related_name="sent")
+    target = models.ForeignKey(
+        Account, on_delete=models.PROTECT, related_name="received"
+    )
+    amount = models.IntegerField()
+
+    class Meta:
+        app_label = "djangoproject_2"
+
+
+@receiver(post_save, sender=Transfer)
+def record_transfer(
+    sender: type[Transfer], instance: Transfer, created: bool, **kwargs: Any
+) -&gt; None:
+    if created:
+        audit_log.append(f"transfer {instance.pk}: {instance.amount}")
+
+
+@transaction.atomic
+def transfer(
+    source_id: int, target_id: int, amount: int, notify: Callable[[str], None]
+) -&gt; Transfer:
+    if amount &lt;= 0:
+        raise ValueError("amount must be positive")
+    source = Account.objects.select_for_update().get(pk=source_id)
+    if source.balance &lt; amount:
+        raise InsufficientFunds(f"{source.owner} has {source.balance}")
+    Account.objects.filter(pk=source_id).update(balance=F("balance") - amount)
+    target = Account.objects.select_for_update().get(pk=target_id)
+    Account.objects.filter(pk=target_id).update(balance=F("balance") + amount)
+    record = Transfer.objects.create(source=source, target=target, amount=amount)
+    message = f"{source.owner} sent {amount} to {target.owner}"
+    transaction.on_commit(lambda: notify(message))
+    return record</code></pre></details>
+      <details><summary>Explanation</summary><p>The source is debited before the target is looked up, so a missing target raises after a write. Because the whole function is atomic, the exception rolls the debit back, and the <code>on_commit</code> callback is never registered, let alone run. <code>select_for_update</code> locks the source row so two transfers can’t both pass the balance check; the <code>F()</code> updates do the arithmetic in SQL. The receiver checks <code>created</code> because <code>post_save</code> also fires on every later <code>save()</code>. It runs inside <code>Transfer.objects.create</code>, in the same transaction, which is why it only appends to a list and doesn’t send anything.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangoproject-3" data-manual><p class="task-text">Write a data migration that fills a new <code>slug</code> field on blog posts, explain why it must use <code>apps.get_model</code>, why <code>RunPython</code> takes a backwards function, and list the steps to rename a field without losing data.</p>
+      <details><summary>Hint</summary><p>A migration runs against the schema as it was at that point in history, not as it is today.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">def forwards(apps, schema_editor):
+    Post = apps.get_model("blog", "Post")
+    for post in Post.objects.filter(slug=""):
+        post.slug = slugify(post.title)
+        post.save(update_fields=["slug"])
+
+
+def backwards(apps, schema_editor):
+    apps.get_model("blog", "Post").objects.update(slug="")
+
+
+class Migration(migrations.Migration):
+    dependencies = [("blog", "0004_post_slug")]
+    operations = [migrations.RunPython(forwards, backwards)]</code></pre><p>Create it with <code>makemigrations blog --empty -n fill_post_slugs</code>. To rename <code>body</code> to <code>content</code>: rename it in <code>models.py</code>, run <code>makemigrations</code> and answer yes to “Did you rename post.body to post.content?”, check it with <code>sqlmigrate</code>, then <code>migrate</code>.</p></details>
+      <details><summary>Explanation</summary><p>The imported <code>Post</code> class has today’s fields; on a fresh database, migration 0005 runs before later columns exist, and the query fails. <code>apps.get_model</code> returns the model built from migrations 0001 to 0004 only. Without a backwards function, <code>migrate blog 0004</code> raises <code>IrreversibleError</code>; pass <code>RunPython.noop</code> when there’s nothing to undo. Answering no to the rename question writes <code>RemoveField</code> and <code>AddField</code>, which drops the column and its data. If old and new code run side by side during a deploy, rename in steps: add the new column, copy the data, switch the code, drop the old column later.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.djangoproject.com/">django</a>: web framework with settings, migrations, the admin and management commands</li>
+    <li><a href="https://pytest-django.readthedocs.io/">pytest-django</a>: pytest fixtures for Django, used by the exercise tests</li>
+  </ul>
+</template>
+
+<template class="lesson" data-n="drf" data-section="14" data-title="Django REST Framework" data-summary="Serializers that validate and render, APIView and ModelViewSet with a router, permissions, pagination, filtering, and how errors become 400, 403 and 404 JSON.">
+  <p class="lead">Plain Django renders HTML pages. Django REST Framework (DRF) adds what a JSON API needs on top of the same models: serializers that validate input and render output, class-based views and viewsets, a router that writes the URLs, and permissions, authentication, pagination and error responses. In TypeScript terms it is NestJS controllers plus class-validator in one package, wired to the ORM.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Express + zod)</div><pre><code class="language-typescript">const BookIn = z.object({
+  title: z.string().trim().min(1),
+  pages: z.number().int().positive(),
+});
+
+router.post("/books", requireAuth, async (req, res) =&gt; {
+  const parsed = BookIn.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json(parsed.error.flatten().fieldErrors);
+  }
+  const book = await prisma.book.create({ data: parsed.data });
+  res.status(201).json(book);
+});</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python (DRF)</div><pre><code class="language-python" data-static="excerpt">from rest_framework import serializers, status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+
+class BookSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Book
+        fields = ("id", "title", "pages")
+        read_only_fields = ("id",)
+
+
+class BookList(APIView):
+    permission_classes = (IsAuthenticated,)
+
+    def post(self, request):
+        serializer = BookSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)  # 400 with field errors
+        book = serializer.save()  # calls create()
+        return Response(BookSerializer(book).data, status=status.HTTP_201_CREATED)</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li>A <em>serializer</em> does the work of a zod schema and a DTO mapper at once. Given <code>data=</code>, it validates incoming JSON; given an instance, <code>.data</code> turns a model into a dict ready for JSON. FastAPI splits this into Pydantic input and output models (lesson 10.1); DRF uses one class with read-only and write-only fields.</li>
+    <li><code>serializers.Serializer</code> lists every field by hand, like a Pydantic model. <code>ModelSerializer</code> reads the fields from the model: <code>Meta.model</code>, <code>Meta.fields</code> and <code>Meta.read_only_fields</code>, plus validators from the model such as <code>unique=True</code>, <code>max_length</code> and choices.</li>
+    <li>Validation runs in layers: field types and options, then <code>validate_&lt;field&gt;(value)</code> for one field, then <code>validate(attrs)</code> for rules across fields. Each returns the cleaned value or raises <code>serializers.ValidationError</code>.</li>
+    <li><code>is_valid()</code> returns a bool and fills <code>.errors</code>; <code>is_valid(raise_exception=True)</code> raises instead, and DRF turns that into a 400 response. Only after it can you read <code>.validated_data</code> or call <code>save()</code>, which calls <code>create(validated_data)</code> or, if you passed an instance, <code>update(instance, validated_data)</code>.</li>
+    <li>Views come in three levels: <code>APIView</code> with a method per HTTP verb, generic views like <code>ListCreateAPIView</code> that do the usual thing with a queryset and serializer, and <code>ModelViewSet</code>, which gives list, create, retrieve, update and destroy in one class for a router to mount.</li>
+    <li>A view gets a DRF <code>Request</code>: <code>request.data</code> is the parsed body (JSON or form), <code>request.query_params</code> the query string and <code>request.user</code> the authenticated user. It returns a <code>Response(data, status=...)</code>, and DRF picks JSON (or the browsable HTML page) from the <code>Accept</code> header.</li>
+    <li>Permissions are classes in <code>permission_classes</code>, checked before the handler runs, like NestJS guards. Authentication classes (session, token, JWT via a third-party package) run first and set <code>request.user</code>.</li>
+    <li>Exceptions are the error path. Raise <code>ValidationError</code>, <code>NotFound</code>, <code>PermissionDenied</code> or <code>NotAuthenticated</code> anywhere in a view or serializer, and DRF’s exception handler sends JSON with the matching status.</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>You want</th><th>Express / NestJS</th><th>FastAPI</th><th>DRF</th></tr></thead>
+      <tbody>
+        <tr><td>Validate a body</td><td>zod / class-validator DTO</td><td>Pydantic model parameter</td><td><code>Serializer(data=request.data).is_valid(raise_exception=True)</code></td></tr>
+        <tr><td>Shape the response</td><td>a mapper or <code>@Exclude()</code></td><td><code>response_model=</code></td><td><code>serializer.data</code></td></tr>
+        <tr><td>One-field rule</td><td><code>.refine()</code> on a field</td><td><code>@field_validator</code></td><td><code>validate_&lt;field&gt;</code></td></tr>
+        <tr><td>Cross-field rule</td><td><code>.superRefine()</code></td><td><code>@model_validator</code></td><td><code>validate(attrs)</code></td></tr>
+        <tr><td>Computed output field</td><td>a getter</td><td><code>@computed_field</code></td><td><code>SerializerMethodField</code> + <code>get_&lt;name&gt;</code></td></tr>
+        <tr><td>CRUD routes</td><td>a controller with five methods</td><td>five path functions</td><td><code>ModelViewSet</code> + <code>DefaultRouter</code></td></tr>
+        <tr><td>Extra route on an item</td><td><code>@Post(":id/publish")</code></td><td><code>@app.post("/posts/{id}/publish")</code></td><td><code>@action(detail=True, methods=["post"])</code></td></tr>
+        <tr><td>Auth guard</td><td>middleware / <code>@UseGuards</code></td><td><code>Depends(current_user)</code></td><td><code>permission_classes</code></td></tr>
+        <tr><td>Query string</td><td><code>req.query</code></td><td>function parameters</td><td><code>request.query_params.get("q")</code></td></tr>
+        <tr><td>Error response</td><td><code>res.status(404).json(...)</code></td><td><code>raise HTTPException(404)</code></td><td><code>raise NotFound()</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>DRF puts the same pieces in classes with fixed hook names, so most endpoints are a few attributes and one or two overridden methods.</figcaption>
+  </figure>
+  <h2>Serializers</h2>
+  <p>A plain <code>Serializer</code> declares each field, and you write <code>create</code> and <code>update</code> yourself. It works for payloads that aren’t a model, like a login form or a search request:</p>
+  <pre><code class="language-python" data-static="excerpt">from rest_framework import serializers
+
+
+class LoanRequest(serializers.Serializer):
+    book_id = serializers.IntegerField(min_value=1)
+    days = serializers.IntegerField(min_value=1, max_value=30, default=14)
+    note = serializers.CharField(required=False, allow_blank=True, max_length=200)
+
+
+payload = LoanRequest(data={"book_id": "3"})
+payload.is_valid()           # True: "3" is coerced to 3
+payload.validated_data       # {"book_id": 3, "days": 14}
+LoanRequest(data={}).is_valid()  # False; .errors == {"book_id": ["This field is required."]}</code></pre>
+  <p>A <code>ModelSerializer</code> builds the fields from the model and writes <code>create</code> and <code>update</code> for you. Add the validation hooks, computed fields and nested serializers on top:</p>
+  <pre><code class="language-python" data-static="excerpt">from rest_framework import serializers
+
+
+class AuthorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Author
+        fields = ("id", "name")
+
+
+class BookSerializer(serializers.ModelSerializer):
+    author = AuthorSerializer(read_only=True)  # nested on output
+    author_id = serializers.PrimaryKeyRelatedField(  # a plain id on input
+        queryset=Author.objects.all(), source="author", write_only=True
+    )
+    shelf = serializers.CharField(source="location.shelf", read_only=True)
+    is_long = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Book
+        fields = ("id", "title", "pages", "author", "author_id", "shelf", "is_long")
+        read_only_fields = ("id",)
+
+    def get_is_long(self, book: Book) -&gt; bool:  # get_&lt;field name&gt;
+        return book.pages &gt;= 300
+
+    def validate_title(self, value: str) -&gt; str:  # one field, already a str
+        if value.lower() == "untitled":
+            raise serializers.ValidationError("Pick a real title.")
+        return value.strip()
+
+    def validate(self, attrs: dict) -&gt; dict:  # all fields, after the ones above
+        if attrs.get("pages", 1) &lt; 10 and "draft" not in attrs["title"].lower():
+            raise serializers.ValidationError("Very short books must be drafts.")
+        return attrs</code></pre>
+  <p><code>source=</code> points a field at a different attribute or a dotted path, so the JSON name doesn’t have to match the model. Errors from <code>validate</code> land under <code>"non_field_errors"</code> unless you raise a dict such as <code>{"pages": "..."}</code>. Nested serializers are read-only by default; writing nested data means overriding <code>create</code>/<code>update</code>.</p>
+  <p class="run">The whole flow in one script, with settings done by hand so it runs on its own:</p>
+  <pre><code class="language-python" data-static="unsupported-library">import django
+from django.apps import AppConfig
+from django.conf import settings
+
+
+class Shop(AppConfig):
+    name, label, path = "__main__", "shop", "."
+
+
+settings.configure(
+    INSTALLED_APPS=["django.contrib.contenttypes", "django.contrib.auth", "rest_framework", "__main__.Shop"],
+    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
+    DEFAULT_AUTO_FIELD="django.db.models.BigAutoField",
+)
+django.setup()
+from django.db import connection, models
+from rest_framework import serializers
+
+
+class Product(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    stock = models.IntegerField(default=0)
+
+
+class ProductSerializer(serializers.ModelSerializer):
+    in_stock = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Product
+        fields = ("id", "name", "price", "stock", "in_stock")
+        read_only_fields = ("id",)
+
+    def get_in_stock(self, product: Product) -&gt; bool:
+        return product.stock &gt; 0
+
+    def validate_price(self, value):
+        if value &lt;= 0:
+            raise serializers.ValidationError("Price must be positive.")
+        return value
+
+
+with connection.schema_editor() as editor:
+    editor.create_model(Product)
+
+bad = ProductSerializer(data={"name": "", "price": "-1"})
+print(bad.is_valid(), bad.errors)  # False, errors for name and price
+
+good = ProductSerializer(data={"name": "Mug", "price": "9.50", "stock": 3})
+good.is_valid(raise_exception=True)
+print(good.validated_data)  # cleaned Python values: Decimal("9.50")
+product = good.save()  # create(): INSERT
+print(good.data)  # {"id": 1, "name": "Mug", "price": "9.50", "stock": 3, "in_stock": True}
+
+update = ProductSerializer(product, data={"stock": 0}, partial=True)
+update.is_valid(raise_exception=True)
+update.save()  # update(): UPDATE
+print(update.data["in_stock"])  # False
+
+dup = ProductSerializer(data={"name": "Mug", "price": "1"})
+print(dup.is_valid(), dup.errors["name"])  # the model's unique=True became a validator</code></pre>
+  <aside class="trap"><strong>TS trap</strong><p>A serializer isn’t a parsed object you can read straight away, the way <code>zod.parse()</code> returns one. With <code>data=</code>, reading <code>.validated_data</code>, <code>.errors</code> or <code>.data</code>, or calling <code>save()</code>, before <code>is_valid()</code> raises an <code>AssertionError</code>. And after a failed <code>is_valid()</code>, <code>.validated_data</code> is an empty dict and <code>.data</code> echoes the raw input, not a saved row. Always call <code>is_valid(raise_exception=True)</code> first. The other trap is <code>fields = "__all__"</code>: it’s tempting, but every column you add to the model later, like <code>is_staff</code> or <code>cost_price</code>, silently becomes readable and writable through the API. List the fields.</p></aside>
+  <h2>Views, viewsets and routers</h2>
+  <p><code>APIView</code> is the closest to an Express handler: one method per verb, and you do everything yourself. Generic views take a <code>queryset</code> and a <code>serializer_class</code> and fill in the rest:</p>
+  <pre><code class="language-python" data-static="excerpt">from rest_framework import generics, status
+from rest_framework.exceptions import NotFound
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+
+class BookDetail(APIView):
+    def get(self, request: Request, pk: int) -&gt; Response:
+        book = Book.objects.filter(pk=pk).first()
+        if book is None:
+            raise NotFound("No such book.")  # 404 {"detail": "No such book."}
+        return Response(BookSerializer(book).data)
+
+    def delete(self, request: Request, pk: int) -&gt; Response:
+        Book.objects.filter(pk=pk).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class BookListCreate(generics.ListCreateAPIView):  # GET list + POST create
+    queryset = Book.objects.select_related("author")
+    serializer_class = BookSerializer
+
+
+# urls.py
+urlpatterns = [
+    path("books/", BookListCreate.as_view()),
+    path("books/&lt;int:pk&gt;/", BookDetail.as_view()),
+]</code></pre>
+  <p>A <code>ModelViewSet</code> bundles the five CRUD actions, and a <code>DefaultRouter</code> writes the URLs for it. Override <code>get_queryset()</code> to scope rows to the request (the user, query parameters) and to add <code>select_related</code>; override <code>perform_create</code> to fill in fields the client mustn’t send. <code>@action</code> adds an endpoint beyond CRUD:</p>
+  <pre><code class="language-python" data-static="excerpt">from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.pagination import LimitOffsetPagination
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.routers import DefaultRouter
+
+
+class OrderViewSet(viewsets.ModelViewSet):
+    serializer_class = OrderSerializer
+    permission_classes = (IsAuthenticated,)
+    pagination_class = LimitOffsetPagination  # ?limit=20&amp;offset=40
+
+    def get_queryset(self):
+        orders = Order.objects.filter(customer=self.request.user).select_related("customer")
+        status_ = self.request.query_params.get("status")
+        return orders.filter(status=status_) if status_ else orders
+
+    def perform_create(self, serializer):
+        serializer.save(customer=self.request.user)
+
+    @action(detail=True, methods=["post"])  # POST /orders/{pk}/cancel/
+    def cancel(self, request, pk=None):
+        order = self.get_object()  # 404 if not in get_queryset(), then object permissions
+        order.status = "cancelled"
+        order.save(update_fields=["status"])
+        return Response(self.get_serializer(order).data)
+
+
+router = DefaultRouter()
+router.register("orders", OrderViewSet, basename="order")
+urlpatterns = router.urls
+# GET/POST /orders/   GET/PUT/PATCH/DELETE /orders/{pk}/   POST /orders/{pk}/cancel/</code></pre>
+  <p>Because <code>get_queryset()</code> only returns the user’s own orders, another user’s order id gives 404 rather than 403: the row doesn’t exist as far as that user can tell. <code>detail=False</code> makes an action on the collection, like <code>GET /orders/recent/</code>. A paginated list returns <code>{"count", "next", "previous", "results"}</code>; set <code>DEFAULT_PAGINATION_CLASS</code> and <code>PAGE_SIZE</code> in the <code>REST_FRAMEWORK</code> settings dict to apply it everywhere. For many filters, the django-filter package adds <code>filterset_fields</code> instead of hand-written <code>query_params</code> checks.</p>
+  <h2>Permissions and authentication</h2>
+  <p>Authentication classes decide <em>who</em> is calling (<code>SessionAuthentication</code>, <code>TokenAuthentication</code>, or JWT from a package such as djangorestframework-simplejwt) and set <code>request.user</code>; an anonymous caller gets <code>AnonymousUser</code>. Permission classes decide <em>what</em> they may do. <code>has_permission</code> runs for every request; <code>has_object_permission</code> runs when the view calls <code>get_object()</code>, so it only applies to detail routes:</p>
+  <pre><code class="language-python" data-static="excerpt">from rest_framework import permissions
+
+
+class IsAuthorOrReadOnly(permissions.BasePermission):
+    message = "Only the author can change this post."
+
+    def has_permission(self, request, view) -&gt; bool:  # every request
+        return request.method in permissions.SAFE_METHODS or request.user.is_authenticated
+
+    def has_object_permission(self, request, view, obj) -&gt; bool:  # after get_object()
+        if request.method in permissions.SAFE_METHODS:  # GET, HEAD, OPTIONS
+            return True
+        return obj.author == request.user
+
+
+class PostViewSet(viewsets.ModelViewSet):
+    permission_classes = (permissions.IsAuthenticated, IsAuthorOrReadOnly)  # all must pass</code></pre>
+  <p>Built-ins cover the common cases: <code>AllowAny</code>, <code>IsAuthenticated</code>, <code>IsAuthenticatedOrReadOnly</code>, <code>IsAdminUser</code> and <code>DjangoModelPermissions</code> (the admin’s add/change/delete permissions). Per-row permissions stored in the database, rather than computed from fields like <code>author</code>, come from a package such as django-guardian.</p>
+  <h2>Errors become responses</h2>
+  <p>You rarely build an error response by hand. DRF’s exception handler catches API exceptions and Django’s <code>Http404</code> and <code>PermissionDenied</code>, and turns them into JSON:</p>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>Raised by</th><th>Exception</th><th>Status</th><th>Body</th></tr></thead>
+      <tbody>
+        <tr><td><code>is_valid(raise_exception=True)</code>, your <code>validate*</code></td><td><code>ValidationError</code></td><td>400</td><td><code>{"title": ["This field is required."]}</code></td></tr>
+        <tr><td>a permission check, no credentials</td><td><code>NotAuthenticated</code></td><td>401 (403 with session auth only)</td><td><code>{"detail": "Authentication credentials were not provided."}</code></td></tr>
+        <tr><td>a permission returns False</td><td><code>PermissionDenied</code></td><td>403</td><td><code>{"detail": "..."}</code> (the permission’s <code>message</code>)</td></tr>
+        <tr><td><code>get_object()</code>, your code</td><td><code>NotFound</code> / <code>Http404</code></td><td>404</td><td><code>{"detail": "No Post matches the given query."}</code></td></tr>
+        <tr><td>an unknown verb on a route</td><td><code>MethodNotAllowed</code></td><td>405</td><td><code>{"detail": "Method \"PUT\" not allowed."}</code></td></tr>
+        <tr><td>anything else, like <code>IntegrityError</code></td><td>not handled</td><td>500</td><td>Django’s error page</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>401 or 403 for a missing login depends on whether the first authentication class sends a <code>WWW-Authenticate</code> header: token and basic do, session doesn’t.</figcaption>
+  </figure>
+  <p>In tests, <code>rest_framework.test.APIClient</code> sends requests through the whole stack without a server, and <code>force_authenticate(user=...)</code> skips the login step. Lesson 14.4 covers testing Django in depth.</p>
+  <pre><code class="language-python" data-static="tests">from rest_framework.test import APIClient
+
+
+def test_only_author_edits(db, ada, grace, post_by_ada):
+    client = APIClient()
+    assert client.get("/posts/").status_code in (401, 403)
+    client.force_authenticate(user=grace)
+    assert client.get(f"/posts/{post_by_ada.pk}/").status_code == 200
+    response = client.patch(f"/posts/{post_by_ada.pk}/", {"title": "x"}, format="json")
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Only the author can change this post."}</code></pre>
+  <h2>Practice</h2>
+  <p>The tests use an in-memory SQLite database and DRF’s <code>APIClient</code>, so you don’t need a Django project or a running server. The models are written for you; the work is the serializers, permissions and views.</p>
+  <ol class="tasks">
+    <li class="task" data-task="drf-1"><p class="task-text">Write <code>BookSerializer</code>, a <code>ModelSerializer</code> with read-only <code>id</code> and <code>created_at</code>, a computed <code>is_long</code>, a cleaned title and ISBN in <code>validate_title</code> and <code>validate_isbn</code>, and a <code>validate</code> that keeps <code>sale_price</code> below <code>price</code>, also on partial updates.</p>
+      <details><summary>Hint</summary><p><code>SerializerMethodField()</code> calls <code>get_is_long(self, book)</code>. In <code>validate</code>, fall back to <code>self.instance.price</code> when <code>price</code> isn’t in <code>attrs</code>, and raise <code>ValidationError({"sale_price": "..."})</code> to put the error on that field.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">from typing import Any
+
+from django.db import models
+from rest_framework import serializers
+
+
+class Book(models.Model):
+    title = models.CharField(max_length=200)
+    isbn = models.CharField(max_length=20, unique=True)
+    pages = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    sale_price = models.DecimalField(
+        max_digits=8, decimal_places=2, null=True, blank=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        app_label = "drf_1"
+
+
+class BookSerializer(serializers.ModelSerializer):
+    is_long = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Book
+        fields = (
+            "id",
+            "title",
+            "isbn",
+            "pages",
+            "price",
+            "sale_price",
+            "is_long",
+            "created_at",
+        )
+        read_only_fields = ("id", "created_at")
+
+    def get_is_long(self, book: Book) -&gt; bool:
+        return book.pages &gt;= 300
+
+    def validate_title(self, value: str) -&gt; str:
+        title = value.strip()
+        if not title:
+            raise serializers.ValidationError("Title can't be blank.")
+        return title
+
+    def validate_isbn(self, value: str) -&gt; str:
+        isbn = value.replace("-", "")
+        if len(isbn) != 13 or not isbn.isdigit():
+            raise serializers.ValidationError("ISBN must have 13 digits.")
+        return isbn
+
+    def validate(self, attrs: dict[str, Any]) -&gt; dict[str, Any]:
+        price = attrs.get("price", getattr(self.instance, "price", None))
+        sale_price = attrs.get("sale_price")
+        if sale_price is not None and price is not None and sale_price &gt;= price:
+            raise serializers.ValidationError(
+                {"sale_price": "Sale price must be lower than price."}
+            )
+        return attrs</code></pre></details>
+      <details><summary>Explanation</summary><p><code>Meta.fields</code> lists every field by name, so nothing new on the model leaks into the API, and <code>read_only_fields</code> makes <code>id</code> and <code>created_at</code> output-only: values the client sends for them are ignored, not rejected. <code>is_long</code> is declared on the class, which makes it read-only too. The model’s fields bring their own checks (required, decimal format, <code>unique</code> ISBN) before <code>validate_title</code> and <code>validate_isbn</code> run, and what those return replaces the value in <code>validated_data</code>, which is how the stripped title and dash-free ISBN get saved. <code>validate</code> runs last with all the cleaned values. With <code>partial=True</code>, <code>attrs</code> holds only the fields sent, so the price comes from <code>self.instance</code>.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="drf-2"><p class="task-text">Build a <code>/posts/</code> API: a serializer with the owner’s username via <code>source=</code>, an <code>IsOwnerOrReadOnly</code> permission, limit/offset pagination, a <code>ModelViewSet</code> whose <code>get_queryset</code> uses <code>select_related</code> and filters by <code>?owner=</code> and <code>?published=true</code>, a <code>publish</code> action, and a <code>DefaultRouter</code> for <code>urlpatterns</code>.</p>
+      <details><summary>Hint</summary><p><code>serializers.ReadOnlyField(source="owner.username")</code> shows the name and ignores input. Set the owner in <code>perform_create</code> with <code>serializer.save(owner=self.request.user)</code>. In the action, <code>self.get_object()</code> runs the object permission for you.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">from typing import Any
+
+from django.conf import settings
+from django.db import models
+from django.db.models import QuerySet
+from rest_framework import permissions, serializers, viewsets
+from rest_framework.decorators import action
+from rest_framework.pagination import LimitOffsetPagination
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.routers import DefaultRouter
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    body = models.TextField(blank=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="posts"
+    )
+    published = models.BooleanField(default=False)
+
+    class Meta:
+        app_label = "drf_2"
+        ordering = ("id",)
+
+
+class PostSerializer(serializers.ModelSerializer):
+    owner = serializers.ReadOnlyField(source="owner.username")
+
+    class Meta:
+        model = Post
+        fields = ("id", "title", "body", "owner", "published")
+        read_only_fields = ("id", "published")
+
+
+class IsOwnerOrReadOnly(permissions.BasePermission):
+    def has_object_permission(self, request: Request, view: Any, obj: Post) -&gt; bool:
+        if request.method in permissions.SAFE_METHODS:
+            return True
+        return obj.owner == request.user
+
+
+class PostPagination(LimitOffsetPagination):
+    default_limit = 10
+    max_limit = 50
+
+
+class PostViewSet(viewsets.ModelViewSet):
+    serializer_class = PostSerializer
+    permission_classes = (permissions.IsAuthenticated, IsOwnerOrReadOnly)
+    pagination_class = PostPagination
+
+    def get_queryset(self) -&gt; QuerySet[Post]:
+        posts = Post.objects.select_related("owner")
+        owner = self.request.query_params.get("owner")
+        if owner:
+            posts = posts.filter(owner__username=owner)
+        if self.request.query_params.get("published") == "true":
+            posts = posts.filter(published=True)
+        return posts
+
+    def perform_create(self, serializer: PostSerializer) -&gt; None:
+        serializer.save(owner=self.request.user)
+
+    @action(detail=True, methods=["post"])
+    def publish(self, request: Request, pk: str | None = None) -&gt; Response:
+        post = self.get_object()
+        post.published = True
+        post.save(update_fields=["published"])
+        return Response(self.get_serializer(post).data)
+
+
+router = DefaultRouter()
+router.register("posts", PostViewSet, basename="post")
+urlpatterns = router.urls</code></pre></details>
+      <details><summary>Explanation</summary><p><code>IsAuthenticated</code> refuses anonymous requests before anything else, and <code>IsOwnerOrReadOnly.has_object_permission</code> lets safe methods through and checks the owner for the rest. It runs inside <code>get_object()</code>, which retrieve, update, destroy and the <code>publish</code> action all call, so a missing id gives 404 before the owner check can give 403. <code>get_queryset</code> reads <code>request.query_params</code> and returns a lazy queryset; the pagination class then adds a <code>COUNT</code> and a <code>LIMIT</code>, and <code>select_related("owner")</code> keeps the usernames in the same query, which is why the list takes 2 queries for any number of posts. <code>perform_create</code> passes the owner to <code>save()</code>, so the client can’t pick one, and <code>published</code> is read-only so the only way to publish is the action.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="drf-3" data-manual><p class="task-text">Design a product-reviews API: the endpoints and view classes, the serializer and where each rule is checked, the permission classes, and the status code for a missing or out-of-range rating, an anonymous post, editing someone else’s review, an unknown id and a duplicate review. Say why <code>fields = "__all__"</code> is a bad idea.</p>
+      <details><summary>Hint</summary><p><code>IsAuthenticatedOrReadOnly</code> covers the anonymous case, and an object permission runs only after <code>get_object()</code> finds the row.</p></details>
+      <details><summary>Solution</summary><p>A <code>ReviewViewSet(ModelViewSet)</code> on a <code>DefaultRouter</code> at <code>reviews</code>, with <code>get_queryset</code> adding <code>select_related</code> and a <code>?product=</code> filter, and <code>perform_create</code> setting the author. The serializer checks the range in <code>validate_rating</code> and the one-per-product rule in <code>validate</code>, backed by a <code>UniqueConstraint</code>. Permissions are <code>IsAuthenticatedOrReadOnly</code> plus a custom <code>IsAuthorOrStaff</code>:</p><pre><code class="language-python" data-static="excerpt">class IsAuthorOrStaff(permissions.BasePermission):
+    def has_object_permission(self, request, view, obj):
+        if request.method in permissions.SAFE_METHODS:
+            return True
+        if request.method == "DELETE" and request.user.is_staff:
+            return True
+        return obj.author == request.user</code></pre><p>Missing rating and rating 9: 400. Anonymous post: 401 with token auth, 403 with session auth. Someone else’s review: 403. Unknown id: 404. Duplicate: 400 from <code>validate</code> (500 if only the database constraint catches it). <code>"__all__"</code> exposes and accepts every column added later.</p></details>
+      <details><summary>Explanation</summary><p>Each status comes from a different layer, in order: authentication and <code>has_permission</code> (401/403) before the handler runs, <code>get_object()</code> (404) before <code>has_object_permission</code> (403), and the serializer (400) last. Checking the duplicate in the serializer gives the client a useful 400; the constraint is still needed because two requests can pass the check at the same moment. An explicit field list is the API contract, the same job a DTO type does in TypeScript.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://www.django-rest-framework.org/">djangorestframework</a>: serializers, viewsets, routers and permissions for JSON APIs on Django</li>
+    <li><a href="https://docs.djangoproject.com/">django</a>: web framework and ORM that DRF builds on</li>
+    <li><a href="https://pytest-django.readthedocs.io/">pytest-django</a>: pytest fixtures for Django, used by the exercise tests</li>
+  </ul>
+</template>
+
+<template class="lesson" data-n="djangotesting" data-section="14" data-title="Testing Django with pytest" data-summary="pytest-django setup, the db fixtures and rollback, client and settings fixtures, query-count guards, factories, frozen time, mocked HTTP and markers.">
+  <p class="lead">pytest-django plugs Django into the pytest you already know. Each test that touches the database runs inside a transaction that is rolled back at the end, and fixtures such as <code>client</code>, <code>settings</code> and <code>django_assert_num_queries</code> stand in for what Jest or Vitest, Testing Library and supertest give you in a TypeScript backend.</p>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript (Vitest + supertest)</div><pre><code class="language-typescript">import request from "supertest";
+import { app } from "../app";
+import { prisma } from "../db";
+
+beforeEach(async () =&gt; {
+  await prisma.book.deleteMany(); // clean up by hand
+});
+
+test("lists books", async () =&gt; {
+  await prisma.book.create({ data: { title: "Notes", pages: 120 } });
+  const res = await request(app).get("/books/");
+  expect(res.status).toBe(200);
+  expect(res.body).toEqual([{ title: "Notes" }]);
+});</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python (pytest-django)</div><pre><code class="language-python" data-static="tests">import pytest
+from library.models import Book
+
+pytestmark = pytest.mark.django_db  # every test here may use the database
+
+
+def test_lists_books(client):
+    Book.objects.create(title="Notes", pages=120)
+    response = client.get("/books/")
+    assert response.status_code == 200
+    assert response.json() == [{"title": "Notes"}]
+    # no cleanup: the transaction is rolled back after the test</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li>Settings come from <code>DJANGO_SETTINGS_MODULE</code>, set in <code>pytest.ini</code> or <code>[tool.pytest.ini_options]</code>. Most projects point it at a separate <code>settings_test.py</code> that imports the real settings and swaps in a fast password hasher, the in-memory email backend and a local database.</li>
+    <li>Database access is off by default. A test opts in with <code>@pytest.mark.django_db</code>, a module with <code>pytestmark = pytest.mark.django_db</code>, or by asking for the <code>db</code> fixture. Without it you get “Database access not allowed”, which keeps pure tests fast.</li>
+    <li>pytest-django creates a test database once per run (named <code>test_&lt;name&gt;</code>), runs migrations, then wraps each test in a transaction and rolls it back. Nothing to delete in <code>beforeEach</code>.</li>
+    <li><code>transactional_db</code> (or <code>django_db(transaction=True)</code>) really commits and truncates the tables afterwards. It’s slower, and you only need it when code depends on a real commit.</li>
+    <li>Fixtures replace <code>beforeEach</code> and test helpers. They live in <code>conftest.py</code> files, are found by name, and a fixture in a folder’s <code>conftest.py</code> is visible to every test below it.</li>
+    <li>Built-in fixtures cover the common cases: <code>client</code> (like supertest), <code>admin_client</code> (logged in as a superuser), <code>rf</code> (a <code>RequestFactory</code> for calling a view directly), <code>settings</code>, <code>django_user_model</code>, <code>mailoutbox</code>, <code>django_assert_num_queries</code> and <code>django_capture_on_commit_callbacks</code>.</li>
+    <li>pytest has no snapshot or DOM tools built in; for HTML you check <code>response.content</code> or <code>response.context</code>, and for JSON APIs <code>response.json()</code> (DRF’s <code>APIClient</code> adds more).</li>
+  </ul>
+  <h2>See it</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>You want</th><th>Jest / Vitest world</th><th>pytest-django</th></tr></thead>
+      <tbody>
+        <tr><td>Config</td><td><code>vitest.config.ts</code>, <code>setupFiles</code></td><td><code>DJANGO_SETTINGS_MODULE</code> in <code>pytest.ini</code>, root <code>conftest.py</code></td></tr>
+        <tr><td>Clean database per test</td><td><code>beforeEach</code> truncation</td><td><code>@pytest.mark.django_db</code> (rollback)</td></tr>
+        <tr><td>Real commits</td><td>the default</td><td><code>transactional_db</code></td></tr>
+        <tr><td>HTTP request to the app</td><td>supertest <code>request(app).get()</code></td><td><code>client.get()</code>, <code>admin_client</code></td></tr>
+        <tr><td>Call a handler directly</td><td>build a fake <code>req</code></td><td><code>rf.get("/")</code> then <code>view(request)</code></td></tr>
+        <tr><td>Change config for one test</td><td><code>vi.stubEnv</code></td><td><code>settings.FEATURE_X = True</code></td></tr>
+        <tr><td>Test data</td><td>fishery, test-data-bot</td><td>factory functions, factory_boy</td></tr>
+        <tr><td>Many cases</td><td><code>test.each</code></td><td><code>@pytest.mark.parametrize</code></td></tr>
+        <tr><td>Fake time</td><td><code>vi.useFakeTimers()</code>, <code>vi.setSystemTime</code></td><td>inject <code>now</code>, <code>patch</code>, freezegun, time-machine</td></tr>
+        <tr><td>Fake HTTP calls out</td><td>msw, nock</td><td><code>patch</code> at the boundary, responses, respx</td></tr>
+        <tr><td>Sent emails</td><td>a mock transport</td><td><code>mailoutbox</code></td></tr>
+        <tr><td>Query budget</td><td>(no standard tool)</td><td><code>django_assert_num_queries(n)</code></td></tr>
+        <tr><td>Run a subset</td><td><code>test.skip</code>, <code>-t</code></td><td>markers and <code>-m "not slow"</code>, <code>-k</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The concepts map one to one; the main shift is that cleanup is a rollback you get for free.</figcaption>
+  </figure>
+  <h2>Setting it up</h2>
+  <p>Install it with <code>uv add --dev pytest-django</code>, then tell it which settings to use:</p>
+  <pre><code class="language-toml"># pyproject.toml
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "blog.settings_test"
+python_files = ["test_*.py"]
+markers = [
+    "slow: takes more than a second",
+    "flaky: depends on timing; retried in CI",
+]</code></pre>
+  <pre><code class="language-python" data-static="excerpt"># blog/settings_test.py
+from .settings import *  # noqa: F403
+
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]  # fast, tests only
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}}</code></pre>
+  <pre><code class="language-bash">uv run pytest                  # creates the test database, runs migrations
+uv run pytest --reuse-db       # keeps the test database between runs (much faster locally)
+uv run pytest --create-db      # rebuilds it after you change models or migrations
+uv run pytest -m "not slow"    # skip tests marked slow
+uv run pytest -k overdue -x    # tests whose name matches, stop at the first failure</code></pre>
+  <p>Use SQLite in tests only if production uses it too, or if nothing relies on database-specific features; otherwise point the test settings at a local PostgreSQL and let pytest-django create <code>test_blog</code> there.</p>
+  <h2>The database fixtures</h2>
+  <pre><code class="language-python" data-static="tests">import pytest
+from django.db import transaction
+from library.models import Book
+
+
+@pytest.mark.django_db
+def test_create_book():
+    Book.objects.create(title="Notes", pages=120)
+    assert Book.objects.count() == 1  # rolled back afterwards
+
+
+def test_with_db_fixture(db):  # same thing, as a fixture
+    assert Book.objects.count() == 0  # the previous test left nothing behind
+
+
+@pytest.mark.django_db(transaction=True)  # or ask for `transactional_db`
+def test_really_commits():
+    with transaction.atomic():
+        Book.objects.create(title="Engines", pages=400)
+    # the row is committed; pytest-django truncates every table after the test</code></pre>
+  <p>Data shared by many tests can be built once per session by overriding <code>django_db_setup</code>. Its rows are committed outside the per-test transactions, so tests must only read them:</p>
+  <pre><code class="language-python" data-static="excerpt"># conftest.py
+import pytest
+from library.models import Genre
+
+
+@pytest.fixture(scope="session")
+def django_db_setup(django_db_setup, django_db_blocker):
+    with django_db_blocker.unblock():  # database access outside a test
+        Genre.objects.bulk_create([Genre(name="fiction"), Genre(name="science")])</code></pre>
+  <aside class="trap"><strong>TS trap</strong><p>In Jest you learned to clean up shared state, so you may expect tests to leak rows into each other. Inside <code>django_db</code> they can’t: each test is rolled back. The leaks come from elsewhere: rows created at module level run at import time, outside any test (and often fail with “Database access not allowed”); <code>transactional_db</code> commits for real; a session-scoped fixture’s rows are shared. And a query-count test can pass for the wrong reason: if the objects were already loaded or a cache answered, the N+1 you meant to catch never runs. Build fresh rows inside the test and count around the code under test only.</p></aside>
+  <h2>Client, rf, settings and users</h2>
+  <pre><code class="language-python" data-static="tests">import pytest
+from django.urls import reverse
+from blog.views import post_detail
+
+pytestmark = pytest.mark.django_db
+
+
+def test_drafts_need_login(client, django_user_model, make_post):
+    post = make_post(published=False)
+    url = reverse("post-detail", args=[post.pk])
+    assert client.get(url).status_code == 404
+
+    writer = django_user_model.objects.create_user("sam", password="pw")
+    client.force_login(writer)  # no password check, no login view
+    assert client.get(url).status_code == 200
+
+
+def test_admin_list(admin_client):
+    assert admin_client.get("/admin/blog/post/").status_code == 200
+
+
+def test_view_directly(rf, make_post):
+    post = make_post()
+    request = rf.get(f"/posts/{post.pk}/")  # no middleware, no URL routing
+    request.user = post.author
+    response = post_detail(request, pk=post.pk)
+    assert response.status_code == 200
+
+
+def test_feature_flag(settings, client):
+    settings.SHOW_COMMENTS = False  # restored after this test
+    response = client.get("/")
+    assert b"Comments" not in response.content</code></pre>
+  <h2>Emails, on_commit and query counts</h2>
+  <pre><code class="language-python" data-static="tests">import pytest
+from shop.models import Order
+from shop.services import place_order, order_summaries
+
+pytestmark = pytest.mark.django_db
+
+
+def test_confirmation_email(django_capture_on_commit_callbacks, mailoutbox, make_cart):
+    with django_capture_on_commit_callbacks(execute=True):  # runs on_commit callbacks
+        place_order(make_cart(items=2))
+    assert len(mailoutbox) == 1
+    assert mailoutbox[0].subject == "Your order"
+
+
+def test_summaries_dont_grow_with_orders(django_assert_num_queries, make_order):
+    for _ in range(5):
+        make_order(lines=3)
+    with django_assert_num_queries(2):  # one for orders, one prefetch for lines
+        summaries = order_summaries()
+    assert len(summaries) == 5
+
+
+def test_dashboard_budget(django_assert_max_num_queries, admin_client):
+    with django_assert_max_num_queries(10):
+        admin_client.get("/dashboard/")</code></pre>
+  <p>Create several rows before counting: an N+1 with one row looks exactly like a correct query. On failure, the fixture prints every SQL statement it captured.</p>
+  <h2>conftest.py layers and factories</h2>
+  <pre><code class="language-text">pyproject.toml           DJANGO_SETTINGS_MODULE
+conftest.py              make_user, make_post: used everywhere
+blog/tests/conftest.py   published_post: only the blog tests see it
+blog/tests/test_views.py</code></pre>
+  <p>A factory is a fixture that returns a function, so one test can create as many rows as it needs, with defaults that are valid and unique and only the interesting fields overridden. factory_boy (<code>factory.django.DjangoModelFactory</code>) does the same with sequences and related factories; a hand-written one is enough to start:</p>
+  <pre><code class="language-python" data-static="excerpt"># conftest.py
+from itertools import count
+
+import pytest
+from blog.models import Post
+
+_ids = count(1)
+
+
+@pytest.fixture
+def make_post(db, django_user_model):  # depends on `db`, so tests needn't ask for it
+    def make(**overrides):
+        fields = {"title": f"Post {next(_ids)}", "published": True}
+        fields.update(overrides)
+        if "author" not in fields:
+            fields["author"] = django_user_model.objects.create_user(f"user{next(_ids)}")
+        return Post.objects.create(**fields)
+
+    return make
+
+
+@pytest.fixture(scope="session")
+def markdown_renderer():  # expensive, no database: build it once
+    from blog.rendering import Renderer
+    return Renderer()</code></pre>
+  <p>Scope is how long a fixture lives: <code>function</code> (the default), <code>class</code>, <code>module</code>, <code>package</code> or <code>session</code>. Database rows belong in function-scoped fixtures, because a wider fixture would outlive the transaction that holds them.</p>
+  <h2>Many cases, frozen time and mocked HTTP</h2>
+  <pre><code class="language-python" data-static="tests">import datetime as dt
+from unittest.mock import patch
+
+import pytest
+from library.loans import is_overdue, fetch_cover
+
+NOW = dt.datetime(2026, 3, 10, 12, tzinfo=dt.UTC)
+
+
+@pytest.mark.parametrize(
+    ("days_left", "expected"),
+    [(-1, True), (0, False), (7, False)],
+    ids=["late", "due-today", "next-week"],
+)
+def test_is_overdue(make_loan, days_left, expected):
+    loan = make_loan(due=NOW + dt.timedelta(days=days_left))
+    assert is_overdue(loan, now=NOW) is expected  # injected clock: simplest
+
+
+def test_is_overdue_uses_the_clock(make_loan):
+    loan = make_loan(due=NOW - dt.timedelta(days=1))
+    with patch("django.utils.timezone.now", return_value=NOW):  # patched clock
+        assert is_overdue(loan) is True
+
+
+def test_cover_fetch_failure_is_handled():
+    with patch("library.loans.httpx.get", side_effect=TimeoutError):
+        assert fetch_cover("978-0") is None  # never touches the network
+
+
+@pytest.mark.slow
+def test_full_catalog_import():
+    ...</code></pre>
+  <p><code>patch("django.utils.timezone.now")</code> works when the code calls <code>timezone.now()</code> at run time; it won’t affect a <code>default=</code> value computed at import time. freezegun and time-machine freeze <code>datetime.now()</code> and friends everywhere, which is handy for code you can’t change. For HTTP, patch the function your code calls, in the module that uses it, or use responses (requests) and respx (httpx) to fake the server side; both play the role of nock or msw.</p>
+  <h2>Practice</h2>
+  <p>The tests use an in-memory SQLite database and the course’s shared setup, so you don’t need a Django project. Exercise 1 is the other way round from usual: you write the tests, and the checker runs them against working and broken code.</p>
+  <ol class="tasks">
+    <li class="task" data-task="djangotesting-1"><p class="task-text">Write pytest tests for <code>overdue_loans</code> in <code>lending.py</code>, using a fixture, <code>@pytest.mark.parametrize</code> and <code>django_assert_num_queries</code>. They must pass against the working code and fail when it counts a loan due today, lists returned loans, or runs one query per loan.</p>
+      <details><summary>Hint</summary><p>Test the edges: due yesterday, due today, due tomorrow, and a returned loan. For the N+1, create several loans before you count; with one loan, the broken version also runs few queries.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="tests">import datetime as dt
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+from lending import Author, Book, Loan, overdue_loans
+
+from course_django import model_tables
+
+tables = model_tables(Author, Book, Loan)
+pytestmark = pytest.mark.django_db
+
+TODAY = dt.date(2026, 3, 10)
+
+
+@pytest.fixture
+def make_loan() -&gt; Callable[..., Loan]:
+    author = Author.objects.create(name="Ada")
+
+    def make(**overrides: Any) -&gt; Loan:
+        fields: dict[str, Any] = {"member": "Sam", "due": TODAY, "returned": False}
+        fields.update(overrides)
+        if "book" not in fields:
+            fields["book"] = Book.objects.create(title="Notes", author=author)
+        return Loan.objects.create(**fields)
+
+    return make
+
+
+@pytest.mark.parametrize(
+    ("days_late", "expected"),
+    [(1, True), (30, True), (0, False), (-1, False)],
+)
+def test_overdue_depends_on_due_date(
+    make_loan: Callable[..., Loan], days_late: int, expected: bool
+) -&gt; None:
+    make_loan(due=TODAY - dt.timedelta(days=days_late))
+    assert (overdue_loans(TODAY) == ["Notes by Ada (Sam)"]) is expected
+
+
+def test_returned_loans_are_not_overdue(make_loan: Callable[..., Loan]) -&gt; None:
+    make_loan(due=TODAY - dt.timedelta(days=5), returned=True)
+    assert overdue_loans(TODAY) == []
+
+
+def test_one_query_however_many_loans(
+    make_loan: Callable[..., Loan], django_assert_num_queries: Any
+) -&gt; None:
+    for days in range(1, 6):
+        make_loan(due=TODAY - dt.timedelta(days=days), member=f"m{days}")
+    with django_assert_num_queries(1):
+        result = overdue_loans(TODAY)
+    assert len(result) == 5
+    assert result[0] == "Notes by Ada (m5)"</code></pre></details>
+      <details><summary>Explanation</summary><p><code>make_loan</code> is a factory fixture: it creates one author for the test and returns a function with valid defaults, so each test states only what matters, like the due date. The parametrized test covers both sides of the boundary, so <code>due__lte</code> instead of <code>due__lt</code> fails the <code>0</code> case. The returned-loan test catches a missing <code>returned=False</code>. The query test creates five loans before counting; without <code>select_related</code> each loan would add two queries (book, then author), and <code>django_assert_num_queries(1)</code> fails and prints them. Every test is rolled back, so they don’t see each other’s loans.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangotesting-2"><p class="task-text">Write the factories <code>make_author(**overrides)</code> and <code>make_book(**overrides)</code> with unique defaults, then <code>publish</code>, <code>is_new_release</code> and <code>new_release_titles</code>, which take an optional <code>now</code> and fall back to <code>timezone.now()</code> at call time.</p>
+      <details><summary>Hint</summary><p>Build a dict of defaults, <code>update</code> it with the overrides, and only create an author when <code>"author"</code> isn’t in it. Write <code>now = now or timezone.now()</code> inside the function, not as a default argument, so a patched clock is seen.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">def make_author(**overrides: Any) -&gt; Author:
+    fields: dict[str, Any] = {"name": f"Author {next(_ids)}"}
+    fields.update(overrides)
+    return Author.objects.create(**fields)
+
+
+def make_book(**overrides: Any) -&gt; Book:
+    fields: dict[str, Any] = {"title": f"Book {next(_ids)}", "pages": 100}
+    fields.update(overrides)
+    if "author" not in fields:
+        fields["author"] = make_author()
+    return Book.objects.create(**fields)
+
+
+def publish(book: Book, now: dt.datetime | None = None) -&gt; Book:
+    book.published_at = now or timezone.now()
+    book.save(update_fields=["published_at"])
+    return book
+
+
+def is_new_release(book: Book, now: dt.datetime | None = None) -&gt; bool:
+    if book.published_at is None:
+        return False
+    now = now or timezone.now()
+    return now - dt.timedelta(days=NEW_RELEASE_DAYS) &lt;= book.published_at &lt;= now
+
+
+def new_release_titles(now: dt.datetime | None = None) -&gt; list[str]:
+    now = now or timezone.now()
+    since = now - dt.timedelta(days=NEW_RELEASE_DAYS)
+    books = Book.objects.filter(published_at__gte=since, published_at__lte=now)
+    return list(books.values_list("title", flat=True))</code></pre></details>
+      <details><summary>Explanation</summary><p>The shared <code>_ids</code> counter keeps default titles unique, which matters because <code>title</code> has a unique constraint. Creating the author only when none was passed lets a test reuse one author for several books. Taking <code>now</code> as an argument makes the date logic a plain function of its inputs, so the parametrized boundary tests need no patching. Reading <code>timezone.now()</code> inside the function, through the <code>timezone</code> module, is what lets <code>patch("django.utils.timezone.now")</code> work; <code>def f(now=timezone.now())</code> would freeze the time at import. The chained comparison checks both ends of the window, so future dates don’t count.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="djangotesting-3" data-manual><p class="task-text">A blog project’s 600 tests take four minutes. Lay out its <code>conftest.py</code> files and factories, say when <code>transactional_db</code> is really needed, explain why module-level test data is a problem, and list ways to make the suite faster and keep N+1s out.</p>
+      <details><summary>Hint</summary><p>Fixtures in a <code>conftest.py</code> are visible to every test below its folder, and pytest-django rolls back each <code>db</code> test.</p></details>
+      <details><summary>Solution</summary><p>Root <code>conftest.py</code>: <code>make_user</code>, <code>make_post</code> and autouse guards such as blocking real HTTP; each app’s <code>tests/conftest.py</code>: fixtures only that app uses. Turn per-file <code>user</code>/<code>post</code> fixtures into factories, so a new required field means one change. Use <code>transactional_db</code> only for code that needs a real commit (threads, cross-transaction behavior); for the on_commit email, keep <code>db</code> and use <code>django_capture_on_commit_callbacks(execute=True)</code> with <code>mailoutbox</code>. Module-level rows are created at import time, outside any rolled-back transaction, so they fail or leak into every test. Faster: <code>--reuse-db</code>, a test settings module (MD5 hasher, locmem email, <code>--nomigrations</code> if migrations are slow), <code>db</code> over <code>transactional_db</code>, no database where none is needed, pytest-xdist, and <code>-m "not slow"</code>. Keep N+1s out with <code>django_assert_num_queries</code> over several rows.</p></details>
+      <details><summary>Explanation</summary><p>Layering keeps each fixture as close as possible to the tests that use it, which makes it easy to find and avoids a giant root <code>conftest.py</code>. Factories put valid defaults in one place. <code>transactional_db</code> truncates every table after each test, which costs far more than a rollback. Rows created at import time are shared by every test, so the results depend on the order tests run in. The full answer is in <code>solutions/testing-django/ex_djangotesting_3_suite_layout.md</code>.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+  <h2>Libraries used</h2>
+  <ul>
+    <li><a href="https://docs.djangoproject.com/en/stable/topics/testing/">django</a>: web framework, with its own test client and <code>RequestFactory</code></li>
+    <li><a href="https://pytest-django.readthedocs.io/">pytest-django</a>: database handling and Django fixtures for pytest</li>
+    <li><a href="https://docs.pytest.org/">pytest</a>: the test runner</li>
+    <li><a href="https://factoryboy.readthedocs.io/">factory_boy</a>: test-data factories (mentioned, not installed)</li>
+    <li><a href="https://github.com/spulec/freezegun">freezegun</a> and <a href="https://github.com/adamchainz/time-machine">time-machine</a>: freeze the clock (mentioned, not installed)</li>
+    <li><a href="https://pypi.org/project/responses/">responses</a> and <a href="https://lundberg.github.io/respx/">respx</a>: fake HTTP for requests and httpx (mentioned, not installed)</li>
+  </ul>
+</template>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
@@ -7727,7 +9388,8 @@ print(unresolved_annotations(greet))  # ['user']</code></pre></details>
     10: { name: "Web APIs and databases", blurb: "FastAPI, databases and web frameworks.", ids: ["33", "34", "postgres", "35", "36", "websockets"] },
     11: { name: "Shipping and packaging", blurb: "Services, CI, packages and command-line tools.", ids: ["37", "ci", "packaging", "38"] },
     12: { name: "Data and AI", blurb: "DataFrames, arrays and LLM APIs.", ids: ["39", "arrays", "llm"] },
-    13: { name: "Going further", blurb: "Projects, larger codebases and recent Python releases.", ids: ["40", "architecture", "modern"] }
+    13: { name: "Going further", blurb: "Projects, larger codebases and recent Python releases.", ids: ["40", "architecture", "modern"] },
+    14: { name: "Django", blurb: "Models and the ORM, projects and migrations, REST APIs and testing.", ids: ["djangoorm", "djangoproject", "drf", "djangotesting"] }
   };
   var positions = {};
   Object.keys(SECTIONS).forEach(function (section) {

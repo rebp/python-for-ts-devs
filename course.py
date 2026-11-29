@@ -50,6 +50,7 @@ SECTIONS = {
     11: ("Shipping and packaging", ("37", "ci", "packaging", "38")),
     12: ("Data and AI", ("39", "arrays", "llm")),
     13: ("Going further", ("40", "architecture", "modern")),
+    14: ("Django", ("djangoorm", "djangoproject", "drf", "djangotesting")),
 }
 
 LESSONS = {
@@ -112,6 +113,10 @@ LESSONS = {
     "40": "Where to go next",
     "architecture": "Structuring a large codebase",
     "modern": "What's new in Python 3.13–3.15",
+    "djangoorm": "Django models and the ORM",
+    "djangoproject": "Django projects: settings, migrations and the admin",
+    "drf": "Django REST Framework",
+    "djangotesting": "Testing Django with pytest",
 }
 
 # ---------------------------------------------------------------- terminal output
