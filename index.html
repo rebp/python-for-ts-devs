@@ -405,7 +405,7 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;
       <a class="btn btn-primary" id="startBtn" href="#lesson-01">Start lesson 1.1</a>
       <a class="jump-link" href="#get-started">How the course works</a>
     </div>
-    <p class="hero-note" id="homeProg">13 topics · 54 lessons · 162 exercises · 131 test-checked · 31 self-checked</p>
+    <p class="hero-note" id="homeProg">13 topics · 55 lessons · 169 exercises · 137 test-checked · 32 self-checked</p>
     <figure class="hero-preview">
       <figcaption>Same task: keep the adults</figcaption>
       <div class="compare">
@@ -2177,6 +2177,334 @@ print(twice(str.upper)("hi"))  # ('HI', 'HI')</code></pre></details>
     <li class="task" data-task="generics-3" data-manual><p class="task-text">Write an <code>is_text</code> predicate for <code>str | int</code>. What does a checker infer in each branch, and what performs the runtime check?</p>
       <details><summary>Hint</summary><p>Return <code>isinstance(value, str)</code> and annotate the result as <code>TypeIs[str]</code>.</p></details>
       <details><summary>Solution</summary><p>The true branch is <code>str</code>, the false branch is <code>int</code>, and <code>isinstance</code> performs the check. The annotation tells the type checker how to narrow.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+  </ol>
+</template>
+
+<template class="lesson" data-n="oop" data-section="3" data-title="OOP in practice: the restaurant" data-summary="Every OOP idea in one small restaurant: classes, encapsulation, inheritance, abstraction, polymorphism, composition and dunders.">
+  <p class="lead">You’ve met classes, dataclasses, Protocols and dunder methods one at a time. This lesson puts them together in one small restaurant, so you can see what each idea is for and how they work together. If you know TypeScript classes, most of it will feel familiar. The differences are in the details: <code>self</code>, the underscore convention, <code>super()</code> and abstract base classes.</p>
+  <h2>The restaurant analogy</h2>
+  <figure class="figure"><div class="figure-scroll">
+    <table class="truth">
+      <thead><tr><th>OOP idea</th><th>In the restaurant</th><th>In the code</th></tr></thead>
+      <tbody>
+        <tr><td>Class and object</td><td>A recipe, and each dish cooked from it</td><td><code>MenuItem</code>, and <code>MenuItem("Pasta", 12.5)</code></td></tr>
+        <tr><td>Class vs instance attribute</td><td>The ticket counter the whole kitchen shares, and the number on each ticket</td><td><code>Order._next_id</code> and <code>order.id</code></td></tr>
+        <tr><td>Encapsulation</td><td>Guests read the bill but can’t rewrite it</td><td><code>_status</code> behind a read-only <code>status</code> property</td></tr>
+        <tr><td>Abstraction</td><td>The job description every staff member signs</td><td><code>Staff(ABC)</code> with abstract <code>role</code> and <code>work</code></td></tr>
+        <tr><td>Inheritance (is-a)</td><td>A head chef is a chef</td><td><code>class HeadChef(Chef)</code></td></tr>
+        <tr><td>Overriding and <code>super()</code></td><td>The head chef introduces themself the same way, then adds a line</td><td><code>super().introduce() + " I run this kitchen."</code></td></tr>
+        <tr><td>Polymorphism</td><td>“Everyone, get to work” means something different to each person</td><td><code>person.work(order)</code>, <code>person.daily_pay(8)</code></td></tr>
+        <tr><td>Composition (has-a)</td><td>A waiter isn’t a chef, they work with one</td><td><code>Waiter(..., chef)</code> stores <code>self.chef</code></td></tr>
+        <tr><td>Dunder methods</td><td>Counting the dishes on a ticket, merging two tables’ bills</td><td><code>len(order)</code>, <code>order_a + order_b</code></td></tr>
+        <tr><td>Decorators</td><td>A manager logging who did what</td><td><code>@property</code>, <code>@classmethod</code>, <code>@staticmethod</code>, <code>@log_action</code></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Each row is built in one of the exercises below.</figcaption>
+  </figure>
+  <h2>Classes side by side</h2>
+  <div class="compare">
+    <div class="pane ts"><div class="pane-head">TypeScript</div><pre><code class="language-typescript">abstract class Staff {
+  constructor(public name: string, private rate: number) {}
+  abstract get role(): string;
+  introduce() { return `Hi, I'm ${this.name}, the ${this.role}.`; }
+  dailyPay(hours: number) { return this.rate * hours; }
+}
+
+class Chef extends Staff {
+  get role() { return "chef"; }
+}
+
+class HeadChef extends Chef {
+  get role() { return "head chef"; }
+  introduce() { return super.introduce() + " I run this kitchen."; }
+  dailyPay(hours: number) { return super.dailyPay(hours) + 50; }
+}
+
+const staff: Staff[] = [new Chef("Lin", 20), new HeadChef("Siman", 25)];
+for (const s of staff) console.log(s.introduce(), s.dailyPay(8));</code></pre></div>
+    <div class="pane py"><div class="pane-head">Python</div><pre><code class="language-python" data-run>from abc import ABC, abstractmethod
+
+class Staff(ABC):
+    def __init__(self, name: str, rate: float) -&gt; None:
+        self.name = name
+        self._rate = rate
+
+    @property
+    @abstractmethod
+    def role(self) -&gt; str: ...
+
+    def introduce(self) -&gt; str:
+        return f"Hi, I'm {self.name}, the {self.role}."
+
+    def daily_pay(self, hours: float) -&gt; float:
+        return self._rate * hours
+
+class Chef(Staff):
+    @property
+    def role(self) -&gt; str:
+        return "chef"
+
+class HeadChef(Chef):
+    @property
+    def role(self) -&gt; str:
+        return "head chef"
+
+    def introduce(self) -&gt; str:
+        return super().introduce() + " I run this kitchen."
+
+    def daily_pay(self, hours: float) -&gt; float:
+        return super().daily_pay(hours) + 50
+
+staff: list[Staff] = [Chef("Lin", 20), HeadChef("Siman", 25)]
+for person in staff:
+    print(person.introduce(), person.daily_pay(8))</code></pre></div>
+  </div>
+  <h2>What’s different</h2>
+  <ul class="points">
+    <li><code>self</code> is explicit. Every method takes it as its first parameter, and you always write <code>self.name</code>, never a bare <code>name</code>. There’s no <code>this</code> that changes with how a method is called.</li>
+    <li>Fields are created by assigning to <code>self</code> in <code>__init__</code>. There are no field declarations or <code>public</code>/<code>private</code> keywords. A leading underscore (<code>self._rate</code>) means “private by convention”: Python doesn’t stop you, but everyone knows not to touch it. Expose it through a <code>@property</code> instead.</li>
+    <li>Abstract classes inherit from <code>ABC</code> and mark members with <code>@abstractmethod</code>. Python then refuses to create an object of a class that still has an abstract member: <code>Staff("Nobody", 10)</code> raises <code>TypeError</code>, at runtime.</li>
+    <li><code>super()</code> takes no arguments and follows the method resolution order (MRO). That matters with multiple inheritance, where the “next” class isn’t always the direct parent. Print <code>HeadChef.__mro__</code> to see the order.</li>
+    <li>A class attribute is shared by every instance. Read it as <code>self._next_id</code> if you like, but always write it as <code>Order._next_id += 1</code>: assigning to <code>self._next_id</code> creates a separate instance attribute that hides the shared one.</li>
+  </ul>
+  <aside class="trap"><strong>TS trap</strong><p>A mutable class attribute such as <code>items = []</code> written in the class body isn’t a per-object field like a TypeScript property initializer. It’s one list shared by every instance, so appending to it from one order adds to all of them. Create per-object state in <code>__init__</code>, and annotate real class-level constants with <code>ClassVar</code>.</p></aside>
+  <h2>Composition over inheritance</h2>
+  <p>Inheritance says “is a”: a head chef can stand in anywhere a chef is expected. Composition says “has a”: a waiter holds a chef and delegates the cooking to them. Prefer composition when the relationship isn’t a real “is a”, or when you want to swap the part out, for example a fake chef in a test.</p>
+  <pre><code class="language-python" data-run>class Chef:
+    def work(self, dish: str) -&gt; str:
+        return f"cooked {dish}"
+
+class FakeChef:
+    def work(self, dish: str) -&gt; str:
+        return f"pretended to cook {dish}"
+
+class Waiter:
+    def __init__(self, chef: Chef | FakeChef) -&gt; None:
+        self.chef = chef  # has-a: the waiter works with a chef
+
+    def serve(self, dish: str) -&gt; str:
+        return f"served after the chef {self.chef.work(dish)}"
+
+print(Waiter(Chef()).serve("pasta"))
+print(Waiter(FakeChef()).serve("pasta"))</code></pre>
+  <h2>Practice</h2>
+  <p>The six exercises build one restaurant, piece by piece. From exercise 4 on, each file imports the finished earlier pieces from <code>restaurant_kitchen.py</code>, so every exercise can be checked on its own. That file holds the answers to the earlier exercises: solve those first.</p>
+  <ol class="tasks">
+    <li class="task" data-task="oop-1"><p class="task-text">Make <code>MenuItem</code> a frozen dataclass that rejects a negative price, and make <code>Drink</code> inherit from it.</p>
+      <details><summary>Hint</summary><p><code>@dataclass(frozen=True)</code> generates <code>__init__</code>; put the price check in <code>__post_init__</code>, which runs right after it.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-run>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class MenuItem:
+    name: str
+    price: float
+
+    def __post_init__(self) -&gt; None:
+        if self.price &lt; 0:
+            raise ValueError(f"price can't be negative: {self.price}")
+
+class Drink(MenuItem):
+    pass
+
+wine = Drink("Wine", 7.0)
+print(wine, isinstance(wine, MenuItem), wine == MenuItem("Wine", 7.0))</code></pre></details>
+      <details><summary>Explanation</summary><p>The class is the recipe; each <code>MenuItem(...)</code> call makes an object from it. The dataclass writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you, and <code>frozen=True</code> makes the object immutable, like <code>Readonly&lt;T&gt;</code> but enforced at runtime. <code>Drink</code> inherits everything, including the price check, which is why it needs no body. The last comparison is <code>False</code>: dataclass equality also checks that both objects have the same class.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-2"><p class="task-text">Build <code>Order</code>: an id from a class-level counter, private state behind properties, a validated <code>tip</code> setter, a <code>from_menu</code> classmethod, a <code>format_price</code> staticmethod and a status that only moves forward.</p>
+      <details><summary>Hint</summary><p>Increment the counter as <code>Order._next_id += 1</code>, not through <code>self</code>. A property without a setter is read-only.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">class Order:
+    _next_id: ClassVar[int] = 1
+    _flow: ClassVar[dict[str, str]] = {"open": "cooking", "cooking": "ready", "ready": "served"}
+
+    def __init__(self, table: int) -&gt; None:
+        self.id = Order._next_id
+        Order._next_id += 1
+        self.table = table
+        self._items: list[MenuItem] = []
+        self._status = "open"
+        self._tip = 0.0
+
+    @property
+    def status(self) -&gt; str:
+        return self._status
+
+    @property
+    def items(self) -&gt; tuple[MenuItem, ...]:
+        return tuple(self._items)
+
+    @property
+    def tip(self) -&gt; float:
+        return self._tip
+
+    @tip.setter
+    def tip(self, value: float) -&gt; None:
+        if value &lt; 0:
+            raise ValueError(f"tip can't be negative: {value}")
+        self._tip = value
+
+    @classmethod
+    def from_menu(cls, table: int, menu: dict[str, MenuItem], *names: str) -&gt; Order:
+        order = cls(table)
+        for name in names:
+            order.add_item(menu[name])
+        return order
+
+    @staticmethod
+    def format_price(amount: float) -&gt; str:
+        return f"€{amount:.2f}"
+
+    def add_item(self, item: MenuItem) -&gt; None:
+        if self._status != "open":
+            raise ValueError(f"order {self.id} is {self._status}; it can't take items")
+        self._items.append(item)
+
+    def total(self) -&gt; float:
+        return sum(item.price for item in self._items) + self._tip
+
+    def advance(self, new_status: str) -&gt; None:
+        if self._flow.get(self._status) != new_status:
+            raise ValueError(f"can't go from {self._status} to {new_status}")
+        self._status = new_status</code></pre></details>
+      <details><summary>Explanation</summary><p>The counter and the flow belong to the class, so every order shares them; <code>ClassVar</code> tells type checkers they aren’t per-object fields. The underscore fields are the order’s private state. The properties are the public view: <code>status</code> has no setter, so assigning to it raises <code>AttributeError</code>, and <code>items</code> returns a tuple copy so nobody can append behind the order’s back. The <code>tip</code> setter is like a TypeScript <code>set tip(v)</code> accessor and validates every assignment. <code>from_menu</code> is an alternative constructor: it receives the class as <code>cls</code>, so a subclass would build its own type. <code>format_price</code> needs neither the object nor the class, so it’s a <code>@staticmethod</code>.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-3"><p class="task-text">Give <code>Order</code> dunder methods so <code>len</code>, <code>for</code>, <code>in</code>, <code>+</code>, <code>sorted</code>, <code>str</code> and <code>repr</code> all work.</p>
+      <details><summary>Hint</summary><p>Delegate the container methods to <code>self._items</code>. <code>sorted()</code> only needs <code>__lt__</code>. Return <code>NotImplemented</code> from <code>__add__</code> for other types.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">    def __len__(self) -&gt; int:
+        return len(self._items)
+
+    def __iter__(self) -&gt; Iterator[MenuItem]:
+        return iter(self._items)
+
+    def __contains__(self, item: object) -&gt; bool:
+        return item in self._items
+
+    def __add__(self, other: Order) -&gt; Order:
+        if not isinstance(other, Order):
+            return NotImplemented
+        merged = Order(self.table)
+        merged._items = self._items + other._items
+        merged._tip = self._tip + other._tip
+        return merged
+
+    def __lt__(self, other: Order) -&gt; bool:
+        if not isinstance(other, Order):
+            return NotImplemented
+        return self.total() &lt; other.total()
+
+    def __str__(self) -&gt; str:
+        price = self.format_price(self.total())
+        return f"Order #{self.id} table {self.table} [{self.status}] {price}"
+
+    def __repr__(self) -&gt; str:
+        return f"Order(id={self.id}, table={self.table}, items={len(self)})"</code></pre></details>
+      <details><summary>Explanation</summary><p>Each built-in operation calls one dunder method, as in lesson 3.7. <code>__add__</code> builds a brand-new order, so merging two tables’ bills leaves both originals alone; it can set the new order’s private fields because it’s inside the class. The merged order takes the next id from the counter, like any new order. <code>__str__</code> is what a guest sees on the bill, and <code>__repr__</code> is what a developer sees in the debugger. <code>Order</code> keeps the default identity equality: two orders with the same dishes are still different orders.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-4"><p class="task-text">Make <code>Staff</code> an abstract base class with an abstract <code>role</code> property and an abstract <code>work</code> method. Then write <code>Chef</code>, and a <code>HeadChef</code> that overrides <code>role</code>, <code>introduce</code> and <code>daily_pay</code> using <code>super()</code>.</p>
+      <details><summary>Hint</summary><p>For an abstract property, put <code>@property</code> on top of <code>@abstractmethod</code>. <code>HeadChef</code> doesn’t need its own <code>work</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">class Staff(ABC):
+    ...
+    @property
+    @abstractmethod
+    def role(self) -&gt; str: ...
+
+    @abstractmethod
+    def work(self, order: Order) -&gt; None: ...
+
+class Chef(Staff):
+    @property
+    def role(self) -&gt; str:
+        return "chef"
+
+    def work(self, order: Order) -&gt; None:
+        order.advance("cooking")
+        for item in order:
+            if not isinstance(item, Drink):
+                print(f"  {self.name} cooks {item.name}")
+        order.advance("ready")
+
+class HeadChef(Chef):
+    @property
+    def role(self) -&gt; str:
+        return "head chef"
+
+    def introduce(self) -&gt; str:
+        return super().introduce() + " I run this kitchen."
+
+    def daily_pay(self, hours: float) -&gt; float:
+        return super().daily_pay(hours) + 50</code></pre></details>
+      <details><summary>Explanation</summary><p><code>Staff</code> is a contract: it shares <code>introduce</code> and <code>daily_pay</code>, but leaves <code>role</code> and <code>work</code> to each kind of staff member, and Python refuses to create a <code>Staff</code> that doesn’t fill them in. <code>Chef</code> fills both in. <code>HeadChef</code> is a <code>Chef</code>, so it cooks the same way, and overrides only what differs. <code>super()</code> runs the parent’s version first instead of copying its code. A plain class attribute <code>role = "chef"</code> would also satisfy the abstract property, because Python only checks that the name is defined; the property just makes the read-only intent clear.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-5"><p class="task-text">Write a <code>log_action</code> decorator that logs who did what, and a <code>Waiter</code> that has a chef, serves orders and earns tips.</p>
+      <details><summary>Hint</summary><p>Call <code>super().__init__(name, hourly_rate)</code> before storing the chef. Put <code>@wraps(func)</code> on the decorator’s inner wrapper.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="excerpt">def log_action[S: Staff, R](func: Callable[[S, Order], R]) -&gt; Callable[[S, Order], R]:
+    @wraps(func)
+    def wrapper(self: S, order: Order) -&gt; R:
+        print(f"  [log] {type(self).__name__}.{func.__name__}() by {self.name}")
+        return func(self, order)
+
+    return wrapper
+
+class Waiter(Staff):
+    def __init__(self, name: str, hourly_rate: float, chef: Chef) -&gt; None:
+        super().__init__(name, hourly_rate)
+        self.chef = chef
+        self.tips = 0.0
+
+    @property
+    def role(self) -&gt; str:
+        return "waiter"
+
+    @log_action
+    def work(self, order: Order) -&gt; None:
+        for item in order:
+            if isinstance(item, Drink):
+                print(f"  {self.name} pours {item.name}")
+        self.chef.work(order)
+        order.advance("served")
+        self.tips += order.tip
+        print(f"  {order}")
+
+    def daily_pay(self, hours: float) -&gt; float:
+        return super().daily_pay(hours) + self.tips</code></pre></details>
+      <details><summary>Explanation</summary><p>The decorator replaces <code>work</code> with a wrapper that logs first and then calls the original. <code>type(self).__name__</code> gives the real class, so a <code>HeadChef</code> logs as <code>HeadChef.work()</code>. Without <code>@wraps</code>, the method would report its name as <code>wrapper</code> and lose its docstring (lesson 7.3). <code>Waiter</code> inherits from <code>Staff</code> but holds a <code>Chef</code>: it lets <code>super().__init__</code> set the shared fields and then hands the cooking to <code>self.chef.work(order)</code>. Whether that chef is a <code>Chef</code> or a <code>HeadChef</code> doesn’t matter, which is polymorphism at work.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-6"><p class="task-text">Write <code>Restaurant</code>: hire staff, take orders, run a shift that shares the open orders between the waiters, and report revenue and payroll. Then run the file to see the whole restaurant work.</p>
+      <details><summary>Hint</summary><p>Pick the waiters with <code>isinstance(person, Waiter)</code> and give order number <code>i</code> to <code>waiters[i % len(waiters)]</code>.</p></details>
+      <details><summary>Solution</summary><pre><code class="language-python" data-static="course-code">class Restaurant:
+    def __init__(self, name: str, menu: dict[str, MenuItem]) -&gt; None:
+        self.name = name
+        self.menu = menu
+        self.staff: list[Staff] = []
+        self.orders: list[Order] = []
+
+    def hire(self, *people: Staff) -&gt; None:
+        self.staff.extend(people)
+
+    def take_order(self, table: int, *names: str, tip: float = 0.0) -&gt; Order:
+        order = Order.from_menu(table, self.menu, *names)
+        order.tip = tip
+        self.orders.append(order)
+        return order
+
+    def run_shift(self) -&gt; None:
+        waiters = [person for person in self.staff if isinstance(person, Waiter)]
+        if not waiters:
+            raise RuntimeError("hire a waiter before running a shift")
+        open_orders = [order for order in self.orders if order.status == "open"]
+        for position, order in enumerate(open_orders):
+            waiters[position % len(waiters)].work(order)
+
+    def revenue(self) -&gt; float:
+        return sum(order.total() for order in self.orders if order.status == "served")
+
+    def payroll(self, hours: float) -&gt; dict[str, float]:
+        return {str(person): person.daily_pay(hours) for person in self.staff}</code></pre></details>
+      <details><summary>Explanation</summary><p><code>Restaurant</code> is composition again: it has a menu, staff and orders, and coordinates them without inheriting from any of them. <code>take_order</code> sets the tip through the property, so the validation from exercise 2 still applies. <code>payroll</code> is polymorphism: the same <code>daily_pay(hours)</code> call gives a head chef’s bonus and a waiter’s tips, and the restaurant doesn’t need to know which is which. Running the file prints a revenue of €39.50: €12.50 + €7.00 + a €3.00 tip for table 3, and €11.00 + €6.00 for table 5.</p></details>
+      <label class="done"><input type="checkbox"> Done</label></li>
+    <li class="task" data-task="oop-7" data-manual><p class="task-text">Answer three design questions: why <code>Waiter</code> has a chef rather than being one, what changes if <code>Staff</code> becomes a <code>Protocol</code>, and which <code>work()</code> runs for <code>class Sommelier(Waiter, Chef)</code>.</p>
+      <details><summary>Hint</summary><p>Think about which relationship can change, nominal versus structural typing, and <code>Sommelier.__mro__</code>.</p></details>
+      <details><summary>Solution</summary><p>Composition lets you swap the chef (a head chef, or a fake one in a test) and keeps chef behaviour out of the waiter; keep inheritance for a real “is a”. A Protocol accepts any class with a matching <code>work</code>, like a TypeScript interface, but loses the shared code and the runtime check that blocks incomplete classes. The MRO is <code>Sommelier, Waiter, Chef, Staff, ABC, object</code>, so <code>Waiter.work</code> runs, and <code>super()</code> inside <code>Waiter</code> looks in <code>Chef</code> next.</p></details>
       <label class="done"><input type="checkbox"> Done</label></li>
   </ol>
 </template>
@@ -6450,7 +6778,7 @@ print(unresolved_annotations(greet))  # ['user']</code></pre></details>
   var SECTIONS = {
     1: { name: "Python fundamentals", blurb: "Syntax, types, functions and control flow.", ids: ["01", "02", "03", "04"] },
     2: { name: "How Python handles data", blurb: "Names, mutability, truthiness and scope.", ids: ["05", "06", "07", "08"] },
-    3: { name: "Classes and types", blurb: "Classes, validation, the data model and typing.", ids: ["09", "10", "11", "12", "13", "14", "datamodel", "generics"] },
+    3: { name: "Classes and types", blurb: "Classes, validation, the data model and typing.", ids: ["09", "10", "11", "12", "13", "14", "datamodel", "generics", "oop"] },
     4: { name: "Collections and errors", blurb: "Lists, strings, dictionaries, sets and exceptions.", ids: ["15", "16", "17", "smallfeatures", "18"] },
     5: { name: "Modules and tooling", blurb: "Imports, uv, linting and type checking.", ids: ["19", "20", "21"] },
     6: { name: "Testing and debugging", blurb: "Tests, mocks, coverage, debugging and profiling.", ids: ["22", "23", "coverage", "24", "profiling"] },

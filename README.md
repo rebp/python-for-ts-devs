@@ -4,7 +4,7 @@ A hands-on Python course for people who already write TypeScript. Each lesson
 puts TypeScript and Python side by side, explains only what's different, and
 ends with three exercises that check themselves.
 
-- **54 lessons, 162 exercises.** 131 are checked by tests; 31 (predict the
+- **55 lessons, 169 exercises.** 137 are checked by tests; 32 (predict the
   output, REPL experiments, tooling setup, open-ended projects) are short
   READMEs you check yourself.
 - **One command** shows the next exercise, runs its tests and remembers your
@@ -172,6 +172,9 @@ A few lessons are shaped differently:
 
 - **3.6 Typing in depth** also runs `mypy --strict` on your code, so your
   type hints are checked, not just the behaviour.
+- **3.9 OOP in practice** builds one restaurant over six exercises. Each one
+  imports the finished earlier pieces from `restaurant_kitchen.py`, so you can
+  check them one at a time. Solve an exercise before you read that file.
 - **5.1 Modules and imports** is a real package: you edit `shop/pricing.py`,
   `shop/__init__.py` and `main.py`.
 - **5.2 and 5.3** (uv, ruff, mypy) are hands-on tooling tasks, done in a scratch

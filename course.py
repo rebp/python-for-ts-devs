@@ -35,7 +35,7 @@ SECTIONS = {
     2: ("How Python handles data", ("05", "06", "07", "08")),
     3: (
         "Classes and types",
-        ("09", "10", "11", "12", "13", "14", "datamodel", "generics"),
+        ("09", "10", "11", "12", "13", "14", "datamodel", "generics", "oop"),
     ),
     4: ("Collections and errors", ("15", "16", "17", "smallfeatures", "18")),
     5: ("Modules and tooling", ("19", "20", "21")),
@@ -66,6 +66,7 @@ LESSONS = {
     "14": "Typing in depth",
     "datamodel": "The data model: dunder methods",
     "generics": "Generics the modern way",
+    "oop": "OOP in practice: the restaurant",
     "15": "Lists and tuples",
     "16": "Strings in depth",
     "17": "Dicts and sets",
