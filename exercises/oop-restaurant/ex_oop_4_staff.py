@@ -1,6 +1,6 @@
-"""Lesson 3.9 · OOP in practice: the restaurant · exercise 4.
+"""Lesson 4.9 · OOP in practice: the restaurant · exercise 4.
 
-Check your work with: uv run course.py 3.9-4
+Check your work with: uv run course.py 4.9-4
 """
 
 from abc import ABC, abstractmethod  # noqa: F401  (you'll use it)

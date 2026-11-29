@@ -1,6 +1,6 @@
-"""Lesson 10.6 · WebSockets · exercise 2.
+"""Lesson 10.5 · WebSockets · exercise 2.
 
-Check your work with: uv run course.py 10.6-2
+Check your work with: uv run course.py 10.5-2
 """
 
 from websockets.asyncio.server import ServerConnection

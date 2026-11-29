@@ -1,4 +1,4 @@
-"""Tests for exercise 7.1-2 (Comprehensions and lambdas).
+"""Tests for exercise 3.5-2 (Comprehensions and lambdas).
 
 Edit: ex25_2_word_lengths.py::word_lengths
 """

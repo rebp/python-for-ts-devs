@@ -1,6 +1,6 @@
-"""Lesson 3.9 · OOP in practice: the restaurant · exercise 5.
+"""Lesson 4.9 · OOP in practice: the restaurant · exercise 5.
 
-Check your work with: uv run course.py 3.9-5
+Check your work with: uv run course.py 4.9-5
 """
 
 from collections.abc import Callable
@@ -19,7 +19,7 @@ def log_action[S: Staff, R](
     "  [log] Waiter.work() by Raj", then calls func and returns its result.
 
     Put @wraps(func) on the wrapper. Without it, the decorated method would
-    be called "wrapper" and lose its docstring (lesson 7.3 explains why).
+    be called "wrapper" and lose its docstring (lesson 5.2 explains why).
     """
     raise NotImplementedError("Your code here")
 

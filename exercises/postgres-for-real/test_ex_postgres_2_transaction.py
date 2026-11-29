@@ -1,4 +1,4 @@
-"""Tests for exercise 10.3-2.
+"""Tests for exercise 10.4-2.
 
 Edit: ex_postgres_2_transaction.py::in_transaction
 """

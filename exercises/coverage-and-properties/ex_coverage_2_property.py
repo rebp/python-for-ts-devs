@@ -1,4 +1,4 @@
-"""Lesson 6.3 · Coverage and property-based tests · exercise 2.
+"""Lesson 7.3 · Coverage and property-based tests · exercise 2.
 
 Write a Hypothesis property for normalize: words separated by arbitrary
 whitespace should become the same words separated by single spaces. The

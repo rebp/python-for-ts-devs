@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.3-1 (Enums and match)."""
+"""Reference solution for exercise 4.4-1 (Enums and match)."""
 
 import math
 from dataclasses import dataclass

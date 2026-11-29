@@ -1,4 +1,4 @@
-"""Reference solution for exercise 12.2-2."""
+"""Reference solution for exercise 13.2-2."""
 
 import polars as pl
 

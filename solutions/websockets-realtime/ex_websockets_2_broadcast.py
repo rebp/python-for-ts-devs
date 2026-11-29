@@ -1,4 +1,4 @@
-"""Reference solution for exercise 10.6-2."""
+"""Reference solution for exercise 10.5-2."""
 
 from websockets.asyncio.server import ServerConnection
 from websockets.exceptions import ConnectionClosed

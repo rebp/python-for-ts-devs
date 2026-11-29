@@ -1,4 +1,4 @@
-"""Tests for exercise 11.2-1.
+"""Tests for exercise 12.2-1.
 
 Edit: ex_ci_1_versions.py::select_versions
 """

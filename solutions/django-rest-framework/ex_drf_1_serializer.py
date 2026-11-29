@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14.3-1."""
+"""Reference solution for exercise 11.3-1."""
 
 from typing import Any
 

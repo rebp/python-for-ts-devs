@@ -1,6 +1,6 @@
-"""Lesson 6.1 · Testing with pytest · exercise 1.
+"""Lesson 7.1 · Testing with pytest · exercise 1.
 
-Write tests for your slugify from lesson 4.2, including one parametrized test
+Write tests for your slugify from lesson 3.2, including one parametrized test
 with at least three cases.
 
 slugify is imported from slugify.py in this folder. Your tests should notice

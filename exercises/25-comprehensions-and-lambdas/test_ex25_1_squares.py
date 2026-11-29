@@ -1,4 +1,4 @@
-"""Tests for exercise 7.1-1 (Comprehensions and lambdas).
+"""Tests for exercise 3.5-1 (Comprehensions and lambdas).
 
 Edit: ex25_1_squares.py::even_squares
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.9-4."""
+"""Reference solution for exercise 4.9-4."""
 
 from abc import ABC, abstractmethod
 

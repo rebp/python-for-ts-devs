@@ -1,6 +1,6 @@
-"""Lesson 6.5 · Profiling and performance · exercise 1.
+"""Lesson 7.6 · Profiling and performance · exercise 1.
 
-Check your work with: uv run course.py 6.5-1
+Check your work with: uv run course.py 7.6-1
 """
 
 from collections.abc import Iterable

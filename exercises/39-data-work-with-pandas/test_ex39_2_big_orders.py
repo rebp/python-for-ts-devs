@@ -1,4 +1,4 @@
-"""Tests for exercise 12.1-2 (Data work with pandas).
+"""Tests for exercise 13.1-2 (Data work with pandas).
 
 Edit: ex39_2_big_orders.py::big_orders
 """

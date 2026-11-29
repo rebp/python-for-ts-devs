@@ -1,4 +1,4 @@
-"""Reference solution for exercise 4.2-3 (Strings in depth)."""
+"""Reference solution for exercise 3.2-3 (Strings in depth)."""
 
 
 def print_table(items: list[tuple[str, float]]) -> None:

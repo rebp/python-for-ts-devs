@@ -1,4 +1,4 @@
-"""Tests for exercise 10.4-2 (Choosing a web framework).
+"""Tests for exercise 10.7-2 (Choosing a web framework).
 
 Edit: ex35_2_search.py::search_items
 """

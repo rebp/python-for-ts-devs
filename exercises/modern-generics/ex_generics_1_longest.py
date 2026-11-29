@@ -1,6 +1,6 @@
-"""Lesson 3.8 · Generics the modern way · exercise 1.
+"""Lesson 4.8 · Generics the modern way · exercise 1.
 
-Check your work with: uv run course.py 3.8-1
+Check your work with: uv run course.py 4.8-1
 """
 
 from collections.abc import Sequence, Sized

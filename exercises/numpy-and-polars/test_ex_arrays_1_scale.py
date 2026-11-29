@@ -1,4 +1,4 @@
-"""Tests for exercise 12.2-1.
+"""Tests for exercise 13.2-1.
 
 Edit: ex_arrays_1_scale.py::scale_nonnegative
 """

@@ -1,4 +1,4 @@
-# Exercise 4.6-3: Predict the matches
+# Exercise 3.3-3: Predict the matches
 
 Predict what each line prints, then explain why.
 

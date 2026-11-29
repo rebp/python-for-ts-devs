@@ -1,4 +1,4 @@
-"""Reference solution for exercise 4.3-1 (Dicts and sets)."""
+"""Reference solution for exercise 3.4-1 (Dicts and sets)."""
 
 from collections import Counter
 

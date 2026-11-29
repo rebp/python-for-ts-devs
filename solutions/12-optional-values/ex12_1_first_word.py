@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.4-1 (Optional values)."""
+"""Reference solution for exercise 4.5-1 (Optional values)."""
 
 
 def first_word(text: str) -> str | None:

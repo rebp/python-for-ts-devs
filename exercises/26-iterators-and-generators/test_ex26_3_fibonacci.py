@@ -1,4 +1,4 @@
-"""Tests for exercise 7.2-3 (Iterators and generators).
+"""Tests for exercise 5.1-3 (Iterators and generators).
 
 Edit: ex26_3_fibonacci.py::fibonacci
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 3.9-5.
+"""Tests for exercise 4.9-5.
 
 Edit: ex_oop_5_waiter.py::Waiter
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 4.4-2.
+"""Tests for exercise 3.6-2.
 
 Edit: ex_smallfeatures_2_find.py::find_index
 """

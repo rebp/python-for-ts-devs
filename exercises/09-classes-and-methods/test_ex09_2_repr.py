@@ -1,4 +1,4 @@
-"""Tests for exercise 3.1-2 (Classes and methods).
+"""Tests for exercise 4.1-2 (Classes and methods).
 
 Edit: ex09_2_repr.py::Account.__repr__
 """

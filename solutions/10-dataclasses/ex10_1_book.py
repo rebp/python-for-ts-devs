@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.2-1 (Dataclasses)."""
+"""Reference solution for exercise 4.2-1 (Dataclasses)."""
 
 from dataclasses import dataclass, field
 

@@ -1,4 +1,4 @@
-# Exercise 4.4-3: Read the small syntax (answer)
+# Exercise 3.6-3: Read the small syntax (answer)
 
 `(1)` is an `int`; `(1,)` is a one-element tuple. With
 `first, *middle, last = [1, 2, 3, 4]`, the values are `1`, `[2, 3]`, and `4`.

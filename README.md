@@ -4,7 +4,7 @@ A hands-on Python course for people who already write TypeScript. Each lesson
 puts TypeScript and Python side by side, explains only what's different, and
 ends with three exercises that check themselves.
 
-- **63 lessons, 193 exercises.** 153 are checked by tests; 40 (predict the
+- **65 lessons, 199 exercises.** 157 are checked by tests; 42 (predict the
   output, REPL experiments, tooling setup, open-ended projects) are short
   READMEs you check yourself.
 - **One command** shows the next exercise, runs its tests and remembers your
@@ -23,7 +23,7 @@ PowerShell or the VS Code terminal.
   Python 3.15 the first time you run the course.
 - **A browser** for the lessons, and **an editor** for the exercises. VS Code
   works well (see [Tips](#tips)).
-- Only for exercise 11.1-3: Docker and Node.js.
+- Only for exercise 12.1-3: Docker and Node.js.
 
 Install uv with one command:
 
@@ -89,7 +89,7 @@ For each lesson:
 3. **Compare with the solution** in `solutions/` once your tests pass, or
    when you're stuck.
 
-The lessons build on each other, so go in order the first time. Lesson 5.2
+The lessons build on each other, so go in order the first time. Lesson 6.2
 explains uv properly; until then, `uv sync` and `uv run` are all you need.
 Use **Jump to practice** in a lesson to go straight to its exercises. The
 website remembers the last lesson you opened and your checkmarks in that
@@ -170,23 +170,24 @@ conftest.py, course_helpers.py   test plumbing you can ignore
 
 A few lessons are shaped differently:
 
-- **3.6 Typing in depth** also runs `mypy --strict` on your code, so your
+- **4.7 Typing in depth** also runs `mypy --strict` on your code, so your
   type hints are checked, not just the behaviour.
-- **3.9 OOP in practice** builds one restaurant over six exercises. Each one
+- **4.9 OOP in practice** builds one restaurant over six exercises. Each one
   imports the finished earlier pieces from `restaurant_kitchen.py`, so you can
   check them one at a time. Solve an exercise before you read that file.
-- **5.1 Modules and imports** is a real package: you edit `shop/pricing.py`,
+- **6.1 Modules and imports** is a real package: you edit `shop/pricing.py`,
   `shop/__init__.py` and `main.py`.
-- **5.2 and 5.3** (uv, ruff, mypy) are hands-on tooling tasks, done in a scratch
+- **6.2 and 6.3** (uv, ruff, mypy) are hands-on tooling tasks, done in a scratch
   project, so they're all README exercises.
-- **6.1 Testing with pytest**, **6.2-1**, **6.2-2** and **10.1-3** turn it around:
+- **7.1 Testing with pytest**, **7.2-1**, **7.2-2** and **10.1-3** turn it around:
   *you* write the tests. They're checked by running your tests against working
   code (they must pass) and against deliberately broken versions (they must
   fail).
-- The later topics go past the language: choosing a web
-  framework, structuring and shipping a FastAPI service, command-line tools with
-  Typer, and data work with pandas. **11.1-3** builds a Docker image and a
-  TypeScript client, so it needs Docker and Node.js. **13.1** has
+- The later topics go past the language: structuring a FastAPI service,
+  WebSockets and GraphQL, choosing a web framework, Django with Django REST
+  Framework and Celery, shipping a service, command-line tools with Typer, and
+  data work with pandas. **12.1-3** builds a Docker image and a
+  TypeScript client, so it needs Docker and Node.js. **14.3** has
   open-ended projects instead of tests.
 
 ## Tips
@@ -211,7 +212,7 @@ A few lessons are shaped differently:
   same path. Try for a while first, then compare. There's often more than one
   good answer: the tests check behaviour, and only occasionally the technique
   the lesson is about (for example, that you used a comprehension or `yield`).
-- **Lint your code** the way lesson 5.3 teaches: `uv run ruff check exercises`.
+- **Lint your code** the way lesson 6.3 teaches: `uv run ruff check exercises`.
 
 ## Troubleshooting
 

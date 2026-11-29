@@ -1,4 +1,4 @@
-# Exercise 14.3-3: Design a reviews API (answer)
+# Exercise 11.3-3: Design a reviews API (answer)
 
 1. A `ReviewViewSet(ModelViewSet)` registered on a `DefaultRouter` at
    `reviews` gives:

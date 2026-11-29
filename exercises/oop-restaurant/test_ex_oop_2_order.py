@@ -1,4 +1,4 @@
-"""Tests for exercise 3.9-2.
+"""Tests for exercise 4.9-2.
 
 Edit: ex_oop_2_order.py::Order
 """

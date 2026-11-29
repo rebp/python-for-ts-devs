@@ -1,4 +1,4 @@
-# Exercise 3.7-3: Predict hashability
+# Exercise 4.3-3: Predict hashability
 
 A class defines `__eq__` but does not define `__hash__`. Predict what happens
 when you add an instance to a set, and explain one safe way to make instances

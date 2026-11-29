@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.3-3 (Enums and match)."""
+"""Reference solution for exercise 4.4-3 (Enums and match)."""
 
 from enum import Enum
 

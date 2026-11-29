@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.9-5."""
+"""Reference solution for exercise 4.9-5."""
 
 from collections.abc import Callable
 from functools import wraps

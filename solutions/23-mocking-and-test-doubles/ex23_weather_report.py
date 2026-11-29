@@ -1,4 +1,4 @@
-"""The code that exercise 6.2-2 tests. You don't need to change it."""
+"""The code that exercise 7.2-2 tests. You don't need to change it."""
 
 from ex23_weather_api import fetch_temperature
 

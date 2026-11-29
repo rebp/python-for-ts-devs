@@ -1,4 +1,4 @@
-"""Lesson 10.2 · Databases · exercise 1.
+"""Lesson 10.3 · Databases · exercise 1.
 
 Check your work with: uv run course.py
 """

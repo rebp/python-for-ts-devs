@@ -1,4 +1,4 @@
-"""Reference solution for exercise 7.1-2 (Comprehensions and lambdas)."""
+"""Reference solution for exercise 3.5-2 (Comprehensions and lambdas)."""
 
 
 def word_lengths(sentence: str) -> dict[str, int]:

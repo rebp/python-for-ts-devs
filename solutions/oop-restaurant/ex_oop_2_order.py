@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.9-2."""
+"""Reference solution for exercise 4.9-2."""
 
 from dataclasses import dataclass
 from typing import ClassVar

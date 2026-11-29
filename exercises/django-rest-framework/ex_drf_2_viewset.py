@@ -1,6 +1,6 @@
-"""Lesson 14.3 · Django REST Framework · exercise 2.
+"""Lesson 11.3 · Django REST Framework · exercise 2.
 
-Check your work with: uv run course.py 14.3-2
+Check your work with: uv run course.py 11.3-2
 
 The Post model is done. Build a /posts/ API for it:
 

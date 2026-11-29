@@ -1,6 +1,6 @@
-"""Lesson 3.9 · OOP in practice: the restaurant · exercise 1.
+"""Lesson 4.9 · OOP in practice: the restaurant · exercise 1.
 
-Check your work with: uv run course.py 3.9-1
+Check your work with: uv run course.py 4.9-1
 """
 
 

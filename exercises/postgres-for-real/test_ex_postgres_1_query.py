@@ -1,4 +1,4 @@
-"""Tests for exercise 10.3-1.
+"""Tests for exercise 10.4-1.
 
 Edit: ex_postgres_1_query.py::active_users_in_region
 """

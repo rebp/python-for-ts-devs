@@ -1,4 +1,4 @@
-"""Tests for exercise 10.6-1.
+"""Tests for exercise 10.5-1.
 
 Edit: ex_websockets_1_dispatch.py::dispatch
 """

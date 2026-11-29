@@ -1,4 +1,4 @@
-"""Tests for exercise 6.3-2.
+"""Tests for exercise 7.3-2.
 
 Edit: ex_coverage_2_property.py::test_words
 """

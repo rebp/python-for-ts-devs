@@ -1,4 +1,4 @@
-"""Reference solution for exercise 12.2-1."""
+"""Reference solution for exercise 13.2-1."""
 
 import numpy as np
 from numpy.typing import NDArray

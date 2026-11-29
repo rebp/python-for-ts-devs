@@ -1,4 +1,4 @@
-"""Tests for exercise 6.5-2.
+"""Tests for exercise 7.6-2.
 
 Edit: ex_profiling_2_queue.py::drain_queue
 """

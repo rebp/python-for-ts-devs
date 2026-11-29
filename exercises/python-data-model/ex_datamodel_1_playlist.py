@@ -1,6 +1,6 @@
-"""Lesson 3.7 · The data model · exercise 1.
+"""Lesson 4.3 · The data model · exercise 1.
 
-Check your work with: uv run course.py 3.7-1
+Check your work with: uv run course.py 4.3-1
 """
 
 from collections.abc import Iterator

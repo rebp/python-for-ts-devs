@@ -1,4 +1,4 @@
-"""Tests for exercise 13.3-1.
+"""Tests for exercise 14.2-1.
 
 Edit: ex_modern_1_template.py::render_html
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 3.7-1.
+"""Tests for exercise 4.3-1.
 
 Edit: ex_datamodel_1_playlist.py::Playlist
 """

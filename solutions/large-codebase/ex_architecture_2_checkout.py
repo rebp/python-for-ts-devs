@@ -1,4 +1,4 @@
-"""Reference solution for exercise 13.2-2."""
+"""Reference solution for exercise 14.1-2."""
 
 from collections.abc import Callable
 

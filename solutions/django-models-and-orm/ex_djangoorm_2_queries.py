@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14.1-2."""
+"""Reference solution for exercise 11.1-2."""
 
 from typing import Self
 

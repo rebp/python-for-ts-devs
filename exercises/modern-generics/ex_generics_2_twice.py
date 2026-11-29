@@ -1,6 +1,6 @@
-"""Lesson 3.8 · Generics the modern way · exercise 2.
+"""Lesson 4.8 · Generics the modern way · exercise 2.
 
-Check your work with: uv run course.py 3.8-2
+Check your work with: uv run course.py 4.8-2
 """
 
 from collections.abc import Callable

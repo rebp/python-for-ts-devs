@@ -1,4 +1,4 @@
-# Exercise 5.3-2: Lint and auto-fix with ruff (answer)
+# Exercise 6.3-2: Lint and auto-fix with ruff (answer)
 
 ```python
 import os        # F401: `os` imported but unused. --fix removes it

@@ -1,4 +1,4 @@
-"""Tests for exercise 3.9-6.
+"""Tests for exercise 4.9-6.
 
 Edit: ex_oop_6_restaurant.py::Restaurant
 """

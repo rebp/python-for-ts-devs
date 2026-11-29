@@ -1,6 +1,6 @@
-"""Lesson 14.1 · Django models and the ORM · exercise 1.
+"""Lesson 11.1 · Django models and the ORM · exercise 1.
 
-Check your work with: uv run course.py 14.1-1
+Check your work with: uv run course.py 11.1-1
 
 Give these three models their fields, relations and Meta options.
 Keep `app_label = "djangoorm_1"` in every Meta.

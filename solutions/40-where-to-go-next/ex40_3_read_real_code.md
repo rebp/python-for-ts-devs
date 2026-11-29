@@ -1,10 +1,10 @@
-# Exercise 13.1-3: Read real Python (answer)
+# Exercise 14.3-3: Read real Python (answer)
 
 Some of what you'll find, depending on the library you picked:
 
 - **`fastapi/routing.py`**: `APIRouter` and `APIRoute` are classes with long,
   fully typed `__init__` methods. The `get`, `post` and other methods return
-  decorators (lesson 7.3), which is exactly why `@router.get("/")` works.
+  decorators (lesson 5.2), which is exactly why `@router.get("/")` works.
 - **`fastapi/params.py` and `fastapi/param_functions.py`**: `Query`,
   `Header` and `Depends` are small classes that only store metadata. FastAPI
   reads them back from your `Annotated[...]` hints.
@@ -16,7 +16,7 @@ Some of what you'll find, depending on the library you picked:
   subclass that collects values from several sources (init arguments,
   environment variables, `.env` files and secrets) in a fixed priority order.
 - **`sqlalchemy/orm/session.py`**: `Session` defines `__enter__` and
-  `__exit__` (lesson 7.4), which is why lesson 10.2 writes
+  `__exit__` (lesson 5.3), which is why lesson 10.3 writes
   `with Session(engine) as session:` and the session is closed for you.
 
 Things you may have met that the course didn't cover: `__slots__`,

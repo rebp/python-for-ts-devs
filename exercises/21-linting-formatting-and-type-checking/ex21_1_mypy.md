@@ -1,4 +1,4 @@
-# Exercise 5.3-1: Catch a type error with mypy
+# Exercise 6.3-1: Catch a type error with mypy
 
 mypy is already a dev dependency of this exercise pack.
 

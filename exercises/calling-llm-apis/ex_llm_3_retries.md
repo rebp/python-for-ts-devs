@@ -1,4 +1,4 @@
-# Exercise 12.3-3: Plan retries and timeouts
+# Exercise 13.3-3: Plan retries and timeouts
 
 An API call times out after the provider may already have processed it.
 Explain why blindly retrying can duplicate work or cost, what you would log

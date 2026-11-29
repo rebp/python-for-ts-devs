@@ -1,4 +1,4 @@
-# Exercise 12.2-3: Choose a data tool (answer)
+# Exercise 13.2-3: Choose a data tool (answer)
 
 Use NumPy for numerical arrays and vectorized math. Keep pandas when its
 ecosystem and existing code fit the work. Consider Polars for columnar queries

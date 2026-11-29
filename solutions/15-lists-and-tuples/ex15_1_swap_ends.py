@@ -1,4 +1,4 @@
-"""Reference solution for exercise 4.1-1 (Lists and tuples)."""
+"""Reference solution for exercise 3.1-1 (Lists and tuples)."""
 
 
 def swap_ends(items: list) -> list:

@@ -1,4 +1,4 @@
-"""Tests for exercise 4.3-1 (Dicts and sets).
+"""Tests for exercise 3.4-1 (Dicts and sets).
 
 Edit: ex17_1_word_count.py::count_words
 """

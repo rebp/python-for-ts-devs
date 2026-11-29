@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11.1-1 (Shipping a web service)."""
+"""Reference solution for exercise 12.1-1 (Shipping a web service)."""
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

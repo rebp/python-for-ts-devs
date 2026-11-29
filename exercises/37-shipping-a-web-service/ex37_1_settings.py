@@ -1,4 +1,4 @@
-"""Lesson 11.1 · Shipping a web service · exercise 1.
+"""Lesson 12.1 · Shipping a web service · exercise 1.
 
 Check your work with: uv run course.py
 """

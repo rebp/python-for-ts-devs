@@ -1,6 +1,6 @@
-"""Lesson 1.10.3 · Postgres for real · exercise 2.
+"""Lesson 10.4 · Postgres for real · exercise 2.
 
-Check your work with: uv run course.py 10.3-2
+Check your work with: uv run course.py 10.4-2
 """
 
 from collections.abc import Awaitable, Callable

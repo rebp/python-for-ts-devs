@@ -1,4 +1,4 @@
-# Exercise 13.3-3: Check your interpreter (answer)
+# Exercise 14.2-3: Check your interpreter (answer)
 
 The normal CPython build uses the GIL. A free-threaded build can run Python
 threads in parallel, although some extensions can re-enable the GIL.

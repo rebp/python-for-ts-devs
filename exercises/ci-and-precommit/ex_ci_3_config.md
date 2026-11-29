@@ -1,4 +1,4 @@
-# Exercise 11.2-3: Plan local and CI checks
+# Exercise 12.2-3: Plan local and CI checks
 
 Draft a GitHub Actions matrix for the Python versions your project supports,
 using `astral-sh/setup-uv` with caching and `uv sync --locked`. Add local

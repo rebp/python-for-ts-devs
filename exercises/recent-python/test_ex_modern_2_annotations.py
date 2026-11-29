@@ -1,4 +1,4 @@
-"""Tests for exercise 13.3-2.
+"""Tests for exercise 14.2-2.
 
 Edit: ex_modern_2_annotations.py::unresolved_annotations
 """

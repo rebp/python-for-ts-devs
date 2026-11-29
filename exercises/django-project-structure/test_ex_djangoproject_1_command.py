@@ -1,4 +1,4 @@
-"""Tests for exercise 14.2-1.
+"""Tests for exercise 11.2-1.
 
 Edit: ex_djangoproject_1_command.py
 """

@@ -1,6 +1,6 @@
-"""Lesson 1.12.3 · Calling LLM APIs · exercise 2.
+"""Lesson 13.3 · Calling LLM APIs · exercise 2.
 
-Check your work with: uv run course.py 12.3-2
+Check your work with: uv run course.py 13.3-2
 """
 
 from openai import AsyncOpenAI

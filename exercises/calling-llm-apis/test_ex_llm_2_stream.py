@@ -1,4 +1,4 @@
-"""Tests for exercise 12.3-2.
+"""Tests for exercise 13.3-2.
 
 Edit: ex_llm_2_stream.py::collect_text
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11.1-2 (Shipping a web service)."""
+"""Reference solution for exercise 12.1-2 (Shipping a web service)."""
 
 import logging
 import time

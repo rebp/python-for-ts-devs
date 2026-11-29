@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.4-3 (Debugging)."""
+"""Reference solution for exercise 7.4-3 (Debugging)."""
 
 import logging
 from collections.abc import Callable

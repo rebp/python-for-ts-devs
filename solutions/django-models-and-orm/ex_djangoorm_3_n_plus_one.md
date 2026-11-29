@@ -1,4 +1,4 @@
-# Exercise 14.1-3: Spot and fix an N+1 (answer)
+# Exercise 11.1-3: Spot and fix an N+1 (answer)
 
 1. `len(loans)` runs the first query. `filter()` only builds a QuerySet that
    describes the SQL; Django runs it when the queryset is evaluated: when you

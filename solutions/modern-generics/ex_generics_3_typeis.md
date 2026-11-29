@@ -1,4 +1,4 @@
-# Exercise 3.8-3: Narrow both branches (answer)
+# Exercise 4.8-3: Narrow both branches (answer)
 
 ```python
 from typing import TypeIs, assert_type

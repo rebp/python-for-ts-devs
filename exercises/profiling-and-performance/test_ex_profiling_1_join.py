@@ -1,4 +1,4 @@
-"""Tests for exercise 6.5-1.
+"""Tests for exercise 7.6-1.
 
 Edit: ex_profiling_1_join.py::join_fragments
 """

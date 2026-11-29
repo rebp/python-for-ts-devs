@@ -1,4 +1,4 @@
-"""Lesson 12.1 · Data work with pandas · exercise 2.
+"""Lesson 13.1 · Data work with pandas · exercise 2.
 
 Check your work with: uv run course.py
 """

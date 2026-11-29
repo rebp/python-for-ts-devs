@@ -1,4 +1,4 @@
-# Exercise 14.2-3: Data migrations and renaming a field (answer)
+# Exercise 11.2-3: Data migrations and renaming a field (answer)
 
 1. The migration:
 

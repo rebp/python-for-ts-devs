@@ -1,4 +1,4 @@
-# Exercise 6.5-3: Choose a measurement
+# Exercise 7.6-3: Choose a measurement
 
 You have a slow script and do not know which function is responsible. Choose
 between `timeit`, `cProfile` with snakeviz, and `py-spy`; then explain how you

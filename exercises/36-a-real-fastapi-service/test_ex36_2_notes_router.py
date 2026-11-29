@@ -1,4 +1,4 @@
-"""Tests for exercise 10.5-2 (A real FastAPI service).
+"""Tests for exercise 10.2-2 (A real FastAPI service).
 
 Edit: ex36_2_notes_router.py::list_notes
 """

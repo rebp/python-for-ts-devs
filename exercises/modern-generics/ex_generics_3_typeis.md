@@ -1,4 +1,4 @@
-# Exercise 3.8-3: Narrow both branches
+# Exercise 4.8-3: Narrow both branches
 
 Write an `is_text(value: str | int) -> TypeIs[str]` predicate using
 `isinstance`. In a function receiving `str | int`, call it in an `if`.

@@ -1,4 +1,4 @@
-"""Loans in a small library app. Exercise 14.4-1 tests this file; don't change it."""
+"""Loans in a small library app. Exercise 11.4-1 tests this file; don't change it."""
 
 import datetime as dt
 

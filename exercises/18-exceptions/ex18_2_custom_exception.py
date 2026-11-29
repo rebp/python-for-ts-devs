@@ -1,4 +1,4 @@
-"""Lesson 4.5 · Exceptions · exercise 2.
+"""Lesson 3.7 · Exceptions · exercise 2.
 
 Check your work with: uv run course.py
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 4.4-1.
+"""Tests for exercise 3.6-1.
 
 Edit: ex_smallfeatures_1_clean.py::clean_lines
 """

@@ -1,4 +1,4 @@
-# Exercise 5.2-2: Add a dependency
+# Exercise 6.2-2: Add a dependency
 
 In your `hello-uv` project from the previous exercise:
 

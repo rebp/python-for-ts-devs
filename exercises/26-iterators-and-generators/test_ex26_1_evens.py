@@ -1,4 +1,4 @@
-"""Tests for exercise 7.2-1 (Iterators and generators).
+"""Tests for exercise 5.1-1 (Iterators and generators).
 
 Edit: ex26_1_evens.py::evens
 """

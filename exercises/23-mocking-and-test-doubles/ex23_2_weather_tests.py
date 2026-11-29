@@ -1,4 +1,4 @@
-"""Lesson 6.2 · Mocking and test doubles · exercise 2.
+"""Lesson 7.2 · Mocking and test doubles · exercise 2.
 
 Test describe() from ex23_weather_report.py. It calls fetch_temperature, which
 would need the network, so replace it with unittest.mock.patch.

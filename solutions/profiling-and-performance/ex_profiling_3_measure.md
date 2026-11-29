@@ -1,4 +1,4 @@
-# Exercise 6.5-3: Choose a measurement (answer)
+# Exercise 7.6-3: Choose a measurement (answer)
 
 Start with `cProfile` and inspect the results with snakeviz, or use `py-spy`
 to sample a running process. Once a hot operation is identified, use `timeit`

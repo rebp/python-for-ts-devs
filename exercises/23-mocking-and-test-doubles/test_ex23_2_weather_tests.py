@@ -1,4 +1,4 @@
-"""Tests for exercise 6.2-2 (Mocking and test doubles).
+"""Tests for exercise 7.2-2 (Mocking and test doubles).
 
 Edit: ex23_2_weather_tests.py::
 """

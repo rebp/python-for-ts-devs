@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.4-2 (Optional values)."""
+"""Reference solution for exercise 4.5-2 (Optional values)."""
 
 
 def parse_int(s: str) -> int | None:

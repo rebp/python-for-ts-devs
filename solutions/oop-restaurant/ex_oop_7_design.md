@@ -1,4 +1,4 @@
-# Exercise 3.9-7: Design choices (answer)
+# Exercise 4.9-7: Design choices (answer)
 
 1. A waiter isn't a kind of chef, it works with one. Holding a `Chef` lets you
    swap in any chef (a `HeadChef`, or a fake one in a test) without touching

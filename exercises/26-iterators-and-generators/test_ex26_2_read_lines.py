@@ -1,4 +1,4 @@
-"""Tests for exercise 7.2-2 (Iterators and generators).
+"""Tests for exercise 5.1-2 (Iterators and generators).
 
 Edit: ex26_2_read_lines.py::read_lines
 """

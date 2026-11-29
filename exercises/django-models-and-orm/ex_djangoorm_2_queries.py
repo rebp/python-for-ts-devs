@@ -1,6 +1,6 @@
-"""Lesson 14.1 · Django models and the ORM · exercise 2.
+"""Lesson 11.1 · Django models and the ORM · exercise 2.
 
-Check your work with: uv run course.py 14.1-2
+Check your work with: uv run course.py 11.1-2
 
 The models are done. Write `BookQuerySet.available` and the query functions.
 Results follow each model's Meta ordering. The tests also count the SQL

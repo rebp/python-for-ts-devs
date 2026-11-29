@@ -1,4 +1,4 @@
-"""Tests for exercise 7.1-3 (Comprehensions and lambdas).
+"""Tests for exercise 3.5-3 (Comprehensions and lambdas).
 
 Edit: ex25_3_any_all.py::someone_failed
 """

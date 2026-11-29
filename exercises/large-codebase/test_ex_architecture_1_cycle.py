@@ -1,4 +1,4 @@
-"""Tests for exercise 13.2-1.
+"""Tests for exercise 14.1-1.
 
 Edit: ex_architecture_1_shop/models.py
 """

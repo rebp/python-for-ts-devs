@@ -1,4 +1,4 @@
-"""Tests for exercise 3.8-2.
+"""Tests for exercise 4.8-2.
 
 Edit: ex_generics_2_twice.py::twice
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 7.2-3 (Iterators and generators)."""
+"""Reference solution for exercise 5.1-3 (Iterators and generators)."""
 
 from collections.abc import Iterator
 from itertools import islice

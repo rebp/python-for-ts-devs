@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.3-1."""
+"""Reference solution for exercise 7.3-1."""
 
 
 def clamp(value: int, lower: int, upper: int) -> int:

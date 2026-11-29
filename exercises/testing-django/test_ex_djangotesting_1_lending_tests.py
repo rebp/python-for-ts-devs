@@ -1,8 +1,8 @@
-"""Tests for exercise 14.4-1.
+"""Tests for exercise 11.4-1.
 
 Edit: ex_djangotesting_1_lending_tests.py::
 
-Your tests run in a separate pytest process, like the checks in lesson 6.1.
+Your tests run in a separate pytest process, like the checks in lesson 7.1.
 `run_learner_tests` in course_helpers.py skips conftest files, and Django
 needs one to be configured, so this file has its own runner: it copies your
 test file into a temporary folder next to a conftest.py that calls

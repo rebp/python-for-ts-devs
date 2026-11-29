@@ -1,4 +1,4 @@
-"""Lesson 7.3 · Decorators · exercise 3.
+"""Lesson 5.2 · Decorators · exercise 3.
 
 Check your work with: uv run course.py
 """

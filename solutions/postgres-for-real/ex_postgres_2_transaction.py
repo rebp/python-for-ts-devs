@@ -1,4 +1,4 @@
-"""Reference solution for exercise 10.3-2."""
+"""Reference solution for exercise 10.4-2."""
 
 from collections.abc import Awaitable, Callable
 

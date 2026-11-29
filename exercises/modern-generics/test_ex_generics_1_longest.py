@@ -1,4 +1,4 @@
-"""Tests for exercise 3.8-1.
+"""Tests for exercise 4.8-1.
 
 Edit: ex_generics_1_longest.py::longest
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 4.1-1 (Lists and tuples).
+"""Tests for exercise 3.1-1 (Lists and tuples).
 
 Edit: ex15_1_swap_ends.py::swap_ends
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 13.3-2."""
+"""Reference solution for exercise 14.2-2."""
 
 import annotationlib
 from collections.abc import Callable

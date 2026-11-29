@@ -1,4 +1,4 @@
-# Exercise 11.3-3: Rehearse a release
+# Exercise 12.3-3: Rehearse a release
 
 In a scratch package, identify the metadata, build backend and console script
 entry point. Write the commands to build a wheel and source distribution, then

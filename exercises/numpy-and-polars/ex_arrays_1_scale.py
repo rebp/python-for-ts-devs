@@ -1,6 +1,6 @@
-"""Lesson 1.12.2 · NumPy and Polars · exercise 1.
+"""Lesson 13.2 · NumPy and Polars · exercise 1.
 
-Check your work with: uv run course.py 12.2-1
+Check your work with: uv run course.py 13.2-1
 """
 
 import numpy as np

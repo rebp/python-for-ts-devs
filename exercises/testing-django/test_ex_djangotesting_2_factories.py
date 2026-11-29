@@ -1,4 +1,4 @@
-"""Tests for exercise 14.4-2.
+"""Tests for exercise 11.4-2.
 
 Edit: ex_djangotesting_2_factories.py
 """

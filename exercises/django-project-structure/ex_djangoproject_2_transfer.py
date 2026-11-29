@@ -1,6 +1,6 @@
-"""Lesson 14.2 · Django projects: settings, migrations and the admin · exercise 2.
+"""Lesson 11.2 · Django projects: settings, migrations and the admin · exercise 2.
 
-Check your work with: uv run course.py 14.2-2
+Check your work with: uv run course.py 11.2-2
 
 The models are done. Keep `app_label = "djangoproject_2"`.
 

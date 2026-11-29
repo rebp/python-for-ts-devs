@@ -1,4 +1,4 @@
-# Exercise 13.2-3: Set a dependency rule (answer)
+# Exercise 14.1-3: Set a dependency rule (answer)
 
 ```toml
 [tool.importlinter]

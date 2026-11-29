@@ -1,4 +1,7 @@
-"""Tests for exercise 8.4-2."""
+"""Tests for exercise 8.4-2.
+
+Edit: ex_eventloop_2_bridge.py::collect_readings
+"""
 
 import asyncio
 import threading

@@ -1,4 +1,4 @@
-# Exercise 10.3-3: Review a migration (answer)
+# Exercise 10.4-3: Review a migration (answer)
 
 A rename can appear as a drop and an add, which could discard existing data.
 Review the generated operations, constraints, indexes, data migration and

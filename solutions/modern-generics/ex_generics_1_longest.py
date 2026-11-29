@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.8-1."""
+"""Reference solution for exercise 4.8-1."""
 
 from collections.abc import Sequence, Sized
 

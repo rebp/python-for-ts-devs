@@ -1,4 +1,4 @@
-# Exercise 14.1-3: Spot and fix an N+1
+# Exercise 11.1-3: Spot and fix an N+1
 
 A page lists recent loans in a library app. With 50 loans it runs 101 SQL
 queries:

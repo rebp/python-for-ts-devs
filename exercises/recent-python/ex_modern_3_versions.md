@@ -1,4 +1,4 @@
-# Exercise 13.3-3: Check your interpreter
+# Exercise 14.2-3: Check your interpreter
 
 Explain the difference between the normal CPython build and a free-threaded
 build. Find a way to check whether the GIL is enabled, and name one reason

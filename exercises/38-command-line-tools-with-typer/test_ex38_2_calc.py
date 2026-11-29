@@ -1,4 +1,4 @@
-"""Tests for exercise 11.4-2 (Command-line tools with Typer).
+"""Tests for exercise 12.4-2 (Command-line tools with Typer).
 
 Edit: ex38_2_calc.py::add
 """

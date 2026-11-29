@@ -1,4 +1,4 @@
-"""Tests for exercise 6.4-2 (Debugging).
+"""Tests for exercise 7.4-2 (Debugging).
 
 Edit: ex24_2_where_it_failed.py::where_it_failed
 """

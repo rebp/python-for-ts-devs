@@ -1,6 +1,6 @@
-"""Lesson 10.6 · WebSockets · exercise 1.
+"""Lesson 10.5 · WebSockets · exercise 1.
 
-Check your work with: uv run course.py 10.6-1
+Check your work with: uv run course.py 10.5-1
 """
 
 

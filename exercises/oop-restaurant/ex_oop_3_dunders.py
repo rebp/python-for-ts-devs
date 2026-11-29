@@ -1,6 +1,6 @@
-"""Lesson 3.9 · OOP in practice: the restaurant · exercise 3.
+"""Lesson 4.9 · OOP in practice: the restaurant · exercise 3.
 
-Check your work with: uv run course.py 3.9-3
+Check your work with: uv run course.py 4.9-3
 """
 
 from collections.abc import Iterator
@@ -23,7 +23,7 @@ class Drink(MenuItem):
 
 
 class Order:
-    """Order from exercise 3.9-2 is done. Add the dunder methods at the bottom
+    """Order from exercise 4.9-2 is done. Add the dunder methods at the bottom
     so orders work with Python's built-in operations.
 
     - len(order), for item in order and item in order: __len__, __iter__ and

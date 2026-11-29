@@ -1,4 +1,4 @@
-"""Lesson 3.4 · Optional values · exercise 1.
+"""Lesson 4.5 · Optional values · exercise 1.
 
 Check your work with: uv run course.py
 """

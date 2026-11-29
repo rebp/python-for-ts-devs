@@ -1,4 +1,4 @@
-# Exercise 14.4-3: Organize a growing Django test suite (answer)
+# Exercise 11.4-3: Organize a growing Django test suite (answer)
 
 1. Layer the conftest files so each fixture lives at the highest folder
    that needs it, and no higher:

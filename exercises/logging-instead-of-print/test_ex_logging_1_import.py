@@ -1,4 +1,4 @@
-"""Tests for exercise 6.6-1.
+"""Tests for exercise 7.5-1.
 
 Edit: ex_logging_1_import.py::import_rows
 """

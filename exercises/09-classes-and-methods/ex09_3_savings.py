@@ -1,4 +1,4 @@
-"""Lesson 3.1 · Classes and methods · exercise 3.
+"""Lesson 4.1 · Classes and methods · exercise 3.
 
 Check your work with: uv run course.py
 """

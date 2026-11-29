@@ -1,4 +1,4 @@
-# Exercise 4.4-3: Read the small syntax
+# Exercise 3.6-3: Read the small syntax
 
 Predict the types of `(1)` and `(1,)`, and unpack `[1, 2, 3, 4]` into a
 first value, a middle list and a last value. Then choose between `NamedTuple`,

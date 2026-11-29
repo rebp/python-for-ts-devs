@@ -1,4 +1,4 @@
-# Exercise 13.2-3: Set a dependency rule
+# Exercise 14.1-3: Set a dependency rule
 
 In a scratch project with `shop.api`, `shop.application`, and `shop.domain`,
 write an import-linter layers contract that allows dependencies only toward

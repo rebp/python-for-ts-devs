@@ -1,4 +1,4 @@
-"""Tests for exercise 4.5-2 (Exceptions).
+"""Tests for exercise 3.7-2 (Exceptions).
 
 Edit: ex18_2_custom_exception.py::Account.withdraw
 """

@@ -1,4 +1,4 @@
-# Exercise 6.6-3: Set up logging at the entry point
+# Exercise 7.5-3: Set up logging at the entry point
 
 Write the `main()` setup for a small app. Configure logging once with
 `logging.basicConfig`: level INFO, a format that shows the time, level,

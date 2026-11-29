@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14.4-2."""
+"""Reference solution for exercise 11.4-2."""
 
 import datetime as dt
 from itertools import count

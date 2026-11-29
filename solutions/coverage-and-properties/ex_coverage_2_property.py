@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.3-2."""
+"""Reference solution for exercise 7.3-2."""
 
 from ex_coverage_words import normalize
 from hypothesis import given, settings

@@ -1,6 +1,6 @@
-"""Lesson 14.3 · Django REST Framework · exercise 1.
+"""Lesson 11.3 · Django REST Framework · exercise 1.
 
-Check your work with: uv run course.py 14.3-1
+Check your work with: uv run course.py 11.3-1
 
 The Book model is done. Write BookSerializer, a ModelSerializer for it:
 

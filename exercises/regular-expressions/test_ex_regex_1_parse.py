@@ -1,4 +1,4 @@
-"""Tests for exercise 4.6-1.
+"""Tests for exercise 3.3-1.
 
 Edit: ex_regex_1_parse.py::parse_line
 """

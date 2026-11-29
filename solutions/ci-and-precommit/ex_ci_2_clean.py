@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11.2-2."""
+"""Reference solution for exercise 12.2-2."""
 
 
 def mean(values: list[float]) -> float:

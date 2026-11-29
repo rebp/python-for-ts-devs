@@ -12,6 +12,6 @@ def try_as_key(key: object) -> str:
     (type(err).__name__).
 
     Hint: wrap the assignment in try: ... except TypeError as err: ...
-    (lesson 4.5 covers exceptions properly; this is all you need for now).
+    (lesson 3.7 covers exceptions properly; this is all you need for now).
     """
     raise NotImplementedError("Your code here")

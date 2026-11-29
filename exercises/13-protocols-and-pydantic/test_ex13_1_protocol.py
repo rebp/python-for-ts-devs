@@ -1,4 +1,4 @@
-"""Tests for exercise 3.5-1 (Protocols and Pydantic).
+"""Tests for exercise 4.6-1 (Protocols and Pydantic).
 
 Edit: ex13_1_protocol.py::total_size
 """

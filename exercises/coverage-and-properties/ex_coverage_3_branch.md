@@ -1,4 +1,4 @@
-# Exercise 6.3-3: Read a branch report
+# Exercise 7.3-3: Read a branch report
 
 Run only the two example cases in `test_examples_that_miss_the_bug` with
 `pytest-cov` and branch coverage. Explain why a line can execute while one of

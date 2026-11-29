@@ -1,4 +1,4 @@
-"""Reference solution for exercise 10.3-1."""
+"""Reference solution for exercise 10.4-1."""
 
 from sqlalchemy import Column, Integer, MetaData, Table, select
 from sqlalchemy.dialects.postgresql import JSONB

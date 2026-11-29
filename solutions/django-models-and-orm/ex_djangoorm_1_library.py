@@ -1,4 +1,4 @@
-"""Reference solution for exercise 14.1-1."""
+"""Reference solution for exercise 11.1-1."""
 
 import uuid
 

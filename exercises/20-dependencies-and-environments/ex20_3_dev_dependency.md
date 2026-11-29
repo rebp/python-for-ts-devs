@@ -1,4 +1,4 @@
-# Exercise 5.2-3: A development dependency
+# Exercise 6.2-3: A development dependency
 
 Still in `hello-uv`:
 

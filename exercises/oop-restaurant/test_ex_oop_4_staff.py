@@ -1,4 +1,4 @@
-"""Tests for exercise 3.9-4.
+"""Tests for exercise 4.9-4.
 
 Edit: ex_oop_4_staff.py::Staff
 """

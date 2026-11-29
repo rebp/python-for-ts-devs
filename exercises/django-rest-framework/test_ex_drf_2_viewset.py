@@ -1,4 +1,4 @@
-"""Tests for exercise 14.3-2.
+"""Tests for exercise 11.3-2.
 
 Edit: ex_drf_2_viewset.py
 """

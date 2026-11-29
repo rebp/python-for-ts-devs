@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.1-2 (Classes and methods)."""
+"""Reference solution for exercise 4.1-2 (Classes and methods)."""
 
 
 class Account:

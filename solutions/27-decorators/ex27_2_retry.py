@@ -1,4 +1,4 @@
-"""Reference solution for exercise 7.3-2 (Decorators)."""
+"""Reference solution for exercise 5.2-2 (Decorators)."""
 
 import functools
 

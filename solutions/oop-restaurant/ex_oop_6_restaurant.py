@@ -1,4 +1,4 @@
-"""Reference solution for exercise 3.9-6."""
+"""Reference solution for exercise 4.9-6."""
 
 from restaurant_kitchen import Drink, HeadChef, MenuItem, Order, Staff, Waiter
 

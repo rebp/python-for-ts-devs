@@ -1,4 +1,4 @@
-"""Reference solution for exercise 7.4-3 (Context managers)."""
+"""Reference solution for exercise 5.3-3 (Context managers)."""
 
 import time
 from typing import Self

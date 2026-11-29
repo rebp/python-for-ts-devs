@@ -1,4 +1,4 @@
-"""Lesson 4.3 · Dicts and sets · exercise 2.
+"""Lesson 3.4 · Dicts and sets · exercise 2.
 
 Check your work with: uv run course.py
 """

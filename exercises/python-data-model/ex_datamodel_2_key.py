@@ -1,6 +1,6 @@
-"""Lesson 3.7 · The data model · exercise 2.
+"""Lesson 4.3 · The data model · exercise 2.
 
-Check your work with: uv run course.py 3.7-2
+Check your work with: uv run course.py 4.3-2
 """
 
 from dataclasses import dataclass

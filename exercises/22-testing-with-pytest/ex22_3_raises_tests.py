@@ -1,4 +1,4 @@
-"""Lesson 6.1 · Testing with pytest · exercise 3.
+"""Lesson 7.1 · Testing with pytest · exercise 3.
 
 Test that withdrawing more than the balance raises an error, and check the
 error message too.

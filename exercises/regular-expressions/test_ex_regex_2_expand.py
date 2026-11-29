@@ -1,4 +1,4 @@
-"""Tests for exercise 4.6-2.
+"""Tests for exercise 3.3-2.
 
 Edit: ex_regex_2_expand.py::expand
 """

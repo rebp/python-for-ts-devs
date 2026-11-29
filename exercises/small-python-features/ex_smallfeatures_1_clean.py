@@ -1,6 +1,6 @@
-"""Lesson 4.4 · Small features TS devs trip on · exercise 1.
+"""Lesson 3.6 · Small features TS devs trip on · exercise 1.
 
-Check your work with: uv run course.py 4.4-1
+Check your work with: uv run course.py 3.6-1
 """
 
 from collections.abc import Iterable

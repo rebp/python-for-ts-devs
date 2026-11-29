@@ -1,6 +1,6 @@
-"""Lesson 1.10.3 · Postgres for real · exercise 1.
+"""Lesson 10.4 · Postgres for real · exercise 1.
 
-Check your work with: uv run course.py 10.3-1
+Check your work with: uv run course.py 10.4-1
 """
 
 from sqlalchemy import Column, Integer, MetaData, Table

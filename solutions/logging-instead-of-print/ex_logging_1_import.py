@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.6-1."""
+"""Reference solution for exercise 7.5-1."""
 
 import logging
 

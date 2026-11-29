@@ -1,4 +1,4 @@
-"""Tests for exercise 3.4-3 (Optional values).
+"""Tests for exercise 4.5-3 (Optional values).
 
 Edit: ex12_3_display_name.py::display_name
 """

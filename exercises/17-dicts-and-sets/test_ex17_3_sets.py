@@ -1,4 +1,4 @@
-"""Tests for exercise 4.3-3 (Dicts and sets).
+"""Tests for exercise 3.4-3 (Dicts and sets).
 
 Edit: ex17_3_sets.py::compare_weeks
 """

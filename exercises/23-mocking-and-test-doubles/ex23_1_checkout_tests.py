@@ -1,4 +1,4 @@
-"""Lesson 6.2 · Mocking and test doubles · exercise 1.
+"""Lesson 7.2 · Mocking and test doubles · exercise 1.
 
 Test checkout() from ex23_checkout.py without a real payment gateway: pass it
 a unittest.mock.Mock instead, the way you'd pass a jest.fn() object.

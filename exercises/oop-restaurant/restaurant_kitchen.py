@@ -1,6 +1,6 @@
-"""The finished restaurant pieces from exercises 3.9-1 to 3.9-5.
+"""The finished restaurant pieces from exercises 4.9-1 to 3.9-5.
 
-Exercises 3.9-4 to 3.9-6 import what they build on from here, so each one
+Exercises 4.9-4 to 4.9-6 import what they build on from here, so each one
 works even if an earlier one isn't finished. It holds the answers to the
 earlier exercises: solve those before you read it.
 """
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import wraps
 from typing import ClassVar
 
-# ── 3.9-1 · Classes and objects, a frozen dataclass, inheritance (is-a) ──
+# ── 4.9-1 · Classes and objects, a frozen dataclass, inheritance (is-a) ──
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ class Drink(MenuItem):
     pass
 
 
-# ── 3.9-2 and 3.9-3 · Encapsulation, class attributes, decorators, dunders ──
+# ── 4.9-2 and 4.9-3 · Encapsulation, class attributes, decorators, dunders ──
 
 
 class Order:
@@ -119,7 +119,7 @@ class Order:
         return f"Order(id={self.id}, table={self.table}, items={len(self)})"
 
 
-# ── 3.9-5 · A custom decorator ──
+# ── 4.9-5 · A custom decorator ──
 
 
 def log_action[S: Staff, R](
@@ -133,7 +133,7 @@ def log_action[S: Staff, R](
     return wrapper
 
 
-# ── 3.9-4 · Abstraction, inheritance, overriding and super() ──
+# ── 4.9-4 · Abstraction, inheritance, overriding and super() ──
 
 
 class Staff(ABC):
@@ -184,7 +184,7 @@ class HeadChef(Chef):
         return super().daily_pay(hours) + 50
 
 
-# ── 3.9-5 · Composition (has-a) ──
+# ── 4.9-5 · Composition (has-a) ──
 
 
 class Waiter(Staff):

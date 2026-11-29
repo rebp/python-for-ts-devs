@@ -1,4 +1,4 @@
-"""Tests for exercise 6.3-1.
+"""Tests for exercise 7.3-1.
 
 Edit: ex_coverage_1_clamp.py::clamp
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 3.3-1 (Enums and match).
+"""Tests for exercise 4.4-1 (Enums and match).
 
 Edit: ex11_1_triangle.py::Triangle
 """

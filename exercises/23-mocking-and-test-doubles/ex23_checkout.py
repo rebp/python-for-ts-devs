@@ -1,4 +1,4 @@
-"""The checkout code that exercise 6.2-1 tests. You don't need to change it."""
+"""The checkout code that exercise 7.2-1 tests. You don't need to change it."""
 
 
 class PaymentDeclined(Exception):

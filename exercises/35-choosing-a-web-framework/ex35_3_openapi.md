@@ -1,9 +1,9 @@
-# Exercise 10.4-3: Read your API's OpenAPI schema
+# Exercise 10.7-3: Read your API's OpenAPI schema
 
 FastAPI writes an OpenAPI schema for every app. It's what powers `/docs`, and
-lesson 11.1 uses it to generate a TypeScript client.
+lesson 12.1 uses it to generate a TypeScript client.
 
-1. Start the search API from exercise 10.4-2 in a scratch project, or the todo
+1. Start the search API from exercise 10.7-2 in a scratch project, or the todo
    API from 10.1-2:
 
    ```bash

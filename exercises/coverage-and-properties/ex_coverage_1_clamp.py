@@ -1,6 +1,6 @@
-"""Lesson 6.3 · Coverage and property-based tests · exercise 1.
+"""Lesson 7.3 · Coverage and property-based tests · exercise 1.
 
-Check your work with: uv run course.py 6.3-1
+Check your work with: uv run course.py 7.3-1
 """
 
 

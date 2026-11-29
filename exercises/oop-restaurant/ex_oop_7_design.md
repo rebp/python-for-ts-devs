@@ -1,10 +1,10 @@
-# Exercise 3.9-7: Design choices
+# Exercise 4.9-7: Design choices
 
 Answer these three questions about the restaurant, in your own words:
 
 1. `Waiter` *has a* `Chef` instead of *being* one. Why is composition the
    better fit here, and when would inheritance be the right choice?
-2. `Staff` is an abstract base class (ABC). Lesson 3.5 showed `Protocol`.
+2. `Staff` is an abstract base class (ABC). Lesson 4.6 showed `Protocol`.
    Rewrite the idea of "something that can `work(order)`" as a Protocol. What
    do you gain and what do you lose compared with the ABC?
 3. Suppose a `Sommelier` is both a `Waiter` and a `Chef`:

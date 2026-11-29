@@ -1,4 +1,4 @@
-"""Tests for exercise 13.2-2.
+"""Tests for exercise 14.1-2.
 
 Edit: ex_architecture_2_checkout.py::checkout
 """

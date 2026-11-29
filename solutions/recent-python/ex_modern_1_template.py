@@ -1,4 +1,4 @@
-"""Reference solution for exercise 13.3-1."""
+"""Reference solution for exercise 14.2-1."""
 
 from html import escape
 from string.templatelib import Template, convert

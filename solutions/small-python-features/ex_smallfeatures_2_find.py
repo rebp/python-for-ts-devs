@@ -1,4 +1,4 @@
-"""Reference solution for exercise 4.4-2."""
+"""Reference solution for exercise 3.6-2."""
 
 from collections.abc import Iterable
 

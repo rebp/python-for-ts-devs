@@ -1,4 +1,4 @@
-"""Tests for exercise 3.5-2 (Protocols and Pydantic).
+"""Tests for exercise 4.6-2 (Protocols and Pydantic).
 
 Edit: ex13_2_pydantic.py::load_product
 """

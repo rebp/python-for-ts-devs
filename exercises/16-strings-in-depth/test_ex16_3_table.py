@@ -1,4 +1,4 @@
-"""Tests for exercise 4.2-3 (Strings in depth).
+"""Tests for exercise 3.2-3 (Strings in depth).
 
 Edit: ex16_3_table.py::print_table
 """

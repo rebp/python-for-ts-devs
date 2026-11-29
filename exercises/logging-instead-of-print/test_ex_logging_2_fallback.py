@@ -1,4 +1,4 @@
-"""Tests for exercise 6.6-2.
+"""Tests for exercise 7.5-2.
 
 Edit: ex_logging_2_fallback.py::load_settings
 """

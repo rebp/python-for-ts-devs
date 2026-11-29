@@ -1,4 +1,4 @@
-"""Tests for exercise 11.3-1.
+"""Tests for exercise 12.3-1.
 
 Edit: ex_packaging_1_metadata.py::read_metadata
 """

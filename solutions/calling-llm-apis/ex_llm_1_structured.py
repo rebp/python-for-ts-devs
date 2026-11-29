@@ -1,4 +1,4 @@
-"""Reference solution for exercise 12.3-1."""
+"""Reference solution for exercise 13.3-1."""
 
 from openai import OpenAI
 from pydantic import BaseModel

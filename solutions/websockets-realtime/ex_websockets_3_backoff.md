@@ -1,4 +1,4 @@
-# Exercise 10.6-3: Design reconnect with backoff (answer)
+# Exercise 10.5-3: Design reconnect with backoff (answer)
 
 1. Double the delay after each failed attempt and cap it: 1, 2, 4, 8, 16, 30.
 2. The cap keeps the client from waiting minutes after the server is back.

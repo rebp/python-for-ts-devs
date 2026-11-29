@@ -1,4 +1,4 @@
-# Exercise 5.2-1: Your first uv project (answer)
+# Exercise 6.2-1: Your first uv project (answer)
 
 ```bash
 uv init hello-uv

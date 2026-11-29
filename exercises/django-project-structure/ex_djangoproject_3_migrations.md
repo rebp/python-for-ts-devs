@@ -1,4 +1,4 @@
-# Exercise 14.2-3: Data migrations and renaming a field
+# Exercise 11.2-3: Data migrations and renaming a field
 
 A blog app has a `Post` model with a `title`. Migration
 `blog/migrations/0004_post_slug.py` added a new field,

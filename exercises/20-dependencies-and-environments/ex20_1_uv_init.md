@@ -1,4 +1,4 @@
-# Exercise 5.2-1: Your first uv project
+# Exercise 6.2-1: Your first uv project
 
 Do this **outside** this exercise pack, for example in your home folder.
 

@@ -1,4 +1,4 @@
-"""Tests for exercise 12.3-1.
+"""Tests for exercise 13.3-1.
 
 Edit: ex_llm_1_structured.py::summarize
 """

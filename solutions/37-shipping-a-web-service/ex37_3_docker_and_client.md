@@ -1,4 +1,4 @@
-# Exercise 11.1-3: Ship it in Docker and give the front end a typed client (answer)
+# Exercise 12.1-3: Ship it in Docker and give the front end a typed client (answer)
 
 ## Dockerfile
 

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.4-2 (Debugging)."""
+"""Reference solution for exercise 7.4-2 (Debugging)."""
 
 import traceback
 from pathlib import Path

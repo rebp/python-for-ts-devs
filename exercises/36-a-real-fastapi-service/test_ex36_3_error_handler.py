@@ -1,4 +1,4 @@
-"""Tests for exercise 10.5-3 (A real FastAPI service).
+"""Tests for exercise 10.2-3 (A real FastAPI service).
 
 Edit: ex36_3_error_handler.py::note_not_found_handler
 """

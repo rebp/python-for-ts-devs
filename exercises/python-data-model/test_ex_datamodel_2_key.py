@@ -1,4 +1,4 @@
-"""Tests for exercise 3.7-2.
+"""Tests for exercise 4.3-2.
 
 Edit: ex_datamodel_2_key.py::CaseKey
 """

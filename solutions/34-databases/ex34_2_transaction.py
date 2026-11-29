@@ -1,4 +1,4 @@
-"""Reference solution for exercise 10.2-2 (Databases)."""
+"""Reference solution for exercise 10.3-2 (Databases)."""
 
 import sqlite3
 

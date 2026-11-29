@@ -1,4 +1,4 @@
-# Exercise 14.4-3: Organize a growing Django test suite
+# Exercise 11.4-3: Organize a growing Django test suite
 
 A blog project has three apps: `accounts`, `posts` and `comments`. Its
 suite has grown to 600 tests and takes four minutes. Every test file

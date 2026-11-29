@@ -1,4 +1,4 @@
-"""Tests for exercise 7.4-2 (Context managers).
+"""Tests for exercise 5.3-2 (Context managers).
 
 Edit: ex28_2_cd.py::cd
 """

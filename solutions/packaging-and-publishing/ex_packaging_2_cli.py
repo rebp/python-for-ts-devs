@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11.3-2."""
+"""Reference solution for exercise 12.3-2."""
 
 import argparse
 

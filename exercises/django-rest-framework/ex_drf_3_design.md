@@ -1,4 +1,4 @@
-# Exercise 14.3-3: Design a reviews API
+# Exercise 11.3-3: Design a reviews API
 
 A shop wants an API for product reviews. Any visitor can read reviews. A
 signed-in customer can post one review per product, with a rating from 1

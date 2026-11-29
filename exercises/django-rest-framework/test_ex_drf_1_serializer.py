@@ -1,4 +1,4 @@
-"""Tests for exercise 14.3-1.
+"""Tests for exercise 11.3-1.
 
 Edit: ex_drf_1_serializer.py
 """

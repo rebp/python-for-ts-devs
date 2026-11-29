@@ -1,4 +1,4 @@
-"""Reference solution for exercise 6.1-2 (Testing with pytest)."""
+"""Reference solution for exercise 7.1-2 (Testing with pytest)."""
 
 import pytest
 from bank import Account

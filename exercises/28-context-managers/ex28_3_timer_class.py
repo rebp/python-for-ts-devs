@@ -1,4 +1,4 @@
-"""Lesson 7.4 · Context managers · exercise 3.
+"""Lesson 5.3 · Context managers · exercise 3.
 
 Check your work with: uv run course.py
 """

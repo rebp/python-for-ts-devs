@@ -1,4 +1,4 @@
-"""Tests for exercise 10.2-3 (Databases).
+"""Tests for exercise 10.3-3 (Databases).
 
 Edit: ex34_3_sqlalchemy.py::save_and_list_notes_orm
 """

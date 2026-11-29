@@ -1,4 +1,4 @@
-"""Tests for exercise 11.4-3 (Command-line tools with Typer).
+"""Tests for exercise 12.4-3 (Command-line tools with Typer).
 
 Edit: ex38_3_count_rows.py::count_rows
 """

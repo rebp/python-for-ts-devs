@@ -1,6 +1,6 @@
-"""Lesson 14.4 · Testing Django with pytest · exercise 2.
+"""Lesson 11.4 · Testing Django with pytest · exercise 2.
 
-Check your work with: uv run course.py 14.4-2
+Check your work with: uv run course.py 11.4-2
 
 The models are done. Write two small factories for tests, and make the
 date logic testable by taking `now` as an argument.

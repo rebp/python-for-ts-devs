@@ -1,4 +1,4 @@
-"""Tests for exercise 12.2-2.
+"""Tests for exercise 13.2-2.
 
 Edit: ex_arrays_2_totals.py::totals_by_category
 """

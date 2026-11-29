@@ -1,4 +1,4 @@
-# Exercise 12.2-3: Choose a data tool
+# Exercise 13.2-3: Choose a data tool
 
 Choose between NumPy, pandas and Polars for numerical array math, an existing
 pandas analysis, and a large file query that benefits from a lazy plan. Explain

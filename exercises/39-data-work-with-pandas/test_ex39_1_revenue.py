@@ -1,4 +1,4 @@
-"""Tests for exercise 12.1-1 (Data work with pandas).
+"""Tests for exercise 13.1-1 (Data work with pandas).
 
 Edit: ex39_1_revenue.py::add_revenue
 """

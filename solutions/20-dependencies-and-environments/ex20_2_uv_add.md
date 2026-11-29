@@ -1,4 +1,4 @@
-# Exercise 5.2-2: Add a dependency (answer)
+# Exercise 6.2-2: Add a dependency (answer)
 
 `uv add httpx2` adds it to the `dependencies` list under `[project]` in
 `pyproject.toml` (like `dependencies` in `package.json`), installs it into

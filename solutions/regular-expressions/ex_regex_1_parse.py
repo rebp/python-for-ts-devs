@@ -1,4 +1,4 @@
-"""Reference solution for exercise 4.6-1."""
+"""Reference solution for exercise 3.3-1."""
 
 import re
 

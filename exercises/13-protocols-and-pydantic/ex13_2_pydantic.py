@@ -1,4 +1,4 @@
-"""Lesson 3.5 · Protocols and Pydantic · exercise 2.
+"""Lesson 4.6 · Protocols and Pydantic · exercise 2.
 
 Check your work with: uv run course.py
 """

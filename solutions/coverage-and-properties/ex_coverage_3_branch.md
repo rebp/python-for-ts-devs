@@ -1,4 +1,4 @@
-# Exercise 6.3-3: Read a branch report (answer)
+# Exercise 7.3-3: Read a branch report (answer)
 
 For example:
 

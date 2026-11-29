@@ -1,4 +1,4 @@
-"""Tests for exercise 10.6-2.
+"""Tests for exercise 10.5-2.
 
 Edit: ex_websockets_2_broadcast.py::ChatRoom
 """

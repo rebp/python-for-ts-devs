@@ -1,4 +1,4 @@
-"""Lesson 1.11.2 · CI and pre-commit · exercise 2."""
+"""Lesson 12.2 · CI and pre-commit · exercise 2."""
 
 
 def mean(values: list[float]) -> float:

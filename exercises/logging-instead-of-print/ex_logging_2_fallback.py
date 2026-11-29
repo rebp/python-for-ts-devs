@@ -1,6 +1,6 @@
-"""Lesson 6.6 · Logging instead of print · exercise 2.
+"""Lesson 7.5 · Logging instead of print · exercise 2.
 
-Check your work with: uv run course.py 6.6-2
+Check your work with: uv run course.py 7.5-2
 """
 
 import logging

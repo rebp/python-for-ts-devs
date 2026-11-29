@@ -1,4 +1,4 @@
-"""Lesson 10.4 · Choosing a web framework · exercise 2.
+"""Lesson 10.7 · Choosing a web framework · exercise 2.
 
 Check your work with: uv run course.py
 """

@@ -1,4 +1,4 @@
-"""Tests for exercise 7.4-1 (Context managers).
+"""Tests for exercise 5.3-1 (Context managers).
 
 Edit: ex28_1_upper_copy.py::upper_copy
 """

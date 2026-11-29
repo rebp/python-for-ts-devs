@@ -1,4 +1,4 @@
-"""Tests for exercise 6.4-3 (Debugging).
+"""Tests for exercise 7.4-3 (Debugging).
 
 Edit: ex24_3_log_failures.py::run_job
 """

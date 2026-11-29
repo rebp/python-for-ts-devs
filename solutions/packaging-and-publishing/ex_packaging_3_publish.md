@@ -1,4 +1,4 @@
-# Exercise 11.3-3: Rehearse a release (answer)
+# Exercise 12.3-3: Rehearse a release (answer)
 
 Declare project metadata, a build backend and `[project.scripts]` in
 `pyproject.toml`. Build with `uv build`; it creates a wheel and source archive

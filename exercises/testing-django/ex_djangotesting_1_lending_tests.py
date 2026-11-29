@@ -1,6 +1,6 @@
-"""Lesson 14.4 · Testing Django with pytest · exercise 1.
+"""Lesson 11.4 · Testing Django with pytest · exercise 1.
 
-Check your work with: uv run course.py 14.4-1
+Check your work with: uv run course.py 11.4-1
 
 Write tests for `overdue_loans` from lending.py in this folder. Use a
 fixture that creates the rows, `@pytest.mark.parametrize` for the dates,

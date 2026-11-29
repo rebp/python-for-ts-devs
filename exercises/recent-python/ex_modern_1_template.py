@@ -1,6 +1,6 @@
-"""Lesson 1.13.3 · What's new in Python 3.13–3.15 · exercise 1.
+"""Lesson 14.2 · What's new in Python 3.13–3.15 · exercise 1.
 
-Check your work with: uv run course.py 13.3-1
+Check your work with: uv run course.py 14.2-1
 """
 
 from string.templatelib import Template

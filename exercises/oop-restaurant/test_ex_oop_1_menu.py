@@ -1,4 +1,4 @@
-"""Tests for exercise 3.9-1.
+"""Tests for exercise 4.9-1.
 
 Edit: ex_oop_1_menu.py::MenuItem
 """

@@ -1,4 +1,4 @@
-"""Reference solution for exercise 10.2-3 (Databases)."""
+"""Reference solution for exercise 10.3-3 (Databases)."""
 
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column

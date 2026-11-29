@@ -1,4 +1,4 @@
-# Exercise 10.6-3: Design reconnect with backoff
+# Exercise 10.5-3: Design reconnect with backoff
 
 A live dashboard client keeps one WebSocket open to a server. Sometimes the
 server restarts or the network drops. Design how the client reconnects:

@@ -1,4 +1,4 @@
-"""Tests for exercise 7.3-2 (Decorators).
+"""Tests for exercise 5.2-2 (Decorators).
 
 Edit: ex27_2_retry.py::retry
 """

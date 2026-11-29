@@ -1,6 +1,6 @@
-"""Lesson 4.6 · Regular expressions · exercise 2.
+"""Lesson 3.3 · Regular expressions · exercise 2.
 
-Check your work with: uv run course.py 4.6-2
+Check your work with: uv run course.py 3.3-2
 """
 
 

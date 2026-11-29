@@ -1,4 +1,4 @@
-"""Tests for exercise 14.1-1.
+"""Tests for exercise 11.1-1.
 
 Edit: ex_djangoorm_1_library.py
 """

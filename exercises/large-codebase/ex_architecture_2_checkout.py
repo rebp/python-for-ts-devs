@@ -1,6 +1,6 @@
-"""Lesson 1.13.2 · Structuring a large codebase · exercise 2.
+"""Lesson 14.1 · Structuring a large codebase · exercise 2.
 
-Check your work with: uv run course.py 13.2-2
+Check your work with: uv run course.py 14.1-2
 """
 
 from collections.abc import Callable

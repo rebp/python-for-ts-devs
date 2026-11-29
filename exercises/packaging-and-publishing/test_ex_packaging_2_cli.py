@@ -1,4 +1,4 @@
-"""Tests for exercise 11.3-2.
+"""Tests for exercise 12.3-2.
 
 Edit: ex_packaging_2_cli.py::main
 """

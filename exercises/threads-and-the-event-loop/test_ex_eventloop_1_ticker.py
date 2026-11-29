@@ -1,4 +1,7 @@
-"""Tests for exercise 8.4-1."""
+"""Tests for exercise 8.4-1.
+
+Edit: ex_eventloop_1_ticker.py::Ticker
+"""
 
 import threading
 import time

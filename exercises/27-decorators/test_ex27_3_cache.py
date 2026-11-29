@@ -1,4 +1,4 @@
-"""Tests for exercise 7.3-3 (Decorators).
+"""Tests for exercise 5.2-3 (Decorators).
 
 Edit: ex27_3_cache.py::fib
 """

@@ -1,4 +1,4 @@
-# Exercise 4.6-3: Predict the matches (answer)
+# Exercise 3.3-3: Predict the matches (answer)
 
 ```text
 None

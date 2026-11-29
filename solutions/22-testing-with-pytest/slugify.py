@@ -1,4 +1,4 @@
-"""The slugify function from lesson 4.2. Exercise 6.1-1 tests it."""
+"""The slugify function from lesson 3.2. Exercise 7.1-1 tests it."""
 
 
 def slugify(text: str) -> str:

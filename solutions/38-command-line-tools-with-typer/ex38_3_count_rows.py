@@ -1,4 +1,4 @@
-"""Reference solution for exercise 11.4-3 (Command-line tools with Typer)."""
+"""Reference solution for exercise 12.4-3 (Command-line tools with Typer)."""
 
 import csv
 from pathlib import Path

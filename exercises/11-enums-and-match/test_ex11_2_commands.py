@@ -1,4 +1,4 @@
-"""Tests for exercise 3.3-2 (Enums and match).
+"""Tests for exercise 4.4-2 (Enums and match).
 
 Edit: ex11_2_commands.py::handle
 """
